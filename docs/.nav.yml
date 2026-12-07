@@ -3,6 +3,7 @@ nav:
   - Blog: blog/
   - App:
     - app/requirements.md
+    - app/atlas.md
     - Settings:
       - app/settings.md
       - app/appearance.md
@@ -12,6 +13,7 @@ nav:
       - app/library.md
       - app/github-backup.md
     - app/fine-tune.md
+    - app/template-overrides.md
   - Auto Battle:
     - Configuration:
       - battle-setup/config.md

@@ -32,9 +32,9 @@ FGA detects the enhancement mode by the **Auto Select** button or by the ascensi
 >
 > Select a servant before you start. The script exits when the enhancement slot is empty.
 
-![Level Servant](<../assets/scripts/Level Servant.png>)
+![Level Servant](../assets/scripts/Level-Servant.png)
 
-![Level Servant with auto select](<../assets/scripts/Level Servant with auto.png>)
+![Level Servant with auto select](../assets/scripts/Level-Servant-with-auto.png)
 
 ## Workflow
 

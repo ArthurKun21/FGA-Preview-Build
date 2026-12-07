@@ -68,6 +68,14 @@ awesome-nav = {}
 meta = {}
 tags = {}
 
+# Git history metadata: relative "Last update" / "Created" dates below page content.
+# Blog posts are excluded because they already declare created/updated dates in front matter.
+[project.plugins.git-revision-date-localized]
+type = "timeago"
+timezone = "UTC"
+enable_creation_date = true
+exclude = ["blog/posts/*"]
+
 [project.plugins.search]
 separator = '[\s\-\.]+'
 
