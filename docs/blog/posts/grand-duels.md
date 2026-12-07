@@ -102,9 +102,9 @@ In the **Preferred Servants** section:
 
 | Option              | Behavior                                                      | Preview                                                                               |
 | ------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **Any**             | Accept any servant (Grand or normal)                          | ![Servant](../../assets/post/grand-duels/frame_servant.png)                              |
-| **Level 100**       | Only accept Grand Servants at level 100 or higher             | ![Grand Servant (100+)](../../assets/post/grand-duels/frame_grand_servant.png)           |
-| **Above Level 100** | Only accept Grand Servants above level 100 (grailed servants) | ![Grailed Grand Servant](../../assets/post/grand-duels/frame_grand_servant_over_100.png) |
+| **Any**             | Accept any servant (Grand or normal)                          | ![Servant](../../assets/post/grand-duels/frame-servant.png)                              |
+| **Level 100**       | Only accept Grand Servants at level 100 or higher             | ![Grand Servant (100+)](../../assets/post/grand-duels/frame-grand-servant.png)           |
+| **Above Level 100** | Only accept Grand Servants above level 100 (grailed servants) | ![Grailed Grand Servant](../../assets/post/grand-duels/frame-grand-servant-over-100.png) |
 
 > [!TIP]
 > Select **Above Level 100** to get a fully-invested Grand Servant with maximum stats.

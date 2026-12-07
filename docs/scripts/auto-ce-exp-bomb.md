@@ -106,7 +106,7 @@ The loop runs until one of these occurs:
 | Skip the CE sort settings setup?   | The script does not configure the sort options. Configure them in the game yourself.  |
 | Skip the CE filter settings setup? | The script does not configure the target and fodder filters. Configure them in the game yourself. |
 
-![CE EXP Bomb Screen](<../assets/scripts/CE EXP Bomb.png>)
+![CE EXP Bomb Screen](../assets/scripts/CE-EXP-Bomb.png)
 
 ![CE EXP Bomb Dialog](<../assets/scripts/CE-EXP-Bomb-Dialog.png>)
 

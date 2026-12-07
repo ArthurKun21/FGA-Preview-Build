@@ -86,7 +86,7 @@ The CE setup screen has these settings. **Target Rarity** and **Target Filter CE
 | Skip the CE filter settings setup? | The script does not configure the Auto Select filter. Configure the filter in the game yourself. |
 | Skip the CE sort settings setup? | The script does not configure the sort options. This setting affects CE Bomb mode only. |
 
-![Level CE](<../assets/scripts/Level CE.png>)
+![Level CE](../assets/scripts/Level-CE.png)
 
 ![Level CE Dialog](<../assets/scripts/Level-CE-Dialog.png>)
 

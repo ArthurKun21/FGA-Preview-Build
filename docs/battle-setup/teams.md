@@ -1,6 +1,6 @@
 ---
 title: Teams
-description: Create and manage battle teams in FGA Preview. Place servants, select skill versions, and equip a Mystic Code. Share one team between several battle scripts.
+description: Create and manage global battle teams in FGA Preview. Place owned servants or a Support slot, select skill versions, equip a Mystic Code, and copy a team into battle scripts.
 tags:
     - battle
     - configuration
@@ -10,76 +10,139 @@ tags:
 
 # Teams
 
-A team is a named party of up to six servants and one Mystic Code. Slots 1 to 3 are the starting members. Slots 4 to 6 are the substitutes.
+A team is a named party. A team has up to six servants and one Mystic Code. Slots 1 to 3 are the starting members. Slots 4 to 6 are the substitutes.
 
-Teams are global. You create each team once. You can then select it in several battle scripts. The team drives the Atlas labels in Script Maker: servant names and faces, skill names and icons, and Noble Phantasm names.
+Teams are global. You create each team one time. When a script selects a team, the script copies the team into its party. The script then runs with its copy. The party supplies the Atlas labels in Script Maker. The labels include servant names and faces, skill names and icons, and Noble Phantasm names. The action history rows use the same labels.
 
 ## Open the Teams Screen
 
-Tap **Teams** in the bottom navigation bar. The screen lists every team with its preview.
+Tap **Teams** in the main navigation bar. The screen lists each team with a preview. The title bar displays the number of teams, for example **3 teams**. When the list is empty, the screen displays a hint to create a team.
+
+On a wide window, the team list and the open team display side by side. On a narrow window, each screen replaces the list. Tap the back arrow to return to the list.
 
 ## Manage the Team List
 
-Each card has the team name, its notes, and a preview. The preview lists one icon per team slot and the equipped Mystic Code. The title bar gives the number of teams.
+Each card has the team name, the notes row, and the preview. A team without notes displays **Empty Notes**.
+
+The preview has three sections: **Starting Members**, **Substitutes**, and **Mystic Code**. The servant sections display one icon per slot. An empty slot displays its number. A Support slot displays a handshake icon. A team without a code displays a dash for the Mystic Code.
 
 | Action | Use |
 | ------ | --- |
-| **Add** (floating button) | Create a team. The app names it **Team N** and opens its editor. |
+| **Add** (floating button) | Create a team. The app names it **Team N** and opens its editor. The number skips names that already exist. |
 | Tap a card | Open the team editor. |
-| **Edit** (pencil icon) | Rename the team. A team without a name uses **Unnamed team**. |
-| **Notes** | Add or edit the notes for the team. |
-| **Delete** | Delete the team. A confirmation dialog opens first. |
+| **Notes** row | Open the notes dialog. Enter the notes. Tap **Save**. |
+| **Delete** (trash icon) | Delete the team. A confirmation dialog opens first. |
 
-A script that used a deleted team selects no team. The script itself does not change.
+A script keeps its party when you delete the team. The party is an independent copy.
 
 ## Edit a Team
 
-The editor lists the Mystic Code row and the six servant slots.
+The editor lists the notes row, the Mystic Code row, and the six servant slots. The slots have two groups: **Starting Members** (slots 1 to 3) and **Substitutes** (slots 4 to 6).
+
+A filled Owned slot displays the servant name and **Position N**. A Support slot displays **Support** and **Position N**. An empty slot displays **Empty slot** and **Generic configuration**.
 
 | Action | Use |
 | ------ | --- |
-| Tap an empty slot | Open the servant picker for that slot. |
-| Tap a filled slot | Open the servant detail screen. |
-| Drag the handle of a filled slot | Swap the two servants. The app saves the order when the drag ends. |
-| Tap the delete icon | Clear the servant slot. |
-| Tap **Mystic Code** | Open the Mystic Code screen. |
+| **Edit** (pencil icon) | Rename the team. Enter a name. Tap **Save**. |
+| **Notes** row | Open the notes editor. Enter the notes. Tap **Save** (check icon). **Back** discards the notes. |
+| Tap a slot, empty or filled | Open the servant detail for that slot. |
+| Drag the handle of a filled slot | Move or swap the servant. The app saves the order when the drag ends. |
+| Tap **Mystic Code** | Open the Mystic Code screen. Without a code, the picker opens. |
+
+Drag a filled slot by its handle. A drop on another servant swaps the two servants. A drop on an empty slot moves the servant to the empty slot.
+
+The name saves when you tap **Save** in the rename dialog. The notes save when you tap **Save** in the notes editor or the notes dialog. The Mystic Code saves when you pick it. The servant order saves when the drag ends. Only the servant detail keeps a draft.
+
+The top bar displays the team name. A team without a name displays **Team**.
+
+The servant draft belongs to one team. When you open another team, the app discards the draft.
 
 ## Choose a Servant
 
-The servant picker lists the servants from the Atlas data. Tap a servant to place it in the slot. The app selects the newest Atlas skill version for each skill slot.
+The servant detail has two tabs: **Owned** and **Support**. The **Owned** tab displays the servant in the slot.
 
-From the servant detail screen you can change the servant, or clear the slot.
+An empty slot displays a message and the **Select servant** button. Tap **Select servant** to open the picker.
 
-### Select a Skill Version
+The picker lists the servants from the Atlas data. The top bar has a search field and **Display options**. The picker highlights the current servant. Tap a servant to place it in the slot. The app selects the newest Atlas skill version for each skill slot.
 
-A servant can carry several versions of one skill, such as a rank-up version. Each skill slot lists every version that the Atlas data has.
+**Display options** sets the view, the sort order, the rarity filter, and the class filter.
 
-- Tap a version to select it for that slot.
-- The app selects the newest version by default.
-- A skill slot without Atlas data keeps the generic configuration in Script Maker.
+The placement and the skill versions stay in the servant detail as a draft. Tap **Apply** to save them and return to the editor. The app disables **Apply** when there are no changes.
 
-## Equip the Mystic Code
-
-Tap **Mystic Code** in the team editor. The screen lists the equipped code and its skills.
+A filled Owned slot has these actions:
 
 | Action | Use |
 | ------ | --- |
-| **Select** or **Change** | Open the Mystic Code picker. |
-| **Clear** (trash icon) | Clear the code. The team then uses the default Master Skill buttons. |
+| **Change servant** | Open the picker. Choose the new servant. The change stays in the draft until you tap **Apply**. |
+| **Remove servant** | Clear the slot. The app saves the change and returns to the editor. |
+
+### Choose Owned or Support
+
+- **Owned** holds a servant that you pick from the Atlas data. See [Select a Skill Version](#select-a-skill-version).
+- **Support** uses the battle config's Preferred Support servant. The slot stores no servant data of its own. The Script Maker displays the preferred support that the battle uses.
+
+A team has no battle config. The Support tab displays **Using Preferred Support** only. It does not list the preferred servants.
+
+A team can have one Support slot. When you apply Support to a new position, the app clears the previous Support position. The app also clears the owned servant and the skill versions of the new position. The Support tab displays a note when the change would clear a servant or another Support slot.
+
+Tap **Back** to keep the owned servant.
+
+A Support slot has no stored servant. If you switch it to **Owned** and tap **Apply**, the slot becomes empty. Select a servant to fill it. The Support tab also has the **Remove servant** action. It clears the slot and returns to the editor.
+
+### Select a Skill Version
+
+A servant can have several versions of one skill, for example a rank-up version. The servant detail lists each version in the Atlas data.
+
+- When a skill slot has more than one version, the versions display as tabs. Tap a tab to select the version for the slot.
+- When a skill slot has one version, the detail displays one row. The row has no tabs.
+- The row displays the skill name, the icon, and the description.
+- The app selects the newest version by default.
+- A skill slot without Atlas data displays **Generic configuration (skill not yet released)**.
+- When the Atlas data cannot resolve the servant, the header states that the Atlas data is unavailable. Each skill slot displays the generic configuration.
+
+The skill selection is a draft. Tap **Apply** to save it and return to the editor.
+
+## Equip the Mystic Code
+
+The editor row displays **No mystic code set** when the team has no code. Tap the row to open the picker. When the team has a code, the row displays the code name. Tap the row to open the Mystic Code screen.
+
+The Mystic Code screen lists the equipped code and its skills. It has these actions:
+
+| Action | Use |
+| ------ | --- |
+| **Change mystic code** | Open the picker. Tap a code to equip it. The app saves the code and closes the picker. |
+| **Clear** (trash icon) | Clear the code. The team then uses the generic Master Skill configuration. |
+
+The picker has a search field and **Display options**. The picker highlights the equipped code. **Display options** sets the view and the sort order.
+
+The Mystic Code screen and the picker have the gender toggle in the top bar. Tap it to switch the Mystic Code icons in the app between the male master and the female master.
 
 ## Use a Team in Several Scripts
 
-Open a battle script and tap **Select team** on the script card. See [Select the Team](script-maker.md#select-the-team).
+Several scripts can copy the same team. Each script runs with its own copy. When you edit the team, the copies do not change.
 
-Several scripts can select the same team. When you edit the team, the change applies to every script that selects it.
+**Overwrite with defaults** copies the current content of the team into the party. The party editor then displays the servants from the team.
+
+Open the team selector from the party editor of the script. See [Select the Team](script-maker.md#select-the-team).
+
+| Action | Use |
+| ------ | --- |
+| **Select team** | Copy the team into the script. Selecting the same team again keeps the local edits. |
+| **Overwrite with defaults** | Replace the party with the current content of its team. A confirmation dialog opens first. |
+| **Override with current team** | Replace a team with the current party of the script. The team keeps its name. A confirmation dialog opens first. |
+| **Save** | Save the current party of the script as a new team. |
 
 ## Troubleshooting
 
 | Problem | Review |
 | ------- | ------ |
-| A script card has empty team slots | The script selects no team. Tap **Select team** on the script card. |
-| The Mystic Code does not apply to a script | The script selects a different team. Each team carries its own Mystic Code. |
-| A servant slot has a generic placeholder | The slot is empty. Or the Atlas data cannot resolve the servant. |
+| A script card has empty party slots | The script has no party. Select a team from the party editor. See [Select the Team](script-maker.md#select-the-team). |
+| The Mystic Code does not apply to a script | The script runs with its own copy. Use **Overwrite with defaults** in the team selector to update the copy. |
+| History rows display the command only | The party changed after you recorded the actions. The rows display the Atlas data again when the party matches. See [Script Team and Field Display](script-team-and-field-display.md). |
+| A servant slot displays only a number | The slot is empty. |
+| A servant slot displays a stored name without a face | The Atlas data cannot resolve the servant. The slot uses the generic configuration. |
+| A skill slot displays **Generic configuration** | The Atlas data has no skill for the slot yet. |
+| The Support tab displays only **Using Preferred Support** | Teams are global. The battle config supplies the preferred support. |
 
 ## Related Documentation
 

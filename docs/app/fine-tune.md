@@ -114,6 +114,7 @@ The Similarity settings control how strictly FGA matches an image. A high value 
 ## Related Documentation
 
 - [Settings](settings.md)
+- [Template Overrides](template-overrides.md)
 - [Battle Launcher](../battle-setup/launcher.md)
 - [Preferred Support](../battle-setup/support.md)
 - [Auto Battle](../scripts/in-battle/auto-battle.md)

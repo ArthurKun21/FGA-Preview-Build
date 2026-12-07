@@ -41,11 +41,11 @@ Unlike regular skills, the append skill screen cannot be read with OCR. The scri
 >
 > You must select a servant before starting. The script will exit if no servant is selected.
 
-![Level Append](<../assets/scripts/Level Append Old.png>)
+![Level Append](../assets/scripts/Level-Append-Old.png)
 
 Other servers with 3 appends
 
-![Level Append Extended](<../assets/scripts/Level Append Extended.png>)
+![Level Append Extended](../assets/scripts/Level-Append-Extended.png)
 
 JP version with 5 appends
 
