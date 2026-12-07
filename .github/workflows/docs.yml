@@ -35,6 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          # git-revision-date-localized needs full history; shallow clones fail strict builds.
+          fetch-depth: 0
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.1
