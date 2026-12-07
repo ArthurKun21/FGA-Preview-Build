@@ -39,6 +39,19 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           secret-pat: ${{ secrets.PAT }}
 
+      - name: Upload app docs
+        if: ${{ steps.prepare_changelog.outputs.commit-count-diff > 0 }}
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: app-docs
+          path: |
+            docs/**
+            !docs/.DS_Store
+            !docs/README.md
+            !docs/robots.txt
+          include-hidden-files: true
+          if-no-files-found: error
+
       - name: Set FGA version
         env:
           COMMIT_COUNT: ${{ steps.prepare_changelog.outputs.commit-count }}
@@ -105,6 +118,32 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Download app docs
+        if: ${{ needs.build-app.outputs.CREATE_RELEASE == 'true' }}
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: app-docs
+          path: ${{ runner.temp }}/app-docs
+
+      - name: Sync app docs
+        if: ${{ needs.build-app.outputs.CREATE_RELEASE == 'true' }}
+        run: |
+          src="$RUNNER_TEMP/app-docs"
+          # The artifact may extract the docs/ contents either at the root or under docs/.
+          if [ -d "$src/docs" ]; then
+            src="$src/docs"
+          fi
+
+          # Overlay the app docs onto this repo's docs/ without deleting build-only files
+          # (changelog/, images/, and build-specific assets stay untouched).
+          cp -R "$src/." docs/
+
+          # Keep this repo's Changelog nav entry active after overwriting .nav.yml.
+          sed -i 's/^  # - Changelog: changelog\/$/  - Changelog: changelog\//' docs/.nav.yml
+          grep -q '^  - Changelog: changelog/$' docs/.nav.yml || echo "::warning::Could not confirm the Changelog nav entry in docs/.nav.yml"
+
+          git status --short
+
       - name: Update CHANGELOG.md
         if: ${{ needs.build-app.outputs.CREATE_RELEASE == 'true' }}
         env:
@@ -131,7 +170,7 @@ jobs:
 
           printf '%s\n' "$CHANGELOG" > docs/changelog/pre-${{ needs.build-app.outputs.COMMIT_COUNT_OUTPUT }}.md
 
-          git add CHANGELOG.md docs/changelog/pre-${{ needs.build-app.outputs.COMMIT_COUNT_OUTPUT }}.md
+          git add CHANGELOG.md docs
           git commit -m "Update CHANGELOG.md @ ${CURRENT_DATE_TIME}"
           git push -u origin update-release-${{ needs.build-app.outputs.COMMIT_COUNT_OUTPUT }}
 
