@@ -14,20 +14,25 @@ The Battle Launcher is the main control panel for battle automation. Use it to s
 
 ## Overview
 
-The Battle Launcher opens when you tap the FGA overlay button and you have one or more battle configs. It gives you access to the run options, the config details, and the common settings. You do not need to leave the game.
+Use the launcher to review a config and start a session from the game.
+If the list is empty, create a config in the [Library](../app/library.md).
 
 ## How to Access
 
 1. Create at least one **Battle Config** in the FGA app.
-2. Open FGO and go to a quest screen.
+2. Open the quest screen in FGO.
 3. Tap the FGA overlay button.
-4. The Battle Launcher opens.
+4. Check that the **Battle** launcher opens.
+
+On the support screen, the launcher can also offer [Support Image Maker](../scripts/support-image-maker.md).
+Use **Start** for a battle. Select **Support Image Maker** only to capture images.
 
 ---
 
 ## Layout
 
-The Battle Launcher has two panels.
+On a narrow screen, open the config selector to see the list. Select a config to return to its details.
+On a wide screen, the list and details appear together:
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
@@ -38,11 +43,11 @@ The Battle Launcher has two panels.
 │   List                │                                     │
 │                       │   (Content changes with the tab)    │
 │   • Config 1          │                                     │
-│   • Config 2  ★       │                                     │
+│   • Config 2  ♥       │                                     │
 │   • Config 3          │                                     │
 │   ...                 │                                     │
 │                       ├─────────────────────────────────────┤
-│                       │    [Run] [Info] [More Settings]     │
+│                       │ [Run Options] [Info] [More Settings]│
 └───────────────────────┴─────────────────────────────────────┘
 ```
 
@@ -50,7 +55,7 @@ The Battle Launcher has two panels.
 
 ## Battle Config List
 
-The left panel shows the battle configs for the current game server.
+The list contains battle configs for the current game server.
 
 ### Select a Config
 
@@ -58,7 +63,7 @@ The left panel shows the battle configs for the current game server.
 - FGA fills the selected config with the primary color.
 - A heart icon marks a favorite config.
 - FGA scrolls the selected config into view. It does this when the list opens and when you change the sort order.
-- If the current server has no configs, the list shows **No configs**.
+- If no config appears, check the server in the [config editor](config.md#farming).
 
 ### Sort Configs
 
@@ -71,13 +76,13 @@ Use the sort button at the top of the list. You can sort the configs by these op
 | **Most Used** | Highest usage count first |
 | **Least Used** | Lowest usage count first |
 | **Recently Used** | Most recent last-used time first |
-| **Older Used** | Oldest last-used time first |
+| **Oldest Used** | Oldest last-used time first |
 
 ---
 
 ## Details Panel
 
-The right panel shows the selected config. It has three tabs at the bottom. The tab row shows icons only. The tab names are **Run Options**, **Info**, and **More Settings**. Tap an icon to change the view. Swipe does not change the tab.
+Use the tabs to change the view. **Info** requires a config. **Start** requires a config that FGA can load.
 
 | Icon | Tab | Purpose |
 |------|-----|---------|
@@ -97,7 +102,7 @@ The Refill section controls what FGA does when AP runs out.
 
 #### Refill Resources
 
-The resource chips are **Copper**, **Blue**, **Silver**, **Gold**, and **SQ**. Each chip shows the saved count for that type in parentheses. The selected chip does not show a count.
+Each button includes the saved count in parentheses. The **Refill** heading identifies the selection.
 
 Tap a chip to select that resource. Tap a different chip to replace the selection. Tap the selected chip again to clear the selection. Only one resource is active at a time.
 
@@ -109,8 +114,9 @@ Tap a chip to select that resource. Tap a different chip to replace the selectio
 | **Gold** | Gold Apple. Restores 100% of max AP. |
 | **SQ** | Saint Quartz. Restores 100% of max AP. |
 
-> [!NOTE]
-> If you enable **Hide SQ in AP Resources**, FGA disables the SQ chip. You cannot select it. This prevents an accidental use of SQ. See the More Settings tab.
+> [!WARNING]
+> **Hide SQ in AP Resources** disables the SQ button. A previous selection can still spend Saint Quartz.
+> Clear the selection before you hide SQ. See [AP management](../scripts/in-battle/resources/energy-refill.md#wait-without-spending-resources).
 
 #### Refill Count
 
@@ -123,11 +129,13 @@ FGA keeps a separate count for each resource type.
 
 #### Wait for AP Regeneration
 
-When you enable this option, the script waits for AP to regenerate on its own. It does not use apples. The script checks every 1 minute if AP is enough for another run.
+With this option on, FGA waits 60 seconds if no refill is available or the next run is the last one.
+On earlier runs, FGA can spend the selected resource. Clear the selection to wait without spending resources.
 
 #### Over Recharge AP
 
-When you enable this option, FGA refills AP above your maximum. FGA uses the largest number of apples that fits.
+FGA uses the maximum quantity in the game dialog if it fits the remaining count.
+Otherwise, it checks the minimum. If the minimum exceeds the remaining count, FGA stops before spending the items.
 
 > [!NOTE]
 > FGA enables this option only when you select Copper, Blue, or Silver. FGA disables it for Gold, for SQ, and when you select no resource.
@@ -142,7 +150,7 @@ This selector sets the start point of the skill command. It shows the wave and t
 
 ### Limits
 
-The Limits section sets the conditions that stop the script. The section header has the **Default** and **Reset All** buttons.
+Run and drop limits can stop the script. Teapot and pod limits control item use.
 
 Each limit has a checkbox and a count. Enable the checkbox to use the limit. Set the count with the stepper. The text under each limit shows the default count for that limit.
 
@@ -156,18 +164,20 @@ Stop the script after it collects a set number of Craft Essence drops. The range
 
 #### Skip Consumables Check
 
-When you enable this switch, the script does not check the consumables state. FGA does not manage teapots or Ordeal Call Storm Pods. FGA also disables the Teapots limit. Disable this switch to check the consumables state again.
+This switch disables teapot controls and skips checks for both items. The pod control can remain visible.
+Check both switches in the game. FGA leaves them unchanged when it skips these checks.
 
 #### Teapots
 
-Use teapots to finish battles at once. Set the maximum number of teapots to use.
+Set **Remaining Teapots** to limit [teapot use](../scripts/in-battle/resources/teapots.md) for extra bond points.
 
 > [!NOTE]
 > Disable **Skip Consumables Check** to use this limit.
 
 #### Ordeal Call Storm Pods
 
-Use Ordeal Call Storm Pods to finish battles at once. Set the maximum number of pods to use. The count range is 1 to 9. FGA uses this limit only for non-Ordeal Call quests.
+Set **Remaining Ordeal Call Pods** from 1 to 9 for quests with an optional [pod switch](../scripts/in-battle/resources/storm-pods.md).
+This setting cannot change an Ordeal Call quest's entry requirements.
 
 > [!NOTE]
 > Disable **Skip Consumables Check** to use this limit.
@@ -188,14 +198,14 @@ If the config tracks no material, the section shows **Materials** with the value
 - It sets each count to the default value in the config.
 - It enables every tracked material and sets its count to the default value.
 
-**Reset All** does these actions:
+**Reset all** does these actions:
 
-- It disables all limits.
+- It disables run, CE, teapot, and pod limits.
 - It sets every count to 1.
 - It enables every tracked material and sets its count to 1.
 
 > [!NOTE]
-> FGA disables the **Reset All** button until you change a limit from its reset state.
+> Both buttons enable all tracked materials. Check the material counts before you start.
 
 ---
 
@@ -216,10 +226,11 @@ The Info tab shows a summary of the selected config. You do not need to open the
 You can also do these tasks in the Info tab.
 
 - Select a different script for the config.
-- Enable or disable **Skip Servant Face Card Check**.
+- Enable or disable **Skip servant face-card checks**.
 - Enable or disable a preferred support servant.
 
-The Scripts and Command Cards section has a pager. Use **Previous** and **Next** to move through the waves and turns. Each page shows the script commands and the command card setup for that wave and turn. The command card setup selector shows the active setup. It is read-only in this tab.
+Use **Previous** and **Next** to review each wave and turn.
+Each page includes the commands and active card setup. To change the setup, open the [card editor](card-priority.md).
 
 FGA shows the timestamps with the date and time format that you set in the app settings.
 
@@ -236,7 +247,7 @@ These settings apply to the current game server.
 | Setting | Description |
 |---------|-------------|
 | **Return to Main screen** | Return to the main menu after the runs finish |
-| **Exit on Preset Quest** | Stop the script when it finds a preset or daily quest |
+| **Exit on Preset Quest** | Stop when FGA cannot detect the party indicator during the preset quest check. |
 | **Send Friend Request** | Override the friend request behavior of the battle config |
 | **Manual Battle Config** | Skip battle screen automation |
 
@@ -263,7 +274,7 @@ These settings apply to the whole app.
 | **Stop on Bond Level Up** | Stop the script when a servant reaches the target bond level |
 | **Bond Level Target** | The bond level that stops the script. The range is 10 to 16. |
 | **Screenshot Bond** | Save a screenshot of each bond level up to the `bond` folder |
-| **Exit on Manual Support Selection** | Stop the script when you select a support by hand |
+| **Exit on Manual Support Selection** | Pause for manual support. Select the support before you resume. |
 | **Debug mode** | Highlight the regions that FGA matches on the screen |
 
 > [!NOTE]
@@ -275,8 +286,8 @@ These settings apply to the whole app.
 
 1. Select a battle config from the list.
 2. Set the run options, such as the refill and the limits.
-3. Go to a quest selection screen in FGO.
-4. Tap the **Play** button on the FGA overlay.
+3. Check the active script and the party.
+4. Tap **Start** in the launcher.
 
 ---
 
@@ -286,10 +297,11 @@ During a run, FGA tracks these values.
 
 - The number of completed runs.
 - The materials collected, when you set a material limit.
-- The CEs collected, when you set a CE limit.
-- The apples used, per type.
+- The CE drops that FGA detects, even without a CE limit.
+- The quantity of the selected refill resource that FGA used.
 
-The script stops when it reaches one limit. When the script reaches a limit, that limit turns off and its count returns to the default value.
+FGA stops when it reaches the run limit, CE target, or any enabled material target.
+See [History](../app/history.md) to review the result.
 
 ---
 
@@ -299,7 +311,7 @@ The script stops when it reaches one limit. When the script reaches a limit, tha
 
 1. Set an exact apple count. This stops FGA from using more apples than you want.
 2. Use Blue or Silver apples for short sessions. Use Gold apples for long sessions.
-3. Enable **Wait for AP Regeneration** for casual overnight runs that use no apples.
+3. Clear the refill selection before you use **Wait for AP Regeneration** without apples.
 
 ### Set Safe Limits
 
@@ -315,9 +327,10 @@ The script stops when it reaches one limit. When the script reaches a limit, tha
 
 ### Run Until AP Runs Out
 
-1. Do not select a refill resource.
-2. Do not enable any limit.
-3. Start the script. It runs until your AP is empty, and then it stops.
+1. Clear the refill selection.
+2. Disable **Wait for AP Regeneration**.
+3. Review the other stop conditions.
+4. Start the script. FGA stops at the AP prompt unless another condition stops it first.
 
 ---
 

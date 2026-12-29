@@ -73,14 +73,17 @@ active and opens the copy in the editor.
 
 ### Delete a rule
 
-Tap the delete icon on a rule card, or open the overflow menu and tap **Delete**. A confirmation
-dialog opens. The app keeps at least one rule. If you try to delete the last rule from the editor,
-a message says that the last rule cannot be deleted.
+Tap the delete icon on a rule card or select **Delete** in the editor menu.
+If the rule is active, the dialog names the rule that will become active.
+
+> [!WARNING]
+> Deleting a rule also deletes its notes and all its wave and turn settings.
+> Check the rule name before you approve the deletion. Each config must keep at least one rule.
 
 ### Notes
 
-Tap the **Notes** row in the rule editor or on the rule card. The notes editor opens. Tap the save
-icon to keep the text. Tap the back arrow to close the editor without saving.
+Tap **Notes** in the rule editor or on the card. Use the save icon to keep the text.
+If you leave with unsaved changes, choose whether to discard them. Cancel the dialog to continue editing.
 
 ### Rule-level options
 
@@ -107,6 +110,10 @@ shows **WAVE N** or **WAVE N TURN M**.
 - Tap the delete icon on an entry header to delete that entry. The icon shows only when the rule
   has more than one wave or the wave has more than one turn.
 - Deleting the only turn in a wave deletes the wave. A rule always keeps one wave with one turn.
+
+Review the wave or turn number in the deletion dialog. Later entries move up one position.
+**Reset to default order** affects only the indicated sort order for the current rule, wave, and turn.
+If a save fails, check storage access before you retry.
 
 The app saves most command-card options per wave and turn. One turn can use a different card
 order, servant order, or chain strategy from the next.
@@ -414,7 +421,7 @@ hand. The simulation uses the same card-selection pipeline as the battle automat
   card type, affinity, or stunned state.
 - Drag the **Attack Sequence** items to move enabled NPs between the three attack slots.
   Face-card slots fill from the configured face-card priority.
-- Tap **Reset** in the top bar to restore the sample hand and the default attack sequence.
+- Tap **Reset simulation cards**. Approve the reset to restore the sample hand, disable all NPs, and reset the sequence.
 
 The hand is temporary and is not saved to the battle config. It stays while you move between
 wave and turn entries in the open editor. The hand clears when you reset it or close the editor.

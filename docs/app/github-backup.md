@@ -15,9 +15,8 @@ tags:
 
 GitHub Backup stores your battle configs in a GitHub repository. The configs stay on your device, and the repository holds a copy.
 
-FGA does not send or write data until you start a sync. A sync runs in two steps. First, FGA compares the device with the repository. Second, you pick a resolution for each difference and tap **Apply**.
-
-FGA does not sync in the background. A sync starts only when you open the sync screen and tap a button.
+FGA contacts GitHub when you test the connection or check for changes.
+Review each difference before you select **Apply**. FGA starts a sync only at your request.
 
 ## Key Features
 
@@ -35,7 +34,8 @@ The configuration pane holds three fields:
 
 Tap **Show** to read the token text. Tap **Hide** to mask the token text again.
 
-The token grants access to the repository. FGA stores the token encrypted on the device, and sends the token only in requests to GitHub.
+The token grants access to the repository. FGA encrypts the token on your device.
+The [settings backup](storage.md) excludes the token. Enter the token again when you configure a new device.
 
 Tap **Save** to store the account name, the repository name, and the token. FGA needs an account name and a repository name before it can save.
 
@@ -46,7 +46,7 @@ Tap **Test connection** to check the values before the first sync. The result sh
 | Result | Meaning |
 | ------ | ------- |
 | Connected as `<login>`. The repository is accessible | The account, the repository, and the token are correct |
-| The token was rejected. Check the token and its repo scope | GitHub did not accept the token |
+| Token error | GitHub did not accept the token. Check the token and its repository access. |
 | The repository was not found. Check the account and repository names, or create the repository at github.com/new | FGA did not find the repository. The account name or the repository name is wrong |
 | Could not reach GitHub. Check your connection and try again | The device cannot reach GitHub |
 
@@ -63,7 +63,7 @@ The GitHub Backup section shows four rows:
 
 The **Last sync** row uses the date and time formats from the Appearance section.
 
-The **Sync battle configs** row is disabled until you configure the backup.
+FGA enables **Sync battle configs** after you configure the backup.
 
 ### Sync battle configs
 
@@ -81,24 +81,29 @@ The diff list groups each config by its state:
 
 The list also shows the number of configs that are already up to date.
 
-Tap a resolution chip to select it. Tap the chip again to clear the selection. FGA enables the **Apply** button only when every changed config has a resolution. If a changed config has no resolution, the screen shows "Resolve every changed config to apply."
+Select an action for each difference. Tap the same action again to clear the selection.
+FGA requires a choice for each config in **Changed on both sides** before you can apply changes.
 
-Tap **Apply** to run the sync. A notification shows the progress while the sync runs.
+> [!WARNING]
+> **Delete local** deletes the copy on your device. **Delete backup** deletes the copy in the repository.
+> Check the direction of each change before you proceed.
 
-Each config row shows the status of the last apply:
+Tap **Apply** to start the sync. The progress indicator shows the current operation.
+
+Each config row shows the status of the latest sync:
 
 | Status | Meaning |
 | ------ | ------- |
-| Pending | The apply did not reach this config yet |
+| Pending | FGA has yet to process this config |
 | Syncing | FGA processes this config now |
-| Synced | The apply finished for this config |
-| Failed | The apply failed for this config. The row shows the reason |
+| Synced | FGA completed the action for this config |
+| Failed | FGA could not complete the action. The row shows the reason |
 
 ## Tips for Best Results
 
-- Tap **Check for changes** before every apply. The diff then shows the current state of the backup.
+- Tap **Check for changes** before each sync. Review the latest differences.
 - Use a private repository. The battle configs are your own data.
-- Use **Ignore** for configs that you want to skip in one apply. The config stays out of the sync.
+- Use **Ignore** to skip a config for this sync.
 - Keep a local backup file in Storage Settings as well. A backup file restores the settings on a new device without a network.
 
 ## Troubleshooting
@@ -106,7 +111,7 @@ Each config row shows the status of the last apply:
 | Problem | Solution |
 | ------- | -------- |
 | GitHub Backup is not configured yet. | Open **Configure GitHub**. Enter the account name, the repository name, and the access token. Tap **Save**. |
-| The access token was rejected. Check the token and its repo scope. | Create a new personal access token with the `repo` scope. Enter the token. Tap **Save**. |
+| GitHub rejects the token | Check the token permissions. If necessary, create a replacement token. Enter the token. Tap **Save**. |
 | The backup repository was not found. | Check the account name and the repository name. Create the repository at github.com/new if it does not exist. |
 | The backup changed while syncing. Check for changes and resolve again. | Another device wrote to the repository during the apply. Tap **Check for changes** and resolve the diff again. |
 | GitHub API rate limit reached. Try again later. | Wait a few minutes. Then tap **Check for changes** again. |

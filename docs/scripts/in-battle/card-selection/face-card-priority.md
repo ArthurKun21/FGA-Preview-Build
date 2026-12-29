@@ -33,9 +33,12 @@ In `pre-2614`, card priority was a single list of two-letter codes, and the crit
 ```mermaid
 flowchart TD
     A[Read the 5 face cards] --> B[Read the type, the affinity,<br/>the critical state, and the owner]
-    B --> C[Rank by servant order<br/>when servant priority is on]
+    B --> M{Full custom match?}
+    M -->|Yes| N[Use the three matching cards in order]
+    M -->|No| C[Rank by servant order<br/>when servant priority is on]
     C --> D[Rank by card priority]
-    D --> E[Fill the face-card positions of the sequence]
+    D --> R[Apply the chain and rearrangement rules]
+    R --> E[Fill the face-card positions of the sequence]
 ```
 
 ## The Card Code
@@ -92,7 +95,7 @@ The order does three things:
 
 ## Critical Star Priority
 
-The **Use Critical Star Priority** switch controls the critical variants of the cards. The switch belongs to one wave and turn, and not to the whole config.
+**Use Crit Stars Priority** controls the critical variants of the cards for one wave and turn.
 
 Turn the switch off, and the list holds nine non-critical cards. Turn the switch on, and FGA adds the critical variant of each weak card and each normal card. FGA puts each critical variant directly above its non-critical twin. The list then holds 15 cards:
 
@@ -146,7 +149,8 @@ The servant list holds all six positions. FGA adds the positions that you leave 
 
 ### How the Sort Works
 
-Turn servant priority off, and FGA sorts only by the card code. Two cards with the same code then sort by critical percentage, and the higher percentage comes first.
+With servant priority off, FGA sorts by card code. For the same code, the higher critical percentage comes first.
+Cards without a matching priority entry follow the ranked cards in their original order.
 
 Turn servant priority on, and FGA sorts in this order:
 
@@ -186,7 +190,7 @@ Three cards of one type give a bonus. FGA can also try to form these chains in a
 
 - Check that you edit the wave and turn that the battle uses.
 - Check the **Use Servant Priority** switch. The servant order comes before the card order.
-- Check the **Use Critical Star Priority** switch. The switch changes the length of the list.
+- Check **Use Crit Stars Priority**. The switch changes the length of the list.
 - Check the card code. A code of three letters must match a real card.
 
 ### My best card comes last

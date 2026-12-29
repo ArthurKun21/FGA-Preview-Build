@@ -1,225 +1,57 @@
 ---
 title: Support List Refresh
-description: Understand how FGA Preview scrolls and refreshes the support list when searching for preferred servants, including timeout handling and retry behavior.
+description: Set the swipe and refresh limits. Check when FGA changes class, reloads the list, or tries the fallback mode.
 tags:
     - support
     - refresh
-    - scroll
-    - configuration
+    - battle
 ---
 
 # Support List Refresh
 
-Learn how FGA scrolls through and refreshes the support list when it searches for preferred servants. This covers scroll limits, refresh timing, and automatic retries.
+FGA searches the visible support entries first. A swipe reveals more entries in the same list.
+A refresh requests another list from the game.
 
-## Overview
+## Set the search limits
 
-When FGA cannot find a matching support in the visible part of the list, it scrolls down and refreshes the list. This guide explains how these steps work.
+1. Open **Settings → Fine-tune → Fine-tune**.
+2. Select **Support**.
+3. Set **Swipes per Update**.
+4. Set **Max Updates**.
 
-## Key Features
+| Setting | Default | Range | Effect of zero |
+| --- | ---: | ---: | --- |
+| **Swipes per Update** | 10 | 0–35 | FGA checks the visible entries without scrolling. |
+| **Max Updates** | 25 | 0–50 | FGA searches the initial list without a refresh. |
 
-- **Automatic scrolling**: Scrolls through the support list looking for matches
-- **Smart refresh timing**: Waits for refresh button availability
-- **Configurable limits**: Set maximum swipes and refresh attempts
-- **Connection retry handling**: Automatic recovery from network issues
-- **Early refresh detection**: Optimizes when no scrollbar is present
+For a quick test, set both values to zero. Check the [fallback mode](selection-modes.md) first.
+**First** can select a support that does not meet your preferred requirements.
 
----
+## Search order
 
-## Support Selection Loop
+1. FGA waits for the support list to load.
+2. It selects the [configured class](class-picker.md) when necessary.
+3. It checks the visible entries. If a support matches, FGA selects it.
+4. If more entries are available, FGA scrolls up to the swipe limit.
+5. With **Also check the All class** on, FGA tries **All** before it refreshes. The swipe count starts again.
+6. If the refresh limit permits another update, FGA refreshes the list and repeats the search.
+7. When the search ends without a match, FGA scrolls to the top and tries the fallback.
 
-The support selection follows a structured loop:
+An empty list or a missing scrollbar can cause an earlier refresh.
+This still counts toward **Max Updates**. If you leave the support screen, FGA ends the search for that screen.
 
-```mermaid
-flowchart TD
-    A[Wait for Support Screen to Load] --> B[Check for No Supports Message]
-    B --> C{Supports Present?}
-    C -->|Yes| D[Run Selection Provider]
-    C -->|No/Refresh| B
-    D --> E{Result?}
-    E -->|Done| F[Selection Complete]
-    E -->|Scroll Down| G{Max Swipes Reached?}
-    E -->|Refresh| B
-    G -->|No| D
-    G -->|Yes| B
-```
+## Refresh timing
 
----
-
-## Scrolling Behavior
-
-### Scroll Mechanism
-
-FGA scrolls down the support list by performing a swipe gesture:
-
-- Swipe starts from a position in the lower portion of the list
-- Swipe ends at a position in the upper portion
-- This smoothly scrolls the list down to reveal more supports
-
-### Swipes Per Update
-
-Configure the maximum number of scroll attempts before refreshing:
-
-| Setting     | Description                         |
-| ----------- | ----------------------------------- |
-| **Default** | 10 swipes                           |
-| **Low**     | Quick refresh cycles                |
-| **High**    | Exhaustive scrolling before refresh |
-
-After reaching the maximum swipes, FGA refreshes the list and starts from the top.
-
-### Scrollbar Detection
-
-FGA monitors the scrollbar position to optimize behavior:
-
-| Scrollbar State  | Behavior                            |
-| ---------------- | ----------------------------------- |
-| **At Top**       | Continue scrolling down             |
-| **Moved**        | Continue scrolling if not at bottom |
-| **At Bottom**    | Trigger refresh (list exhausted)    |
-| **No Scrollbar** | Early refresh (short list)          |
-
-### Early Refresh
-
-When the support list is short (no scrollbar), FGA performs an "early refresh" instead of attempting to scroll. This saves time when the current list cannot possibly contain more matches.
-
----
-
-## Refresh Mechanism
-
-### Refresh Process
-
-1. **Check Availability**: Verify refresh button is available
-2. **Wait if Needed**: Wait for refresh cooldown if button unavailable
-3. **Click Refresh**: Tap the refresh button
-4. **Confirm Dialog**: Click "Yes" on confirmation dialog
-5. **Wait for Load**: Wait until new list is fully loaded
-6. **Navigate to Class**: Return to configured class tab
-
-### Refresh Button Availability
-
-The game enforces a cooldown between refreshes. FGA handles this automatically:
-
-- Checks if refresh button is currently available
-- If unavailable, waits up to 10 seconds
-- Proceeds with refresh once button becomes available
-
-### Max Updates
-
-Configure the maximum number of refresh attempts:
-
-| Setting     | Description                    |
-| ----------- | ------------------------------ |
-| **Default** | 25 refreshes                   |
-| **Low**     | Quick timeout, faster fallback |
-| **High**    | More attempts to find match    |
-
-After reaching the maximum refreshes without finding a match, FGA uses the fallback behavior.
-
----
-
-## Connection Handling
-
-FGA automatically handles connection issues during support selection:
-
-### Retry Behavior
-
-When a connection error is detected:
-
-1. FGA identifies the error state
-2. Waits for retry dialog if applicable
-3. Attempts automatic reconnection
-4. Continues support selection after recovery
-
-### Dialog Handling
-
-FGA monitors for dialog states:
-
-- **Connection Error**: Triggers retry mechanism
-- **Support Dialog Open**: Waits for dialog to close
-- **Update Dialog**: Handles through connection retry
-
----
-
-## Also Check All Integration
-
-When "Also Check All" is enabled:
-
-```mermaid
-flowchart TD
-    A[Search Class Tab Exhausted<br/>scrolled + refreshed] --> B{Also Check All<br/>Enabled?}
-    B -->|Yes| C[Switch to All Tab]
-    B -->|No| D[Fallback Behavior]
-    C --> E[Reset Swipe Count<br/>Search All Tab]
-```
-
-The "Also Check All" search:
-
-- Resets the swipe counter
-- Switches to the All class tab
-- Performs a full search of that tab
-- Only happens once before fallback
-
----
-
-## Fallback Behavior
-
-When no match is found after all attempts:
-
-1. **Scroll to Top**: Returns list to the beginning
-2. **Use Fallback Mode**: Based on support selection configuration
-3. **Continue Script**: May select first available or exit
-
-Fallback is triggered when:
-
-- Maximum refreshes exceeded
-- Both class tab and All tab (if enabled) exhausted
-- No matching supports found anywhere
-
----
+If the refresh button is unavailable, FGA checks it at one-second intervals for up to 10 seconds.
+It then waits another half second before the refresh attempt.
+FGA waits for the game dialogs to close and the new list to load.
+It selects the configured class again.
 
 ## Troubleshooting
 
-### Refresh taking too long
+- **FGA refreshes too soon:** Check the swipe limit and the scrollbar. Check the active class tab.
+- **FGA searches too long:** Reduce **Max Updates**. Review the servant, CE, and friend requirements.
+- **FGA waits for you:** Check whether the config uses **Manual** as its primary or fallback mode.
+- **A swipe misses entries:** Review **Swipe duration** and **Swipe Multiplier** in [Fine-tune](../../../app/fine-tune.md).
 
-- Refresh button may be on cooldown
-- FGA waits up to 10 seconds for availability
-- This is normal after recent refreshes
-
-### List not loading after refresh
-
-- Connection issues may be occurring
-- FGA handles retries automatically
-- Check your network connection
-
-### Scrolling past matches
-
-- Scroll speed may be too fast
-- Swipe timing includes delay for stability
-- Matches are checked between each swipe
-
-### Refresh loop without progress
-
-- No matching supports exist in friend list
-- Requirements may be too strict
-- Check configuration and relax constraints
-
-### Class tab not switching after refresh
-
-- Class selection happens after list loads
-- Small delay is normal (0.5 seconds)
-- Verify class setting in configuration
-
-### "Also Check All" not triggering
-
-- Only activates after class tab is exhausted
-- Must scroll and refresh class tab first
-- Check that option is enabled for your class
-
----
-
-## Related Documentation
-
-- [Selection Modes](selection-modes.md) - Overview of selection behavior
-- [Class Selection](class-picker.md) - Class tab configuration
-- [Preferred Servant Selection](preferred-servant.md) - Servant matching criteria
+See [Preferred Support](../../../battle-setup/support.md) to change the search criteria.

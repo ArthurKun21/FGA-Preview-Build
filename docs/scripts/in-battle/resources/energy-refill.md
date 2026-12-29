@@ -1,208 +1,79 @@
 ---
 title: Apple Refill and AP Management
-description: Configure automatic AP refill with apples in FGA. Manage stamina resources, set refill limits, and optimize apple usage for farming.
+description: Select one AP refill resource, limit its use, or wait for natural AP regeneration.
 tags:
     - battle
-    - stamina
     - apples
     - refill
 ---
 
 # Apple Refill and AP Management
 
-Automatically manage your AP (Action Points) during farming sessions.
+Action Points (AP) let you start quests. When the game requests more AP, FGA can use a resource, wait, or stop.
+The [Battle Launcher](../../../battle-setup/launcher.md) stores the selection and amounts for each game server.
 
-## Overview
+> [!WARNING]
+> Saint Quartz (SQ) is premium currency. **Hide SQ in AP Resources** disables the SQ button but keeps any previous selection.
+> **Wait for AP Regeneration** also permits resource use before the last run.
 
-FGA can automatically refill your AP when it runs out by using various apple types or Saint Quartz. Configure which resources to use, set limits on consumption, and optionally wait for natural AP regeneration instead of using items.
+## Wait without spending resources
 
-## Key Features
+1. Open **More Settings** in the launcher.
+2. Disable **Hide SQ in AP Resources** so that you can inspect the full selection.
+3. Open **Run Options**.
+4. If a resource is active under **Refill**, select it again to clear the selection.
+5. Check that the heading says **Refill: None**.
+6. Enable **Wait for AP Regeneration**.
+7. If necessary, enable **Hide SQ in AP Resources** again.
 
-- **Multiple Apple Types**: Support for all apple colors and Saint Quartz
-- **Refill Limits**: Control maximum resources used
-- **Auto-Decrement**: Automatically reduce remaining limit after use
-- **AP Regeneration Wait**: Option to wait instead of using apples
-- **Stamina Over-Recharge**: Use multiple apples at once when available
+FGA closes the AP prompt and waits 60 seconds before it tries again.
+To stop at the AP prompt instead, keep the selection empty and disable **Wait for AP Regeneration**.
 
-## Refill Resources
+## Limit resource use
 
-| Resource         | AP Restored | Max Per Refill |
-| ---------------- | ----------- | -------------- |
-| **Gold Apple**   | Full AP     | 1              |
-| **Silver Apple** | 50% AP      | 2              |
-| **Bronze/Blue Apple** | 40 AP      | 3 or 4 Depends on Master Level           |
-| **Copper Apple** | 10 AP       | Depends on Master Level             |
-| **Saint Quartz** | Full AP     | 1              |
+1. Open **Run Options**.
+2. Select one resource under **Refill**.
+3. Set the maximum quantity that FGA can spend, from 0 to 9999.
+4. Check the resource name and the quantity before you start.
 
-## How Apple Refill Works
+Each button includes the saved quantity for that resource. Selecting another resource replaces the current selection.
+Zero prevents further use of that resource.
 
-```text
-┌─────────────────────────────────────────┐
-│       Stamina Screen Detected           │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Check Refill Settings                │
-│    • Refill enabled?                    │
-│    • Resources configured?              │
-│    • Limit reached?                     │
-└─────────────────────┬───────────────────┘
-                      │
-         ┌────────────┴────────────┐
-         │ Can Refill?             │ Cannot
-         ▼                         ▼
-┌─────────────────┐    ┌─────────────────┐
-│  Select Apple   │    │  Wait for Regen │
-│  Click Refill   │    │  or Exit Script │
-└────────┬────────┘    └─────────────────┘
-         │
-         ▼
-┌─────────────────────────────────────────┐
-│    Confirm Refill Amount                │
-│    (for multi-use apples)               │
-└─────────────────────┬───────────────────┘
-         │
-         ▼
-┌─────────────────────────────────────────┐
-│    Update Refill Counter                │
-└─────────────────────────────────────────┘
-```
+| Button | Resource | AP per item |
+| --- | --- | --- |
+| **Copper** | Copper apple | 10 |
+| **Blue** | Bronze apple | 40 |
+| **Silver** | Silver apple | 50% of maximum AP |
+| **Gold** | Gold apple | 100% of maximum AP |
+| **SQ** | Saint Quartz | 100% of maximum AP |
 
-## Configuration Options
+## When does FGA wait?
 
-### Selecting Refill Resources
+| Condition at the AP prompt | Wait enabled | Wait disabled |
+| --- | --- | --- |
+| Last run with a run limit | Wait | Use the selected resource if the limit permits it. Otherwise stop. |
+| Earlier run or no run limit, with a selection and a positive balance | Try the refill | Try the refill |
+| No selection or no remaining balance | Wait | Stop with **AP Ran Out** |
 
-Select which apple types FGA can use:
+For example, set a limit of three runs and select two gold apples.
+With waiting enabled, FGA can spend apples on runs one and two. It waits if run three needs more AP.
 
-1. Open your server configuration
-2. Navigate to refill settings
-3. Select which apple types to use
+## Over Recharge AP
 
-### Wait for AP Regeneration
+This option applies to **Copper**, **Blue**, and **Silver**.
+FGA reads the maximum quantity in the game dialog. If that quantity fits the remaining limit, FGA selects it.
+Otherwise, FGA reads the minimum quantity. With **Over Recharge AP** off, FGA reads only the minimum.
 
-When enabled, FGA waits for natural AP regen instead of using apples:
+If the minimum exceeds the remaining limit, FGA stops before it taps **OK**.
+It also stops if it cannot read a required amount or find **OK**.
+Gold apples and SQ use one item per refill.
 
-- Checks every 60 seconds
-- Useful for overnight farming
-- Conserves apple resources
-- Only activates when refill not possible/allowed
+## Check the refill count
 
-## Apple Efficiency
+FGA counts items. For example, a single refill with three apples counts as three.
+When the script ends, FGA subtracts the amount from the saved count for that resource.
+A normal manual stop also updates the count. A forced shutdown can interrupt this update.
 
-### Gold Apples
-
-- Best for high-AP quests (40 AP)
-- Full refill regardless of max AP
-- Most valuable resource
-
-### Silver Apples
-
-- Can use up to 2 per refill if AP allows
-- Balanced efficiency
-
-### Bronze or Blue Apples
-
-- Gives flat 40 AP
-- Common from event/main story rewards
-
-### Copper Apples
-
-- Gives flat 10 AP
-- Good for exact AP needs
-
-## Stamina Over-Recharge
-
-Some apple types can be used multiple times in one refill action. Enabling this feature allows FGA to maximum apple available instead of only required for the quest to start.
-
-## Auto-Decrement Limits
-
-After the script ends, FGA automatically reduces your refill limit:
-
-```text
-Before Run:
-- Refill Limit: 10
-
-During Run:
-- Refills Used: 3
-
-After Run:
-- Refill Limit: 7 (auto-decremented)
-```
-
-When the limit reaches 0:
-
-- Refill is disabled
-- Limit resets to default value
-- You must manually re-enable
-
-## Last Run Behavior
-
-On the final run of a limited session:
-
-| Setting        | Behavior                      |
-| -------------- | ----------------------------- |
-| Normal         | Uses apples if available      |
-| Wait for Regen | Waits instead of using apples |
-
-This helps conserve resources when you're about to stop farming.
-
-## Tips for Best Results
-
-1. **Match apples to quest AP cost**: Use bronze for low-cost quests
-2. **Set conservative limits**: Start with lower limits until comfortable
-3. **Check resource priority**: Order matters when multiple are enabled
-4. **Use wait for regen overnight**: Save apples during long sessions
-5. **Monitor refill counter**: Track usage in exit summary
-
-## Refill Counter in Exit Summary
-
-After script completion, view refill statistics:
-
-```text
-┌─────────────────────────────────────────┐
-│         Battle Exit Summary             │
-├─────────────────────────────────────────┤
-│ Times Refilled: 5                       │
-│ Refill Limit: 10                        │
-│ ...                                     │
-└─────────────────────────────────────────┘
-```
-
-## Troubleshooting
-
-### Refill not happening when AP runs out
-
-- Verify refill is enabled in settings
-- Check if refill limit is reached
-- Ensure resources are selected
-- Confirm you have apples in inventory
-
-### Wrong apple type being used
-
-- Check resource priority order
-- Higher priority resources are used first
-- Reorder in settings if needed
-
-### Script exits instead of refilling
-
-- Refill limit may be reached
-- No configured resources available
-- Wait for regen might be enabled
-
-### Refill counter seems wrong
-
-- Multi-use apples count as multiple refills
-- Silver = up to 2, Bronze = up to 3
-- Check stamina over-recharge behavior
-
-### Auto-decrement not working
-
-- Only happens after successful script completion
-- Manual stops may not trigger decrement
-- Check your settings after run
-
-## Related Documentation
-
-- [Auto Battle](../auto-battle.md) - Overall battle automation
-- [Run Limits](../../../app/advanced.md) - Configure run limitations
+If the dialog stays open after FGA taps **OK**, FGA stops and counts the attempted amount.
+Check the game inventory before you change the remaining count.
+See [Exit reasons and session statistics](../script-control/auto-battle-exit-reasons.md).

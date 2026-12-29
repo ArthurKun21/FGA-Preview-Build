@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+no changes so far.
+
+## pre-3130
+
 ### Breaking Changes in Unreleased
 
 - Migration of Battle Configs' shared preferences into Protobuf backed by Proto Datastore:

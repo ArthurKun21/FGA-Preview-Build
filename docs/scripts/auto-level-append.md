@@ -1,206 +1,68 @@
 ---
 title: Auto Level Append
-description: Automatically unlock and upgrade servant append skills in Fate/Grand Order using FGA Preview. Manage servant coins, materials, and QP for append skill leveling.
+description: Unlock append skills with Servant Coins and set the number of upgrades for each of the five skills.
 tags:
-  - scripts
-  - append skills
-  - servant coins
-  - automation
-  - enhancement
-hide:
-  - navigation
+    - scripts
+    - enhancement
+    - append skills
+    - servant coins
+search:
+    boost: 2
 ---
 
 # Auto Level Append
 
-Automatically unlocks and upgrades servant append skills.
+FGA supports **Append 1** through **Append 5** on all servers.
+It detects the locks on the enhancement screen. It cannot read the current append skill levels.
 
-## Overview
+> [!WARNING]
+> Unlocking a skill spends Servant Coins. Upgrades spend materials and QP.
+> Check the servant and each skill level before you start.
 
-The Level Append script automatically manages your servant's append skills - both unlocking them (using servant coins) and upgrading their levels (using materials and QP). It supports all append skills and provides detailed status reporting.
+## Set the number of upgrades
 
-## What are Append Skills?
+1. Open the append skill enhancement screen in the game.
+2. Select the servant.
+3. Tap the floating play button.
+4. Check the lock status for each skill.
+5. For a locked skill that you want to use, select **Check(✓) to unlock**.
+6. Set **Level up by** to the number of upgrades, from 0 to 9.
+7. Check all five rows.
+8. Select **Start**.
 
-Append Skills are additional passive skills that can be unlocked using Servant Coins. Once unlocked, they can be leveled up using materials and QP, similar to regular skills. Each servant has 3 append skills (5 on JP servers after the [9th anniversary](https://fategrandorder.fandom.com/wiki/Fate/Grand_Order_%EF%BD%9E9th_Anniversary%EF%BD%9E#[VI])).
+![Five append skills on the enhancement screen](../assets/scripts/Level-Append-Extended.png)
 
-## Technical Difficulties
+| Goal | Unlock option | Level up by |
+| --- | --- | ---: |
+| Skip a locked skill | Off | 0 |
+| Unlock a skill without an upgrade | On | 0 |
+| Unlock a skill and reach level 6 | On | 5 |
+| Increase an unlocked skill from level 6 to level 10 | Unavailable | 4 |
+| Skip an unlocked skill | Unavailable | 0 |
 
-Unlike regular skills, the append skill screen cannot be read with OCR. The script therefore counts upgrade attempts to track the levels.
+Use **Reset** to return an upgrade count to zero. Check the unlock option separately.
+If the upgrade control is unavailable, check whether the skill needs an unlock first.
 
-## How to Start
+![Example of the append skill controls](../assets/scripts/Level-Append-Extended-Dialog.png)
 
-1. Navigate to **Enhancement → Append Skill** in the game
-2. **Select the servant** whose append skills you want to manage
-3. The script will automatically detect append enhancement mode when:
-   - The "Append" banner is visible in the enhancement menu
-4. **Configure which appends to unlock/upgrade** in settings
-5. Start the script
+## Read the results
 
-> [!TIP]
-> **Important**
->
-> You must select a servant before starting. The script will exit if no servant is selected.
+FGA processes the skills in numerical order.
+It skips a skill if you request neither an unlock nor an upgrade.
+After an unlock, FGA attempts the requested number of upgrades.
+The summary lists the requested changes, completed upgrades, and result for each skill.
 
-![Level Append](../assets/scripts/Level-Append-Old.png)
+| Result | Action |
+| --- | --- |
+| No servant | Select a servant before you open the launcher. |
+| Unable to unlock | Check the lock and the number of Servant Coins in the game. |
+| Insufficient materials | Check the items for that skill. FGA can continue with the next skill. |
+| Insufficient QP | FGA stops the remaining upgrades. Check which skills still need upgrades. |
+| Unable to upgrade further | Check the current level and the available resources. |
+| Delay, manual stop, or unexpected error | Check the actual levels in the game before you repeat the operation. |
 
-Other servers with 3 appends
+Completion means that FGA processed the list. Check each result before you assume all upgrades succeeded.
+FGA clears the unlock requests and upgrade counts when the script ends.
+Review past results in [History](../app/history.md).
 
-![Level Append Extended](../assets/scripts/Level-Append-Extended.png)
-
-JP version with 5 appends
-
-## Workflow
-
-```mermaid
-flowchart TD
-    A[Start Level Append Script] --> B[Verify Servant is Selected]
-    B --> C[For Each Append 1-3<br/>1-5 on JP servers]
-    C --> D[Check Configuration:<br/>• Unlock needed?<br/>• Upgrades needed?]
-    D -->|Action needed| E[Click Append Icon]
-    D -->|No| F[Mark as Not Selected<br/>Move to Next]
-    E --> G{Need to Unlock First?}
-    G -->|Yes| H[Perform Unlock<br/>Uses Servant Coins]
-    G -->|No| I[Upgrade Loop]
-    H --> I
-    I --> J{Upgrades Remaining?}
-    J -->|Yes| K[Click Enhance Button]
-    K --> L[Confirm Upgrade]
-    L --> I
-    J -->|No| M[Move to Next Append]
-    M --> C
-```
-
-## Key Features
-
-### Unlock + Upgrade Workflow
-
-- Can unlock append skills using servant coins
-- Can upgrade unlocked append skills
-- Handles both operations in sequence
-
-### Server-Aware Configuration
-
-- JP servers: Supports 5 append skills (after the 9th anniversary)
-- Other servers: Supports 3 append skills
-
-### Resource Monitoring
-
-- Detects insufficient QP
-- Detects insufficient materials
-- Detects insufficient servant coins for unlock
-- Reports specific issues for each append
-
-### Comprehensive Exit State
-
-- Reports unlock status for each append
-- Reports number of upgrades performed
-- Reports exit reason for each append
-
-## Settings
-
-| Setting                    | Description                                    |
-| -------------------------- | ---------------------------------------------- |
-| Should Unlock Append One   | Enable unlocking of append 1                   |
-| Should Unlock Append Two   | Enable unlocking of append 2                   |
-| Should Unlock Append Three | Enable unlocking of append 3                   |
-| Should Unlock Append Four  | Enable unlocking of append 4 (JP only)         |
-| Should Unlock Append Five  | Enable unlocking of append 5 (JP only)         |
-| Upgrade Append One         | Number of levels to upgrade append 1           |
-| Upgrade Append Two         | Number of levels to upgrade append 2           |
-| Upgrade Append Three       | Number of levels to upgrade append 3           |
-| Upgrade Append Four        | Number of levels to upgrade append 4 (JP only) |
-| Upgrade Append Five        | Number of levels to upgrade append 5 (JP only) |
-
-> [!NOTE]
-> The app automatically detects which appends are locked/unlocked.
-
-![Level Append Dialog](<../assets/scripts/Level-Append-Dialog.png>)
-
-![Level Append Extended Dialog](<../assets/scripts/Level-Append-Extended-Dialog.png>)
-
-## Exit Reasons
-
-### Overall Script Exit
-
-| Exit Reason             | Description                                |
-| ----------------------- | ------------------------------------------ |
-| **Done**                | All configured appends have been processed |
-| **No Servant Selected** | No servant was selected                    |
-| **Ran Out of QP**       | Insufficient QP to continue                |
-| **Abort**               | Script was manually stopped                |
-| **Unexpected**          | An unexpected error occurred               |
-
-### Individual Append Exit
-
-Each append can exit with one of these reasons:
-
-| Append Exit Reason            | Description                                    |
-| ----------------------------- | ---------------------------------------------- |
-| **Success**                   | Append successfully upgraded to target         |
-| **Unlock Success**            | Append unlocked (no upgrades configured)       |
-| **Not Selected**              | Append was not configured for upgrade          |
-| **Ran Out of QP**             | Insufficient QP                                |
-| **Ran Out of Mats**           | Insufficient materials                         |
-| **Exit Early (QP)**           | Skipped due to previous QP shortage            |
-| **Unable to Unlock**          | Could not unlock (insufficient coins or error) |
-| **Unable to Upgrade Further** | Could not continue upgrading                   |
-| **Lag**                       | Timeout waiting for UI response                |
-
-## Exit State Summary
-
-After the script completes, you receive a detailed summary:
-
-```text
-┌─────────────────────────────────────────┐
-│         Append Exit State Summary       │
-├─────────────────────────────────────────┤
-│ Append 1:                               │
-│   • Upgrade Level Target: X             │
-│   • Should Unlock: Yes/No               │
-│   • Upgrades Performed: Y               │
-│   • Exit Reason: Success / Out of X     │
-├─────────────────────────────────────────┤
-│ Append 2: (same format)                 │
-├─────────────────────────────────────────┤
-│ Append 3: (same format)                 │
-├─────────────────────────────────────────┤
-│ Append 4: (JP only)                     │
-├─────────────────────────────────────────┤
-│ Append 5: (JP only)                     │
-└─────────────────────────────────────────┘
-```
-
-## Unlock Workflow Detail
-
-```mermaid
-flowchart TD
-    A[Unlock Append Skill] --> B[Click Enhance Button<br/>2 retries]
-    B --> C[Wait for OK Button to Appear]
-    C -->|OK Visible| D[Click OK to Confirm Unlock]
-    C -->|Not Visible| E[Exit: Unable to Unlock]
-    D --> F[Wait for Append Banner to Disappear<br/>Animation completion]
-```
-
-## QP Cascade Effect
-
-If an append runs out of QP, subsequent appends will be marked accordingly:
-
-```text
-Append 1: Out of QP ──► Append 2: Exit Early (QP) ──► Append 3: Exit Early (QP)
-```
-
-## Tips for Best Results
-
-1. **Check servant coin balance** before attempting unlocks
-2. **Verify materials** for planned upgrade levels
-3. **Ensure adequate QP** for all operations
-4. **Configure all appends** you want to process in one run
-5. **Check locked status** - the app detects this automatically
-
-## Technical Notes
-
-- Uses 2 retries for unlock and upgrade initiation
-- Waits up to 20 iterations (3 seconds each) for banner animations
-- Handles connection issues automatically
-- JP servers have 5 append skills; other servers have 3
-- Unlock requires servant coins; upgrades require materials + QP
+For active skills, see [Auto Level Skills](auto-level-skills.md).

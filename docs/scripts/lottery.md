@@ -21,12 +21,13 @@ The script spins the lottery box until the game shows the box as finished. When 
 
 ## How to Start
 
-1. Open the **Event Lottery** screen in the game
-2. Start the Auto Lottery script
-3. The script detects the lottery screen when one of these indicators is visible:
-   - The lottery cost indicator (JP and EN servers)
-   - The lottery box finished indicator (other servers)
-4. Make sure you have lottery currency (event items) to spend
+1. Check your event currency.
+2. Open the **Event Lottery** screen in the game.
+3. Tap the floating play button.
+4. Choose the gesture and the action for a full present box.
+5. Select **Start**.
+
+FGA looks for the lottery cost on JP and NA. On other servers it checks for the finished box indicator.
 
 ## Workflow
 
@@ -45,8 +46,11 @@ flowchart TD
     T --> C
     G -->|Still Done| I[Exit:<br/>Out of Currency]
     G -->|Not Done| C
-    F --> H[Collect Embers or Sell Items]
-    H --> C
+    F --> H{Collect embers?}
+    H -->|Yes| J[Run Gift Box]
+    H -->|No| K[Stop]
+    J -->|Return to lottery| C
+    J -->|Collection ends without return| K
     S --> C
 ```
 
@@ -60,14 +64,16 @@ You select the gesture that presses the **Spin** button.
 | --- | --- |
 | **Multi-Click** | Taps the spin button several times. |
 | **Long Press** | Presses and holds the spin button. |
-| **Mixed** | Alternates two multi-click spins with one long press. |
+| **Mixed Multi-Click and Long Press** | Alternates two multi-click spins with one long press. |
 
 > [!NOTE]
 > All servers have the same gesture options. FGA stores your choice for each game server.
 
 ### Present Box Full Handling
 
-When the present box becomes full, the script opens it and collects embers. The collection stops at your ember limits. After the collection, the script can return to the lottery and spin again. If the present box fills again, the script stops or opens the sell menu. The Present Box Full Flow section at the end of this page shows the complete flow.
+Enable **Receive embers** to collect items from a full present box. Otherwise, FGA stops.
+FGA can return to the lottery after collection. If the game reports a full inventory during collection, FGA records that state.
+At the next full box, it stops or opens the sell menu. You choose what to sell.
 
 ### Lottery Completion Detection
 
@@ -83,16 +89,17 @@ The game sometimes shows a connection dialog. The script clicks **Retry** and wa
 
 ## Settings
 
-You configure these settings in the lottery setup screen. The script stores them for each game server separately. The two ember limits appear when Receive Embers When Gift Box Full is on.
+FGA stores these settings for each game server. Enable **Receive embers** to access the [Gift Box settings](gift-box.md#settings).
 
 | Setting | Description |
 | --- | --- |
 | Lottery Gesture | The gesture that presses the Spin button. The default is Multi-Click. |
-| Receive Embers When Gift Box Full | Collect embers automatically when the present box is full. |
-| Loop Into Lottery After Present Box (Experimental) | Return to the lottery after the ember collection. |
-| Move to Sell After Present Box (Experimental) | Open the sell menu when the present box fills again. This setting requires the two settings above. |
-| Max Gold Ember Stack Size | Skip stacks with a count above this size. The default is 1. |
-| Max Gold Ember Total Count | Stop the collection at this number of gold embers. The default is 100. |
+| Receive embers | Collect embers when the present box is full. |
+| Experimental: Return to lottery | Return to the lottery after collection. |
+| Experimental: Move to sell after gift box | Open the sell menu if collection reports a full inventory and the box fills again. Requires the return option. |
+| Items to collect | Select one or more ember types. |
+| Max Gold ember set size | Skip larger stacks of any selected type. The default is 1. |
+| Max Gold ember total count | Limit the combined number of 4-star and 5-star gold embers. The default is 100. |
 
 ![Lottery](../assets/other-scripts/lottery.png)
 
@@ -117,9 +124,9 @@ The script stops and shows a notification when one of these conditions occurs:
 | Exit Reason | Description |
 | --- | --- |
 | **Ran Out of Currency** | The finished indicator stays visible after the script spins and checks again. |
-| **Present Box Full** | The present box is full and Receive Embers When Gift Box Full is off. |
+| **Present Box Full** | The present box is full and **Receive embers** is off. |
 | **No Embers Found** | The gift box contains no embers to collect. |
-| **Cannot Select Any More** | The ember collection finished and Loop Into Lottery is off. The notification shows the picked stacks and gold embers. |
+| **Cannot Select Any More** | Collection finished with the return option off. The result includes the stack and gold ember totals. |
 | **Present Box Full and Cannot Select Anymore** | The present box filled again during the collection and Move to Sell is off. The notification shows the picked totals. |
 | **Reached Sell Banner** | The script reached the sell menu and stopped there. |
 | **Sell Menu Not Found** | The script did not find the sell menu screen after the move to sell. |
@@ -144,11 +151,11 @@ flowchart TD
     D --> E{Embers visible?}
     E -->|No| X[Exit:<br/>No Embers Found]
     E -->|Yes| F[Collect Embers]
-    F --> G{Loop Into Lottery<br/>enabled?}
+    F --> G{Return to lottery<br/>enabled?}
     G -->|No| H[Exit with the<br/>picked totals]
-    G -->|Yes| I[Return to the Lottery<br/>and spin]
-    I --> J{Present box<br/>fills again?}
-    J -->|No| K[Keep Spinning]
+    G -->|Yes| I[Return to the lottery and spin]
+    I --> J{Next full box: was inventory<br/>full during collection?}
+    J -->|No| D
     J -->|Yes| L{Move to Sell<br/>enabled?}
     L -->|Yes| M[Receive One Batch and<br/>Open the Sell Menu]
     L -->|No| N[Exit:<br/>Present Box Full and<br/>Cannot Select Anymore]

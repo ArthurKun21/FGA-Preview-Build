@@ -50,7 +50,8 @@ The attack sequence shows the three click positions of the turn.
 - Drag an NP to move it to another position.
 - The other positions are placeholders. FGA fills them from the face-card priority.
 
-Tap **Reset simulation cards** in the top bar to restore the default hand.
+Tap **Reset simulation cards** in the top bar. Approve the reset in the dialog.
+FGA restores the default hand, disables all NPs, and resets the attack sequence. Your card rule stays unchanged.
 
 ## Edit a Card
 
@@ -80,7 +81,7 @@ A hand can hold at most three different team slots, because only three servants 
 ### Two Notes
 
 - A change to the type of an NP affects the results only when that NP is on. The legacy brave-chain path does not read the NP type.
-- When the rule turns on **Skip Servant Face Card Checks**, FGA cannot use a custom pick. A pick that matches then does not show as the result.
+- With **Skip servant face-card checks** on, the simulation ignores card owners, custom picks, servant priority, and Brave Chains.
 
 ## Read the Results
 

@@ -34,7 +34,7 @@ You should use this if you want **easy updates** and you’re comfortable instal
 ## Key Features
 
 - **One-time setup**: Add the FGA Preview release page once.
-- **Update checks**: Obtainium can notify you when a new version is posted.
+- **Update checks**: Obtainium can notify you when a new version becomes available.
 - **Safer source**: Updates come from the same GitHub Releases page every time.
 
 ---
@@ -63,7 +63,7 @@ FGA Preview requires **Android 8.0 or higher**.
 2. Tap **Add App**.
 3. In the URL field, paste the FGA Preview releases URL:
    - `https://github.com/ArthurKun21/FGA-Preview-Build/releases`
-4. Confirm the source (it should detect **GitHub**).
+4. Check that Obtainium identifies **GitHub** as the source.
 5. Tap **Add** / **Import** to finish.
 
 ---
@@ -80,10 +80,10 @@ FGA Preview requires **Android 8.0 or higher**.
 
 1. Open **Obtainium**.
 2. Tap **Check for Updates** (or pull to refresh, depending on your layout).
-3. If an update is found, tap **Update**.
+3. If Obtainium finds a new version, tap **Update**.
 
 > [!NOTE]
-> The latest preview build is published on the GitHub Releases page and often uses a tag like `pre-XXXX`.
+> The GitHub Releases page lists the latest preview build. Its tag often has the format `pre-XXXX`.
 
 ---
 
@@ -110,8 +110,8 @@ Source: [https://youtu.be/0MF_v2OBncw](https://youtu.be/0MF_v2OBncw)
 
 1. **Enable notifications**: Turn on **Obtainium** notifications so you don’t miss new releases.
 2. **Keep one source of truth**: Avoid installing the same app from multiple updaters (e.g., another store) to reduce update conflicts.
-3. **Confirm Android version first**: Check you’re on **Android 8+** to avoid failed installs.
-4. **Update on Wi‑Fi**: APK downloads can be large; updating on Wi‑Fi is more reliable.
+3. **Check the Android version**: Use Android 8.0 or later.
+4. **Update on Wi-Fi**: APK downloads can be large. Use a reliable connection.
 
 ---
 
@@ -119,9 +119,9 @@ Source: [https://youtu.be/0MF_v2OBncw](https://youtu.be/0MF_v2OBncw)
 
 | Problem | Solution |
 | ------- | -------- |
-| Install button is disabled or install fails immediately | Check that your phone is **Android 8.0+**. If not, you’ll need a compatible device or the stable app (if it supports your Android version). |
+| Installation is unavailable or fails immediately | Check that your device runs **Android 8.0 or later**. |
 | Android says “For your security, your phone isn’t allowed to install unknown apps” | Open the prompt and enable **Allow from this source** for the app you used to download (browser/file manager) or for **Obtainium**, then try again. |
-| Obtainium can’t find updates for FGA Preview | Confirm the app entry is using the **Releases page URL**: `https://github.com/ArthurKun21/FGA-Preview-Build/releases`. If it’s a specific release/tag URL, edit it to the releases list page. |
+| Obtainium cannot find updates for FGA Preview | Check the **Releases page URL**: `https://github.com/ArthurKun21/FGA-Preview-Build/releases`. Use the full list of releases. |
 | Update downloads but won’t install | Make sure **Obtainium** has permission to install apps. Also close FGA Preview during the update, then retry. |
 | You installed the wrong app (stable vs preview) | In **Obtainium**, remove the wrong entry, then add the correct releases page and reinstall. |
 

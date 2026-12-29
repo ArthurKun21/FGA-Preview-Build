@@ -1,6 +1,6 @@
 ---
 title: Exit Reasons and Session Statistics
-description: Understand why the FGA Battle Script stops or pauses, and how to read the session statistics.
+description: Find the cause of a pause or stop. Read battle results and check the remaining limits before the next session.
 tags:
     - battle
     - exit
@@ -10,241 +10,70 @@ tags:
 
 # Exit Reasons and Session Statistics
 
-This page explains why your farming session ended, and how to read the session statistics.
-
-## Overview
-
-When the Battle Script stops, FGA shows a notification with the exit reason and the session statistics. Read the reason to find the fix. Read the statistics to improve your farming setup.
-
-Some conditions pause the script instead of ending it. See [Pauses and the Pause Screen](#pauses-and-the-pause-screen).
-
-## Exit Reason Categories
-
-### Normal Completion
-
-These exit reasons mean the script completed your farming goal.
-
-| Exit Reason             | What Happened                                        |
-| ----------------------- | ---------------------------------------------------- |
-| **Limit Runs**          | You completed the configured number of runs          |
-| **Limit CEs**           | You collected the configured number of CE drops      |
-| **Limit Materials**     | You collected the configured materials               |
-| **CE Get**              | A Craft Essence dropped (you enabled stop on CE)     |
-| **First Clear Rewards** | You received the first-time completion rewards       |
-| **Bond Level Reached**  | A servant reached your target bond level             |
-| **Stop After This Run** | You requested to stop after the current run finished |
-
-### Resource Depletion
-
-The script cannot continue because a resource ran out.
-
-| Exit Reason               | What Happened                            | Solution                                        |
-| ------------------------- | ---------------------------------------- | ----------------------------------------------- |
-| **AP Ran Out**            | No AP remaining and no refill available  | Enable apple refill or wait for AP regeneration |
-| **Inventory Full**        | Servant or CE inventory is full          | Sell or combine items to free space             |
-| **Out of Command Spells** | Needed command spells but none available | Wait for command spell regeneration             |
-
-### Configuration Issues
-
-Your Battle Config settings caused the stop.
-
-| Exit Reason                             | What Happened                                            | Solution                                                   |
-| --------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------- |
-| **Support Selection Preferred Not Set** | Preferred support enabled but no preferences configured  | Add servant/CE images in Preferred Support settings        |
-| **Skill Command Parse Error**           | Your skill command syntax is invalid                     | Review skill command format in your config                 |
-| **Card Priority Parse Error**           | Card priority configuration is invalid                   | Reset card priority to defaults and reconfigure            |
-| **Missing Support Image**               | Image for a preferred servant, Craft Essence, or friend missing | Recreate the image or update the atlas data          |
-| **Withdraw Disabled**                   | You disabled withdrawal, but the battle needed it        | Enable withdrawal in settings, or fix your battle strategy |
-| **Preset Quest**                        | Quest has a preset party, preventing party selection     | Use quests without preset parties, or accept the preset    |
-
-> [!NOTE]
-> **Manual support mode**
->
-> Manual support selection does not exit the script. The script pauses and waits until you select a support. See [Pauses and the Pause Screen](#pauses-and-the-pause-screen).
-
-### Special Conditions
-
-Game-specific situations caused the stop.
-
-| Exit Reason                 | What Happened                                       | Server          |
-| --------------------------- | --------------------------------------------------- | --------------- |
-| **Duplicate CE**            | Your party has duplicate Craft Essences equipped    | JP only         |
-| **Daily Reset**             | The game daily reset happened during farming        | All servers     |
-| **Exit on Out of Commands** | No skill commands remain for the current wave       | When configured |
-| **Exit on Off Script**      | You or another app turned off the script            | All servers     |
-
-### User Actions
-
-You or the system stopped the script.
-
-| Exit Reason    | What Happened                                         |
-| -------------- | ----------------------------------------------------- |
-| **Abort**      | You manually stopped the script                       |
-| **Paused**     | The script paused and waits for you to resume         |
-| **Unexpected** | An unexpected error occurred (check logs for details) |
-
-## Pauses and the Pause Screen
-
-A pause is not an exit. The script suspends in place. It continues at the same point when you resume. FGA shows a notification with the pause reason.
-
-The script pauses when:
-
-- You request a pause
-- Manual support mode waits for you to select a support
-
-The pause screen shows the session statistics. It also shows the remaining skill commands for each wave and turn. The script removes each command from the list after it runs.
-
-## Exit State Summary
-
-After every session, FGA shows detailed statistics about your farming run.
-
-### Statistics Box
-
-```text
-┌─────────────────────────────────────────┐
-│         Battle Exit Summary             │
-├─────────────────────────────────────────┤
-│ Times Ran: 25                           │
-│ Run Limit: 30                           │
-│ Times Refilled: 3                       │
-│ Refill Limit: 10                        │
-│ CE Drop Count: 2                        │
-│ Materials: Hearts x5, Bones x47         │
-│ Support Picks: Skadi x25, Waver x3      │
-│ Teapots Used: 25                        │
-│ Storm Pods Used: 5 (if used)            │
-│ Withdraw Count: 0                       │
-│ Total Time: 02:15:30                    │
-│ Average Time Per Run: 05:25             │
-│ Min Turns Per Run: 3                    │
-│ Max Turns Per Run: 5                    │
-│ Average Turns Per Run: 3.4              │
-└─────────────────────────────────────────┘
-```
-
-While the script is paused, the pause screen shows the same statistics, plus the remaining skill commands.
-
-### Understanding Each Statistic
-
-| Statistic                 | Meaning                                                |
-| ------------------------- | ------------------------------------------------------ |
-| **Times Ran**             | Total quests completed this session                    |
-| **Run Limit**             | Your configured maximum (if enabled)                   |
-| **Times Refilled**        | Number of apple refills used                           |
-| **Refill Limit**          | Maximum refills allowed                                |
-| **CE Drop Count**         | Craft Essences that dropped                            |
-| **Materials**             | Count of each tracked material collected               |
-| **Support Picks**         | Preferred supports the script picked, with counts      |
-| **Teapots Used**          | Stargazer's Teapots consumed                           |
-| **Storm Pods Used**       | Ordeal Call storm pods consumed (shown only when used) |
-| **Withdraw Count**        | Times you retreated from battle                        |
-| **Total Time**            | Full session duration                                  |
-| **Average Time Per Run**  | Mean time to complete one quest                        |
-| **Min Turns Per Run**     | Fewest turns in any quest                              |
-| **Max Turns Per Run**     | Most turns in any quest                                |
-| **Average Turns Per Run** | Mean turns across all quests                           |
-
-## Usage Records
-
-The script writes usage records to the selected Battle Config. This happens after an exit with at least one completed run:
-
-- Last usage date (UTC)
-- Total run count
-- Total usage time
-
-Use these records to see which configs you use most.
-
-## Tips for Best Results
-
-### Avoid Unwanted Exits
-
-- **Set appropriate apple limits** to avoid accidental resource depletion
-- **Enable fallback support options** so the script can continue when the preferred support is not found
-- **Leave inventory space** before you start long farming sessions
-- **Test skill commands** on a few runs before long sessions
-
-### Read the Statistics
-
-- **Lower turn counts** mean a more efficient farming setup
-- **Consistent turn counts** (min equals max) show reliable wave clearing
-- **Lower average time** means faster animations or fewer support refreshes
-
-### Auto-Decrement
-
-FGA reduces your configured limits automatically after each session:
-
-- **Run limits** decrease by the runs completed
-- **Apple limits** decrease by the apples used
-- **Material limits** decrease by the materials collected
-- **CE limits** decrease by the CEs dropped
-
-This helps you farm toward a total goal across multiple sessions.
-
-## Troubleshooting Common Exit Reasons
-
-### AP Ran Out
-
-**Problem**: The script stopped because AP ran out and no refill was available.
-
-**Solutions**:
-
-1. Enable apple refill in your server configuration
-2. Select which apple types to allow
-3. Set a refill limit higher than zero
-4. Consider enabling "Wait for AP Regen" for the last run
-
-### Inventory Full
-
-**Problem**: Your servant or CE inventory is completely full.
-
-**Solutions**:
-
-1. Sell unnecessary CEs
-2. Use lower-rarity servants for EXP
-3. Combine duplicate CEs
-4. Expand inventory capacity (if available)
-
-### Support Selection Preferred Not Set
-
-**Problem**: The script cannot find the configured support servant.
-
-**Solutions**:
-
-1. Check that you created the support images with Support Image Maker
-2. Check that your friend actually has the servant/CE equipped
-3. Enable "Also Check All" to search multiple tabs
-4. Configure fallback options for when the preferred support is not found
-5. Consider using "First" mode for faster but less specific selection
-
-### Missing Support Image
-
-**Problem**: The image file for a preferred servant, Craft Essence, or friend is missing.
-
-**Solutions**:
-
-1. Recreate the image with Support Image Maker
-2. Update the atlas data, then re-select the servant or Craft Essence in your preferred support settings
-3. Remove entries for supports that no longer exist
-
-### Skill Command Parse Error
-
-**Problem**: Your skill command syntax contains errors.
-
-**Solutions**:
-
-1. Review the skill command format requirements
-2. Check for typos or invalid characters
-3. Make sure the wave numbers match your quest
-4. Check that target letters (A, B, C) are valid
-
-### Unexpected Errors
-
-**Problem**: Something went wrong that FGA did not expect.
-
-**Solutions**:
-
-1. Check the app logs for error details
-2. Make sure FGA has all required permissions
-3. Check the screen resolution and the game settings
-4. Restart both FGA and FGO
-5. Report persistent issues with logs attached
+If FGA pauses, you can resume the same session. If the script ends, review the result before you start a new session.
+Open [History](../../../app/history.md) to read a previous result.
+
+## Pauses and the pause screen
+
+Select **Pause** to inspect the current run. **Remaining Commands** lists the commands that FGA has yet to execute.
+After a completed run, FGA can estimate the time left if you set a run limit.
+
+- To continue, select **Resume**.
+- To end the session after this quest, enable **Stop after this run**. Select **Resume**.
+- To end the session immediately, select **Stop**.
+
+In [Manual support mode](../support/selection-modes.md#manual-mode), **Exit on Manual Support Selection** controls the pause.
+With the switch off, FGA waits for your selection and checks the next screen automatically.
+With the switch on, select a support in the game. Then select **Resume**.
+
+## Limits and rewards
+
+| Reason | What happened |
+| --- | --- |
+| Run limit | FGA counted the requested runs. A quest that cannot repeat can also end with a run count. |
+| CE limit | FGA counted enough Craft Essence drops on the results screen. |
+| Materials farmed | At least one enabled material reached its target. The message gives the total of all tracked drops. |
+| CE GET | FGA detected CE reward details with **Stop on CE GET** on. See [CE drops](../tracking/ce-drops.md#stop-on-ce-get). |
+| First-clear rewards | FGA detected the quest reward screen with the first-clear stop option on. |
+| Bond level | FGA read a bond level at or above the target. |
+| Stop after this run | FGA reached the end of the run after your request. |
+
+## Problems that stop a run
+
+| Reason | What to do |
+| --- | --- |
+| AP ran out | Check the selected resource and remaining quantity. The minimum refill can exceed the amount left. See [AP management](../resources/energy-refill.md). |
+| Inventory full | Make space in the inventory that the game identifies. |
+| No Command Spells | Check available spells and the [spell commands](../skill-system/skill-execution.md#command-spells). |
+| No preferred support | Enable a preferred servant or select a default CE. Friend names alone do not start the search. |
+| Missing support image | Check the [gallery](../../../app/support-gallery.md), storage access, or [Atlas data](../../../app/atlas.md) for the named entry. |
+| Skill command error | Check the active script in [Script Maker](../../../battle-setup/script-maker.md). Review the indicated command. |
+| Card priority error | Check the active [card rule](../../../battle-setup/card-priority.md) and its order for the affected turn. |
+| Withdrawal disabled | The game offers withdrawal. Choose how to continue in the game. See [Withdrawal](withdraw.md). |
+| Preset quest | Check for a fixed party or a missing [party indicator](party-selection.md). |
+| Duplicate CE | The JP game reported a duplicate Craft Essence. Check the party equipment. |
+| Daily reset | Complete the login procedure in the game. Start a new session. |
+| Out of Commands | The script exhausted its command turns. Check the start point, skipped turns, and exit settings. |
+| Off-script | The current wave needs a turn outside the script. Add a turn or review **Off-script Exit**. |
+| User stop | You stopped the script. Review the saved limits before you restart. |
+| Unexpected error | Note the screen and the error. Use [Advanced Settings](../../../app/advanced.md) to share the logs. |
+
+## Read the summary
+
+- **Duration** excludes pauses. The run count includes completed quests.
+- For one completed run, FGA gives the turn count. For several runs, it gives average time and turn statistics.
+- The refill count measures items. A single refill can use several apples.
+- The withdrawal count appears after a withdrawal.
+- The rewards section lists counted drops. If the CE limit ends the session, the reason includes the CE count.
+- The [teapot](../resources/teapots.md) and [Storm Pod](../resources/storm-pods.md) totals reflect detected uses.
+- Support picks can include servants, CEs, and friends. Expand each available group to review the matches.
+
+## Check the next run
+
+When a session ends, FGA subtracts completed runs, CE drops, materials, and refill items from the applicable counts.
+Completed run, CE, and material targets become inactive and return to their default counts.
+Refill counts stay at zero until you increase them.
+
+After at least one completed run, FGA updates **Records** in the [battle config](../../../battle-setup/config.md#records).
+It adds the completed runs to **Usage Count** and the session duration to **Total Usage Time**.
+It also resets the script start point.

@@ -12,7 +12,10 @@ tags:
 
 A team is a named party. A team has up to six servants and one Mystic Code. Slots 1 to 3 are the starting members. Slots 4 to 6 are the substitutes.
 
-Teams are global. You create each team one time. When a script selects a team, the script copies the team into its party. The script then runs with its copy. The party supplies the Atlas labels in Script Maker. The labels include servant names and faces, skill names and icons, and Noble Phantasm names. The action history rows use the same labels.
+You can use one team in several scripts. Each script keeps a separate copy of the team.
+
+Script Maker uses the copy to identify servants, skills, and Noble Phantasms.
+The action history uses the same names and icons.
 
 ## Open the Teams Screen
 
@@ -74,7 +77,7 @@ A filled Owned slot has these actions:
 | Action | Use |
 | ------ | --- |
 | **Change servant** | Open the picker. Choose the new servant. The change stays in the draft until you tap **Apply**. |
-| **Remove servant** | Clear the slot. The app saves the change and returns to the editor. |
+| `Remove servant` | Clear the slot. The app saves the change and returns to the editor. |
 
 ### Choose Owned or Support
 
@@ -87,11 +90,34 @@ A team can have one Support slot. When you apply Support to a new position, the 
 
 Tap **Back** to keep the owned servant.
 
-A Support slot has no stored servant. If you switch it to **Owned** and tap **Apply**, the slot becomes empty. Select a servant to fill it. The Support tab also has the **Remove servant** action. It clears the slot and returns to the editor.
+A Support slot has no stored servant. If you select **Owned** and tap **Apply**, the slot becomes empty.
+Select a servant to fill it. The Support tab also lets you clear the slot.
+
+### Choose a Battle Appearance
+
+On the **Owned** tab, choose the portrait that matches your servant in FGO. New placements
+start at **Ascension 1**. For Prelati, choose the starting servant first. Then select an
+ascension and, optionally, a numbered costume. Atlas supplies the pictures and numbers.
+The list can include story costumes, so check which ones you can equip in the game.
+
+- A costume lists its compatible ascensions when known. Selecting it keeps your current
+  ascension if possible. Otherwise, the editor selects the lowest compatible ascension.
+  A costume without a restriction keeps your current ascension.
+- Choosing an incompatible ascension clears the costume. Choose **No costume** to return to the selected ascension.
+- For example, Mélusine's costumes 11 and 12 select ascensions 1 and 2 respectively.
+  Costume 13 fits ascensions 3 and 4. If you save costume 13 at ascension 4, **No costume** restores the final portrait.
+
+The portrait, Noble Phantasm and available skills update together. For example, U-Olga Marie
+uses one set of skills in ascensions 1–2 and another in ascensions 3–4. An early appearance
+assumes the servant has already unlocked all skills. FGA keeps your chosen skill versions
+where available. Tap **Apply** to save. You still need to equip the appearance in FGO.
+
+Existing teams keep their original choices until you select an appearance. A Support slot
+continues to use Preferred Support.
 
 ### Select a Skill Version
 
-A servant can have several versions of one skill, for example a rank-up version. The servant detail lists each version in the Atlas data.
+A servant can have several versions of one skill, for example a rank-up version. The servant detail lists versions available for the selected appearance.
 
 - When a skill slot has more than one version, the versions display as tabs. Tap a tab to select the version for the slot.
 - When a skill slot has one version, the detail displays one row. The row has no tabs.
@@ -121,23 +147,16 @@ The Mystic Code screen and the picker have the gender toggle in the top bar. Tap
 
 Several scripts can copy the same team. Each script runs with its own copy. When you edit the team, the copies do not change.
 
-**Overwrite with defaults** copies the current content of the team into the party. The party editor then displays the servants from the team.
-
-Open the team selector from the party editor of the script. See [Select the Team](script-maker.md#select-the-team).
-
-| Action | Use |
-| ------ | --- |
-| **Select team** | Copy the team into the script. Selecting the same team again keeps the local edits. |
-| **Overwrite with defaults** | Replace the party with the current content of its team. A confirmation dialog opens first. |
-| **Override with current team** | Replace a team with the current party of the script. The team keeps its name. A confirmation dialog opens first. |
-| **Save** | Save the current party of the script as a new team. |
+Open **Select team** in the party editor. Use **Reset script team** to copy the saved team into the script.
+Use **Replace saved team** to copy the current party into Battle Defaults.
+See [Script Management](script-management.md#copy-changes-between-teams) for the effects of each action.
 
 ## Troubleshooting
 
 | Problem | Review |
 | ------- | ------ |
 | A script card has empty party slots | The script has no party. Select a team from the party editor. See [Select the Team](script-maker.md#select-the-team). |
-| The Mystic Code does not apply to a script | The script runs with its own copy. Use **Overwrite with defaults** in the team selector to update the copy. |
+| The Mystic Code does not apply to a script | Review the local edits. Use **Reset script team** in the team selector to replace the copy. |
 | History rows display the command only | The party changed after you recorded the actions. The rows display the Atlas data again when the party matches. See [Script Team and Field Display](script-team-and-field-display.md). |
 | A servant slot displays only a number | The slot is empty. |
 | A servant slot displays a stored name without a face | The Atlas data cannot resolve the servant. The slot uses the generic configuration. |

@@ -1,222 +1,83 @@
 ---
 title: Skill Execution During Battle
-description: How FGA Preview casts servant skills, master skills, and command spells during combat, including targeting, order changes, and animation timing.
+description: Check how FGA uses skills, Command Spells, Order Change, and attack commands during a turn.
 tags:
-  - battle
-  - skills
-  - commands
-  - automation
+    - battle
+    - skills
+    - commands
 ---
 
 # Skill Execution During Battle
 
-Automatic casting of servant skills, master skills, and command spells.
+Use [Script Maker](../../../battle-setup/script-maker.md) to enter commands.
+The examples below explain the codes that the editor generates.
 
-## Overview
+## Prepare a turn
 
-FGA executes your configured skill commands during battle, handling all the taps needed to activate skills, select targets, and wait for animations. It keeps rotations consistent for farming and challenge quests, covering servant skills, Mystic Code skills, and emergency Command Spells.
+1. Select the [active script](../../../battle-setup/script-management.md) for the config.
+2. Check the [team positions](../../../battle-setup/script-team-and-field-display.md) and Mystic Code.
+3. Select the enemy if the turn requires a specific target.
+4. Add the skills in the order that the game must use them.
+5. Select the target or special option for each skill that needs one.
+6. Open **Attack** to set the card sequence.
+7. Select **Next Turn in same wave** or **Next Wave**.
 
-## Key Features
+FGA checks the wave and turn before it runs the commands.
+An explicit enemy target takes priority over [Auto Target](auto-target.md).
+With **Manual Battle Config** on, you control the skills and cards in the game.
 
-- **Servant Skills**: Cast skills from your three field servants
-- **Master Skills**: Use Mystic Code abilities
-- **Command Spells**: Emergency revival and buffs
-- **Target Selection**: Automatically select skill targets
-- **Order Change**: Swap servants mid-battle
-- **Animation Handling**: Wait for skill effects to complete
+## Skill positions
 
-## How to Start
+| Source | First skill | Second skill | Third skill |
+| --- | --- | --- | --- |
+| Servant in field position 1 | `a` | `b` | `c` |
+| Servant in field position 2 | `d` | `e` | `f` |
+| Servant in field position 3 | `g` | `h` | `i` |
+| Mystic Code | `j` | `k` | `l` |
 
-1. Open your **Battle Config** and set up a **Skill Command** with the **Script Maker**.
-2. Save the config and go to your quest or support screen.
-3. Start **Auto Battle**; FGA follows your skill commands wave by wave, including targets and Order Change steps.
+The letters refer to the current field positions. For example, `a1` uses the first skill of the left servant on that servant.
+For a standard formation, `t2` targets the middle enemy.
+FGA adjusts the ally buttons when only one or two servants remain.
 
-## Skill Types
+For several choices in one skill, use [Custom Target](../../../battle-setup/script-maker.md#build-a-custom-target).
+FGA taps the targets in sequence. For example, `e([Ch2A]2)` selects an option and then the second servant.
 
-### Servant Skills
+## Order Change
 
-Each servant has three skills (S1, S2, S3):
+Use a Mystic Code with Order Change. Select one starting member and one substitute.
+For example, `l[x13]` swaps starting member 1 with substitute 3.
+Later commands use the new positions.
+**Swap displayed members** changes the editor view only. It cannot cause a swap in the game.
 
-| Skill Position    | Command |
-| ----------------- | ------- |
-| Servant A Skill 1 | `a`     |
-| Servant A Skill 2 | `b`     |
-| Servant A Skill 3 | `c`     |
-| Servant B Skill 1 | `d`     |
-| Servant B Skill 2 | `e`     |
-| Servant B Skill 3 | `f`     |
-| Servant C Skill 1 | `g`     |
-| Servant C Skill 2 | `h`     |
-| Servant C Skill 3 | `i`     |
+## Command Spells
 
-### Master Skills
+> [!WARNING]
+> Each use consumes a Command Spell. Check the available spells in the game before you start.
 
-Your Mystic Code provides three skills:
+Select **Command Spell** and choose a spell. Select a servant for each use.
+The script can contain up to three spell commands.
 
-| Skill Position | Command |
-| -------------- | ------- |
-| Master Skill 1 | `j`     |
-| Master Skill 2 | `k`     |
-| Master Skill 3 | `l`     |
+| Example | Effect |
+| --- | --- |
+| `o1` | Charge the Noble Phantasm (NP) of servant 1. |
+| `p2` | Restore the HP of servant 2. |
 
-### Noble Phantasms (NPs)
+FGA stops if it cannot detect the spell prompt.
+These commands cannot revive the party after [defeat](../script-control/withdraw.md).
 
-To cast a Noble Phantasm:
+## Attacks
 
-| Servant Position | Command |
-| ---------------- | ------- |
-| Servant A NP     | `4`     |
-| Servant B NP     | `5`     |
-| Servant C NP     | `6`     |
-
-> [!TIP]
-> **Mixing Skills and NPs**
->
-> You can freely mix skills and NPs in your command chain. For example, `a 4` uses Servant A's Skill 1, then casts their NP.
-
-### Command Spells
-
-For emergencies (limited uses):
-
-| Command | Effect                     |
-| ------- | -------------------------- |
-| `o`     | Full NP (100% gauge)       |
-| `p`     | Full HP (restore one party's HP) |
-
-## Skill Execution Flow
-
-```mermaid
-flowchart TD
-    A[Skill Command Received] --> B[Click Skill Button<br/>Servant portrait or Master button]
-    B --> C[Check for Target Selection<br/>Does skill need a target?]
-    C -->|Needs Target| D[Select Target<br/>A, B, or C]
-    C -->|No| E[Skill Activates<br/>Immediately]
-    D --> F[Wait for Animation<br/>Battle screen to reappear]
-    E --> F
-```
-
-## Target Selection
-
-### Ally Targets
-
-For skills that target allies:
-
-| Target | Position       | Command |
-| ------ | -------------- | ------- |
-| **1**  | Left servant   | `1`     |
-| **2**  | Center servant | `2`     |
-| **3**  | Right servant  | `3`     |
-
-Example: `a1` = Servant A's Skill 1 targeting Servant A (left position).
-
-### Enemy Targets
-
-To switch the attack focus to a specific enemy **before** using a skill or attacking:
-
-| Target | Position     | Command |
-| ------ | ------------ | ------- |
-| **1**  | Left enemy   | `t1`    |
-| **2**  | Center enemy | `t2`    |
-| **3**  | Right enemy  | `t3`    |
-
-Example: `t2 a` = Target center enemy, then use Servant A's skill.
-
-### Multi-Target Skills
-
-Some skills allow multiple targets. Wrap the targets in parentheses `( )`.
-
-```text
-Example: Skill with 2 targets
-Command: b([Ch2B]2)
-
-1. Uses Servant A Skill 2 (b)
-2. First target: 2 Choices and select B option ([Ch2B])
-3. Second target: Servant B (2)
-```
-
-## Action Modifiers
-
-Control how the turn plays out:
-
-| Command | Effect |
-| ------- | ------ |
-| `n1`    | Use 1 card before NP (needs NP selected) |
-| `n2`    | Use 2 cards before NP |
-| `0`     | No operation (do nothing this turn) |
-
-## Special Skill Options
-
-For servants with choice-based skills (e.g., Space Ishtar, Emiya) or transformations (Mélusine):
-
-| Command  | Effect |
-| -------- | ------ |
-| `[Ch2A]` | Option A (2-choice skill) |
-| `[Ch2B]` | Option B (2-choice skill) |
-| `[Ch3A]` | Option A (3-choice skill) |
-| `[Ch3B]` | Option B (3-choice skill) |
-| `[Ch3C]` | Option C (3-choice skill) |
-| `[Tfrm]` | Transformation skill (e.g., Mélusine) |
-| `[x12]` | Order Change (Master Skill only, e.g. `l[x12]`) |
-
-## Order Change (Servant Swap)
-
-Swap a field servant with a backup by invoking Order Change through a Master skill, followed by the **starting** position and then the **sub** position inside the brackets.
-
-### Command Format
-
-```text
-<master>[x<starting><sub>]
-
-master: Master skill invoker (j, k, or l — the Script Maker uses l)
-starting: Field servant position (1=A, 2=B, 3=C)
-sub: Backup servant position (1-3)
-
-Example: l[x23] = Swap field servant B (position 2) with backup servant 3
-```
-
-### Swap Process
-
-```mermaid
-flowchart TD
-    A[Open Master Skill menu<br/>and click the Order Change skill] --> B[Select Field Servant<br/>Position to swap out]
-    B --> C[Select Backup Servant<br/>Position to swap in]
-    C --> D[Confirm Swap<br/>Update servant tracking]
-```
-
-## Animation Waiting
-
-After skill activation:
-
-1. FGA waits for the battle screen to disappear.
-2. The skill animation plays.
-3. FGA waits for the battle screen to return.
-4. It continues with the next command.
-
-> [!NOTE]
-> **Timeout Handling**
->
-> Default wait is 5 seconds. If the screen doesn't return (e.g., lag), FGA may retry to prevent soft-locks.
-
-## Tips for Best Results
-
-1. **Test commands in short runs**: Verify timing and targeting before long farming sessions.
-2. **Pad for slow animations**: Some skills take longer; extend waits if devices lag.
-3. **Check cooldowns first**: Ensure skills are available when the command triggers.
-4. **Order skills intentionally**: Commands execute in sequence; place buffs before damage.
-5. **Confirm target numbers**: Use `1/2/3` for allies and `1/2/3` for enemies; mismatches cause misfires.
+`4`, `5`, and `6` identify the NPs of field positions 1, 2, and 3.
+Inside braces, `N` reserves a place for a command card.
+For example, `{4N5}` uses NP 1, a command card, then NP 2.
+The [card rule](../../../battle-setup/card-priority.md) controls the command card choice.
 
 ## Troubleshooting
 
-| Problem                        | Solution |
-| ------------------------------ | -------- |
-| **Skill not being cast**       | Check cooldowns and NP/resources; confirm the command code matches `a–i` or `j–l`. |
-| **Wrong target selected**      | Use `1/2/3` for ally targets. Verify servant positions if you used Order Change. |
-| **Animation timeout**          | Increase wait time for slower devices. Ensure network stability. |
-| **Skill confirmation missing** | FGA auto-confirms most dialogs. If it fails, capture a screenshot for support. |
-| **Order Change fails**         | Confirm backup slot exists and is alive. Use `l[x<start><sub>]` (field pos 1-3, sub pos 1-3), e.g. `l[x13]`. |
-
-## Related Documentation
-
-- [Script Maker](../../../battle-setup/script-maker.md) - Create skill commands visually
-- [Auto Battle](../auto-battle.md) - Overall battle automation
-- [Servant Tracking](../tracking/servant-tracking.md) - How FGA tracks servant positions
+| Problem | Action |
+| --- | --- |
+| A target tap comes too soon | Increase **Skill Delay** under [Fine-tune](../../../app/fine-tune.md). |
+| A turn starts too soon | Check **Wait before Turn**. For a raid, check **Raid Delay**. |
+| FGA selects the wrong servant after a swap | Check the starting order and [servant tracking](../tracking/servant-tracking.md). |
+| FGA uses the wrong commands | Check the [wave counter](../tracking/stage-tracking.md), start point, and active script. |
+| Command processing stops | Read the [exit reason](../script-control/auto-battle-exit-reasons.md). |

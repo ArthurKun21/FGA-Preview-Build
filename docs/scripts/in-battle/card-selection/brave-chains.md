@@ -112,23 +112,18 @@ Two or more clicked NPs make a brave chain impossible. Each NP belongs to its ow
 
 ## Rearrange Cards
 
-The **Rearrange Cards** switch is also a setting of one wave and turn. FGA moves the cards after the chain rules run.
+Set **Rearrange Cards** for each wave and turn. The switch can change the face-card order after the chain rules.
+It keeps the NP positions in the attack sequence.
 
 | Condition | Change |
 | --------- | ------ |
-| One NP and one card before that NP | FGA swaps the first two cards |
-| No card before the NP, and at most one NP | FGA moves the second card to the last position |
+| No NP | FGA swaps the second and third face cards. |
+| One NP in the first or second position | FGA swaps the two face cards. |
+| One NP in the last position | FGA keeps the face-card order. |
+| Two or three NPs | FGA has fewer than two face cards to swap. |
 
-The first card of a chain gives a bonus in FGO. FGA moves the card with the second highest rank to the last position to increase that bonus. FGA also puts a card of the NP servant directly after the NP.
-
-### When Rearrangement Applies
-
-| Condition | Rearrangement |
-| --------- | ------------- |
-| 1 NP, 1 card before NP | Yes |
-| 2 or more NPs | No |
-| No NPs | Based on the setting |
-| 0 cards before NP | Based on the setting |
+For example, if the sequence is `A, NP, B`, the swap produces `B, NP, A`.
+A matching [custom selection](custom-card-priority.md) sets the complete order and skips this step.
 
 ## Per-Wave Setup
 

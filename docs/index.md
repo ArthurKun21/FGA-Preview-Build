@@ -1,6 +1,6 @@
 ---
 title: Home
-description: FGA Preview is an enhanced fork of Fate/Grand Automata for Android. Auto-level skills, servants, CEs, append skills, NP detection, and automated farming scripts for Fate/Grand Order.
+description: Set up FGA Preview for Fate/Grand Order. Select a battle script, manage resources, and review the results.
 tags:
   - home
   - FGA
@@ -20,43 +20,30 @@ hide:
     <img src="https://storage.ko-fi.com/cdn/kofi2.png?v=4" alt="Buy Me a Coffee" title="Buy Me a Coffee" width="140"/>
 </a>
 
-## Requirement
+FGA Preview is a fork of Fate/Grand Automata (FGA). It automates tasks in Fate/Grand Order.
+The Android app requires **Android 8.0 or later**. For the stable release, see [main FGA](https://github.com/Fate-Grand-Automata/FGA).
 
-Due to the nature of long press gesture, the **minimum Android version of this fork is 8.0**
+## Start a battle
 
-## What is this?
+1. Check the [requirements and permissions](app/requirements.md).
+2. Create or import a battle config in the [Library](app/library.md).
+3. Select a [script and team](battle-setup/script-management.md).
+4. Set the [support requirements](battle-setup/support.md).
+5. Check the [refill resource](scripts/in-battle/resources/energy-refill.md) before you start.
+6. Test [Auto Battle](scripts/in-battle/auto-battle.md) for one run.
+7. Review the result in [History](app/history.md).
 
-This is a fork version of Fate/Grand Automata (FGA) with different development priorities and some other features.
+## Find a guide
 
-## Should you use it?
-
-If you are looking for stability and a more polished experience, use the main FGA app.
-
-## Features
-
-We implemented some of the following features.
-
-- New scripts
-    - Auto Level Skills
-    - Auto Level Append
-    - Auto Level CE
-- Updated Scripts
-    - Friend Gacha going to Level CE upon max inventory.
-    - Looping of Lotto to Gift Box for much easier management.
-    - Long Press on Lotto for faster opening of boxes.
-- Find Appends on Support
-- NP Level Detection
-- Auto Send of Friend Request after clearing a quest.
-- Auto on/off toggle of Teapots.
-- Stop script upon reaching certain bond level.
-- Command Spell
-- Grand Duels
-
-## Features removed
-
-- Auto Spam
-
-    I currently don't have the capability to maintain this feature. But I will say I wish to create a better implementation of it in the future.
+| Task | Guides |
+| --- | --- |
+| Edit a battle | [Script Maker](battle-setup/script-maker.md), [card priority](battle-setup/card-priority.md), [materials](battle-setup/materials.md) |
+| Find a support | [Atlas](app/atlas.md), [Support Gallery](app/support-gallery.md), [Support Image Maker](scripts/support-image-maker.md) |
+| Improve a servant | [Servant level](scripts/auto-level-servant.md), [skills](scripts/auto-level-skills.md), [append skills](scripts/auto-level-append.md) |
+| Improve Craft Essences | [CE Level](scripts/auto-level-ce.md), [CE Bomb](scripts/auto-ce-exp-bomb.md) |
+| Collect items | [Friend Gacha](scripts/friend-point-gacha.md), [Lottery](scripts/lottery.md), [Gift Box](scripts/gift-box.md) |
+| Manage data | [Storage and backups](app/storage.md), [GitHub Backup](app/github-backup.md) |
+| Correct detection problems | [Fine-tune](app/fine-tune.md), [Template Overrides](app/template-overrides.md), [Coordinate Overrides](app/coordinate-overrides.md) |
 
 ## Special Acknowledgements
 
@@ -65,7 +52,7 @@ We implemented some of the following features.
 - **Other FGA Contributors**, for their invaluable support and contributions.
 - **Atlas Academy**, for the raw data and support used by this project.
 - **Rayshift**, which provides raw data in collaboration with Atlas Academy.
-- **Chaldea**, for verifying data in practice and providing translations.
+- **Chaldea**, for checking the game data and providing translations.
 - **Mihon**, for inspiration for the UI.
 
 ## Links

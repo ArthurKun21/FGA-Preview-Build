@@ -1,172 +1,66 @@
 ---
 title: Auto Level Skills
-description: Automatically upgrade servant skills in Fate/Grand Order using FGA Preview. Configure target skill levels and let the script handle the enhancement process.
+description: Select a target level for each servant skill. Check the detected levels and read the results after enhancement.
 tags:
-  - scripts
-  - skills
-  - automation
-  - enhancement
-hide:
-  - navigation
+    - scripts
+    - enhancement
+    - skills
+search:
+    boost: 2
 ---
 
 # Auto Level Skills
 
-Automatically upgrades servant skills to your desired level.
+This script upgrades up to three active skills for one servant.
+For passive append skills, use [Auto Level Append](auto-level-append.md).
 
-## Overview
+> [!WARNING]
+> Upgrades consume materials and QP. Check each starting level against the game before you start.
 
-The Level Skill script automatically enhances your servant's skills by repeatedly clicking the upgrade button until they reach the target level. It supports upgrading all three skills with individual target levels and provides detailed exit state information.
+## Select target levels
 
-## How to Start
+1. Open **Skill Enhancement** in the game.
+2. Select a servant.
+3. Tap the floating play button.
+4. Check the starting level for **Skill 1**, **Skill 2**, and **Skill 3**.
+5. Select the skills that you want to upgrade.
+6. Set the target level for each selected skill, up to level 10.
+7. Review **Level up by** for each skill.
+8. Select **Start**.
 
-1. Navigate to **Enhancement → Skill** in the game
-2. **Select the servant** whose skills you want to upgrade
-3. The script will automatically detect skill enhancement mode when:
-   - The "Skills" banner is visible in the enhancement menu
-4. **Configure which skills to upgrade** and their target levels in settings
-5. Start the script
+![Selected servant and current skill levels](../assets/scripts/Level-Skill.png)
 
-> [!TIP]
-> **Important**
->
-> You must select a servant before starting. The script will exit if no servant is selected.
+![Skill enhancement controls](../assets/scripts/Level-Skill-Dialog.png)
 
-## Workflow
+The target level and the upgrade count are different.
+For example, to increase a skill from level 4 to level 6, select 6. The launcher indicates **Level up by 2**.
+**Reset** returns that skill's target to the starting level. Clear the selection to skip the skill.
 
-```mermaid
-flowchart TD
-    A[Start Level Skill Script] --> B[Verify Servant is Selected]
-    B --> C[For Each Skill 1-3]
-    C --> D{Should Upgrade<br/>This Skill?}
-    D -->|No| E[Skip to Next Skill]
-    D -->|Yes| F[Click Skill Icon]
-    F --> G[Skill Upgrade Loop]
-    G --> H[Read Current Level<br/>Using OCR]
-    H --> I{Target Level<br/>Reached?}
-    I -->|Yes| J[Move to Next Skill]
-    I -->|No| K[Click Enhance Button]
-    K --> L[Confirm Upgrade]
-    L --> G
-    E --> C
-    J --> C
-```
+## Unavailable skills
 
-## Key Features
+FGA reads the level numbers on the game screen. It can mark skill 2 or 3 unavailable if it cannot read the number.
+Skill 1 can default to level 1 after a failed reading. FGA disables the controls for unavailable skills and skills at level 10.
 
-### Individual Skill Configuration
+![Game screen with unavailable skill slots](../assets/scripts/Level-Skill-Limited.png)
 
-- Configure each skill (1, 2, 3) independently
-- Set specific target levels for each skill
-- Enable/disable upgrade for each skill
+![Launcher with unavailable skill slots](../assets/scripts/Level-Skill-Limited-Dialog.png)
 
-### OCR Level Detection
+If the levels differ from the game, cancel the setup. Check that no overlay covers the numbers.
+Open the launcher again after the screen stops moving.
 
-- Uses optical character recognition to read current skill level
-- Accurately tracks progress during enhancement
-- Detects when target level is reached
+## Read the results
 
-### Resource Monitoring
+FGA processes the selected skills in numerical order. It checks the current level during each upgrade.
+The summary includes the starting level, target, progress, and result for each skill.
 
-- Detects when QP (currency) is not enough
-- Detects when materials are not enough
-- Stops and reports which resource ran out
+| Result | Meaning |
+| --- | --- |
+| Target level met | The skill reached the target. |
+| No upgrade | The target equals the starting level. |
+| Insufficient materials | FGA stops work on that skill. It can continue with another selected skill. |
+| Insufficient QP | FGA stops the script. Later selected skills indicate an early stop. |
+| No servant | Select a servant before you open the launcher. |
+| Manual stop or unexpected error | Check the current levels in the game before you retry. |
 
-### Comprehensive Exit State
-
-- Reports starting level for each skill
-- Reports ending level for each skill
-- Reports why each skill stopped (target met, out of mats, etc.)
-
-## Settings
-
-| Setting                    | Description                         |
-| -------------------------- | ----------------------------------- |
-| Should Upgrade Skill One   | Enable/disable skill 1 upgrade      |
-| Should Upgrade Skill Two   | Enable/disable skill 2 upgrade      |
-| Should Upgrade Skill Three | Enable/disable skill 3 upgrade      |
-| Skill One Upgrade Value    | Number of levels to upgrade skill 1 |
-| Skill Two Upgrade Value    | Number of levels to upgrade skill 2 |
-| Skill Three Upgrade Value  | Number of levels to upgrade skill 3 |
-
-> [!NOTE]
-> Target level = Minimum (starting) level + Upgrade value
-
-![Level Skill](../assets/scripts/Level-Skill.png)
-
-![Level Skill Dialog](<../assets/scripts/Level-Skill-Dialog.png>)
-
-![Level Skill with unavailable slots](../assets/scripts/Level-Skill-Limited.png)
-
-![Level Skill with unavailable slots Dialog](<../assets/scripts/Level-Skill-Limited-Dialog.png>)
-
-## Exit Reasons
-
-### Overall Script Exit
-
-| Exit Reason             | Description                                     |
-| ----------------------- | ----------------------------------------------- |
-| **Done**                | All configured skills have been processed       |
-| **No Servant Selected** | No servant was selected in the enhancement slot |
-| **Ran Out of QP**       | Not enough QP to continue upgrades              |
-| **Abort**               | Script was manually stopped by user             |
-| **Unexpected**          | An unexpected error occurred                    |
-
-### Individual Skill Exit
-
-Each skill can exit with one of these reasons:
-
-| Skill Exit Reason          | Description                                  |
-| -------------------------- | -------------------------------------------- |
-| **Target Level Met**       | Skill reached the configured target level    |
-| **Out of Mats**            | Not enough materials for this skill          |
-| **Out of QP**              | Not enough QP for the upgrade                |
-| **Exit Early (QP)**        | Skipped because previous skill ran out of QP |
-| **No Skill Upgrade Error** | Upgrade value was 0                          |
-
-## Exit State Summary
-
-After the script completes, you receive a detailed summary:
-
-```text
-┌─────────────────────────────────────────┐
-│           Exit State Summary            │
-├─────────────────────────────────────────┤
-│ Skill 1:                                │
-│   • Checked: Yes/No                     │
-│   • Available: Yes/No                   │
-│   • Starting Level: X                   │
-│   • Ending Level: Y                     │
-│   • Target Level: Z                     │
-│   • Exit Reason: Target Met / Out of X  │
-├─────────────────────────────────────────┤
-│ Skill 2: (same format)                  │
-├─────────────────────────────────────────┤
-│ Skill 3: (same format)                  │
-└─────────────────────────────────────────┘
-```
-
-## QP Cascade Effect
-
-If a skill runs out of QP, every later skill is marked with "Exit Early (QP)":
-
-```text
-Skill 1: Out of QP ──► Skill 2: Exit Early (QP) ──► Skill 3: Exit Early (QP)
-```
-
-This stops needless attempts when QP is already used up.
-
-## Tips for Best Results
-
-1. **Check your materials** before you start, so that every skill can be upgraded
-2. **Have enough QP** for all planned upgrades
-3. **Set realistic targets** based on your available resources
-4. **Note skill availability** - Skills 2 and 3 may be locked on newer servants
-5. **Configure all three skills** if you want to upgrade multiple in one run
-
-## Technical Notes
-
-- Skills 2 and 3 are checked for availability before an upgrade is attempted
-- Temporary servants are handled with additional confirmation
-- Uses regex pattern matching for level detection: `(\d+)(?:/1|/10)?`
-- Connection retries are handled automatically
+FGA clears the skill selections and upgrade counts when the script ends.
+Use [History](../app/history.md) to review the results later.

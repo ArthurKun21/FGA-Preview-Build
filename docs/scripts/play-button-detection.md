@@ -1,98 +1,45 @@
 ---
 title: Play Button Detection
-description: FGA Preview play button detection and placement tracking. Set the best play button position for reliable image matching during automation.
+description: Position the floating play button on Android so that it does not cover game controls or text.
 tags:
-  - scripts
-  - play button
-  - detection
-  - troubleshooting
-  - fgo automation
-  - setup
+    - scripts
+    - play button
+    - troubleshooting
 search:
-  boost: 2
+    boost: 2
 ---
 
 # Play Button Detection
 
-## Overview
+On Android, FGA checks the floating button position before it [selects a launcher](in-battle/script-control/screen-detection.md).
+If the position is outside the recommended area, FGA can open a warning first.
 
-FGA Preview uses a floating play button to start and control automation scripts. The position of the button matters. It can accidentally cover areas of the game that FGA needs to see for accurate image matching.
+![Example of the position warning](../assets/other-scripts/play-button-error.png)
 
-The **Play Button Detection** feature checks the play button position when you start any script. If the button is in an unsafe position, FGA warns you before the script starts.
+## Move the button
 
-## Why Play Button Position Matters
+1. Close the warning with **Cancel**.
+2. Press and hold the floating button.
+3. Drag it toward the bottom left corner.
+4. Release the button where it leaves the game controls visible.
+5. Tap the button again to open the launcher.
 
-FGA takes screenshots of your game and matches specific images to determine what happens on screen. If the play button covers these regions, the script may:
+![Floating button near the bottom left corner](../assets/other-scripts/play-button-placement.png)
 
-- Fail to detect buttons or menus correctly
-- Miss important game elements during automation
-- Behave unexpectedly or stop working
+FGA checks the button position against the game area dimensions.
+The horizontal position must be in the left half.
+The vertical position must be at least five eighths of the way down.
+The check uses the button position. It cannot tell whether the button covers a specific control.
 
-**The recommended position is the bottom-left corner of the screen.** There the button does not interfere with most game interfaces.
+## Disable or restore the warning
 
-![Play Button Placement](../assets/other-scripts/play-button-placement.png)
+> [!WARNING]
+> If the button covers a label or icon, FGA can miss the image even with the warning off.
 
-## Key Features
+Select **Ignore further warning about play button's location** in the warning screen to suppress future warnings.
+The change applies immediately.
+You can also change **Ignore warning about play button's location** under **Settings → Advanced**.
+Disable that option to restore the warning.
 
-### Automatic Position Check
-
-FGA checks the play button position every time you start a script. The check happens before the script runs, so you can fix problems immediately.
-
-### Warning System
-
-When the play button is not in the optimal position, FGA shows a warning dialog:
-
-![Play Button Error](../assets/other-scripts/play-button-error.png)
-
-From this dialog, you can:
-
-- **Move the play button** to the bottom-left corner and try again
-- **Ignore the warning** if you understand the risks
-
-### Ignore Future Warnings
-
-You can keep the play button in a non-standard location. Enable the **"Ignore further warning about play button's location"** option. FGA then skips the position check for all later script runs.
-
-You can also enable this setting permanently in **Settings > Advanced > Ignore warning about play button's location**.
-
-## How to Move the Play Button
-
-1. **Hold** the FGA play button (the floating circle on your screen)
-2. **Drag** it to the bottom-left corner of your screen
-3. **Release** to place it in the new position
-4. Start your script again
-
-## Tips for Best Results
-
-1. **Place the button in the bottom-left corner** for maximum compatibility with all FGA features
-2. **Keep the button near the screen edge** so it does not overlap game menus
-3. **Test after moving** to make sure FGA can still detect game elements
-4. **Avoid the center and right side** of the screen. These areas contain important game information
-
-## Troubleshooting
-
-### FGA keeps warning me about the play button position
-
-**Solution**: Move the play button to the bottom-left corner of your screen. This is the safest position that works with all features.
-
-### I moved the button but FGA still shows the warning
-
-**Possible causes**:
-
-- The button may not be far enough into the bottom-left region
-- Try moving it closer to the corner
-
-**Check points**:
-
-- The button should be in the **left half** of the screen (horizontally)
-- The button should be in the **lower 3/8** of the screen (vertically)
-
-### Scripts work fine even though the button isn't in the bottom-left
-
-Some scripts may work with any button position. Others may fail, especially when the button covers areas they use. For consistent results, keep the button in the recommended position.
-
-### I enabled "Ignore warning" but now want to see warnings again
-
-1. Open **Settings > Advanced**
-2. Find **"Ignore warning about play button's location"**
-3. Turn it **off** to see position warnings again
+If the warning persists, check the [game area](../app/advanced.md#select-the-game-area-mode).
+If the floating button is missing, check the [Android permissions](../app/requirements.md).

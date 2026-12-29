@@ -10,22 +10,7 @@ tags:
 
 # Materials and Drop Tracking
 
-FGA counts the materials that drop in your quest. This page tells you how the count works.
-
-## Overview
-
-FGA tracks the materials that you select in the Materials screen. FGA counts the drops of each enabled material. FGA stops the script when the drops of one material reach that material's count.
-
-You set the materials and the counts in the Materials screen. See [Materials Selection](../../../battle-setup/materials.md).
-
-## Key Features
-
-- **Per-material count**: Each material has its own count and its own default count.
-- **Enabled materials only**: FGA scans a material only when you turn it on.
-- **Running total**: FGA adds the drops of each run to a session total.
-- **Stop at the limit**: FGA stops the script when one material reaches its count.
-- **Auto-decrement**: FGA reduces each count when the session ends.
-- **Exit summary**: The exit screen shows the total of each material.
+Farming stops when **Remaining** reaches zero for **any enabled material**. FGA counts drops separately for each material and skips disabled materials.
 
 ## How Material Tracking Works
 
@@ -36,7 +21,7 @@ flowchart TD
     C --> D[Add the Drops to the Session Total]
     D --> E{One Material Reached Its Count?}
     E -->|Yes| F[Count This Run]
-    F --> G[Stop with Limit Materials]
+    F --> G[Stop farming and update counts]
     E -->|No| H[Go to the Next Run]
 ```
 
@@ -48,21 +33,16 @@ Each tracked material stores three values.
 
 | Value             | What it does                                                                  |
 | ----------------- | ----------------------------------------------------------------------------- |
-| **Count**         | The number of drops that FGA must still find for this material.               |
-| **Default Count** | The count that FGA restores after this material reaches zero.                 |
+| **Remaining**         | The number of drops that FGA must still find for this material.               |
+| **Refill count** | The count that FGA restores after this material reaches zero.                 |
 | **Enabled**       | Whether FGA counts this material. FGA does not scan a material that is off.   |
 
 You can also change the count and turn a material on or off in the Battle Launcher. The Battle Launcher shows the material limits of the selected battle config.
 
-## What FGA Counts
-
-FGA scans only the materials that you turn on. FGA does not count a material that is off. FGA does not stop the script for a material that is off.
-
-FGA does not add the counts of all materials together. FGA uses the count of each material by itself.
-
 ## How Detection Works
 
-FGA reads the drop screen after each run. For each enabled material, FGA does these steps:
+FGA checks [CE drops](ce-drops.md) first. If a CE reaches its limit, the script stops before it counts materials for that run.
+Otherwise, FGA uses the same screenshot for each enabled material:
 
 1. FGA loads the image for that material.
 2. FGA searches the whole script area for that image.
@@ -71,39 +51,26 @@ FGA reads the drop screen after each run. For each enabled material, FGA does th
 
 The search uses the full script area. More materials add more work to each drop screen.
 
-## Track Many Materials
+## Tracking multiple materials
 
-FGA can track many materials at the same time. Here is one example.
+After each run, FGA compares each enabled material’s session total with its own **Remaining** count. If any total meets or exceeds its target, FGA counts that run and stops farming.
 
-```text
-Configured Materials:
-- Bone
-- Void Dust
-- Hero's Proof
+**Example:** You enable two materials. After collecting 3 Evil Bones and 2 Proofs of Hero, you reach the Evil Bone target. Farming stops even though you still need 3 proofs.
 
-After 5 runs:
-Bone: 12
-Void Dust: 8
-Hero's Proof: 15
-```
+| Material | Remaining at start | Drops | After the session |
+| --- | ---: | ---: | --- |
+| Evil Bone | 3 | 3 | Disabled, reset to its refill count |
+| Proof of Hero | 5 | 2 | Enabled, 3 remaining |
 
-## Limit Behavior
-
-FGA keeps a session total for each enabled material. After each run, FGA compares each total with the count of that material.
-
-1. When the session total of one material reaches its count, FGA counts the current run.
-2. FGA then stops the script.
-3. The exit reason is `Limit Materials`.
-
-The number in the exit reason is the total of all materials that you collected in the session. This total includes every enabled material, not only the material that reached its count.
+The exit message says **Farmed 5 materials**. It adds up all tracked drops for the summary only.
 
 ## Auto-Decrement
 
-FGA reduces the counts one time when the script stops. FGA does this for every stop: a limit, the run count, a manual stop, or a pause.
+FGA updates the saved counts once when the farming script exits, including when you stop it manually.
 
-1. FGA subtracts the session total of each material from that material's count.
-2. When a count reaches zero or less, FGA turns that material off.
-3. FGA then restores that material's count to its default count.
+1. FGA subtracts each enabled material's session total from **Remaining**.
+2. When **Remaining** reaches zero or less, FGA disables that material.
+3. FGA resets **Remaining** to **Refill count** for each material that reached its limit.
 
 The count keeps your progress for the next session. This helps you farm toward a total goal across many sessions.
 
@@ -118,24 +85,11 @@ After the session:
 - Bone count: 35
 ```
 
-When a count reaches zero, FGA turns that material off and restores its count to the default count. You must turn the material on again to track it.
+When a count reaches zero, FGA turns that material off and restores its count to the refill count. You must turn the material on again to track it.
 
 ## Exit Summary
 
-The exit screen shows the total of each material that you collected in the session.
-
-```text
-┌─────────────────────────────────────────┐
-│         Battle Exit Summary             │
-├─────────────────────────────────────────┤
-│ Materials:                              │
-│   Bone: 23                              │
-│   Void Dust: 18                         │
-│   Hero's Proof: 31                      │
-└─────────────────────────────────────────┘
-```
-
-The exit screen shows a material only when its total is more than zero.
+The exit screen shows each tracked material with at least one drop and its session total. The ring around the material icon shows progress toward its target for that session.
 
 ## Material Rarity
 
@@ -145,16 +99,16 @@ FGA sorts materials into three rarities. The Materials screen uses one tab for e
 | ---------- | ------------------------------------------------------------------------------ |
 | **Copper** | Proofs, bones, fangs, dust, and similar common items.                          |
 | **Silver** | Seeds, feathers, gears, pages, and class pieces.                               |
-| **Gold**   | Claws, hearts, scales, class monuments, and gold skill gems.                   |
+| **Gold**   | Claws, hearts, dragon scales, and class monuments.                            |
 
-See [Materials Selection](../../../battle-setup/materials.md) for the full list and the search feature.
+Browse the **Copper**, **Silver**, and **Gold** tabs in the app for the full list. See [Materials Selection](../../../battle-setup/materials.md#find-and-remove-materials) for search and selection instructions.
 
 ## Tips for Best Results
 
 1. **Track only the materials that you need**: More materials add more work to each drop screen.
 2. **Count the drops first**: Do one test run and read the exit summary.
-3. **Set the default count first**: Set the default count for future sessions, then set the count for this session.
-4. **Use Clear when you change quests**: Tap **Clear**, then add the materials for the new quest.
+3. **Set the refill count first**: Set the refill count for future sessions, then set the count for this session.
+4. **Clear the search** with the icon in the search field. **Clear all materials** removes all selections, including materials outside the search results.
 
 ## Troubleshooting
 

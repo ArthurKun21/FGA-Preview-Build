@@ -1,85 +1,89 @@
 ---
 title: Library
-description: Configure FGA Preview library management. Customize server tabs, config sorting, and organize your battle configurations.
+description: Find, create, import, export, and delete battle configs. Change the server tabs and review scan results.
 tags:
     - app
-    - settings
     - library
-    - tabs
-    - sorting
+    - settings
+    - backup
 ---
 
 # Library
 
-## Overview
+The **Library** lists your battle configs. Select **Create config** to add a config.
+Select an existing config to open the [battle config editor](../battle-setup/config.md).
 
-Library settings control the order of the battle config list. You can reorder the server tabs, hide the tabs that you do not use, and select a sort method.
+## Find a config
 
-The Library section holds two settings: **Library Tabs** and **Sort Configs**.
+Select a server tab. Use **Search** to enter part of the config name.
+Search ignores capitalization. **Clear search** restores the list for the tab.
 
-## Key Features
+- A config appears on each visible tab for a server in its **Server** setting.
+- **Default** includes configs without a server and configs with at least one hidden server.
+- A config can appear on **Default** and a visible server tab at the same time.
+- Better FGO uses the tab of its base server.
 
-### Customize the server tabs
+For example, assign a config to NA and JP. If you hide JP, the config appears on **NA** and **Default**.
 
-Tap **Library Tabs** to open a pane with one row for each server. The row order is the order of the tabs in the Library tab bar.
+## Change the server tabs
 
-| Action | How to do it |
-| ------ | ------------ |
-| Change the order | Drag the handle icon on a row. Only a visible tab can move |
-| Hide or show a tab | Tap the visibility icon on the row. The icon changes between an open eye and a closed eye |
+1. Open **Settings → Library → Library Tabs**.
+2. Use the visibility button to hide or restore NA, JP, CN, TW, or KR.
+3. Drag a visible row to change the order.
+4. Use **Back** to return to Settings.
 
-A hidden tab shows dimmed text, and its handle does not move. Tap the visibility icon again to show the tab.
+You cannot hide **Default**. To move a hidden server, make it visible first.
 
-The **Default** tab shows every config, regardless of the server of each config. You cannot hide the **Default** tab, so FGA disables the visibility icon on that row.
+Use **Sort Configs** in Settings or the sort control in the Library.
+You can sort by name, time of last use, or number of uses, in either direction.
+The Library keeps the sort order across tabs.
 
-The available servers are:
+## Import configs
 
-| Server  | Description                                      |
-| ------- | ------------------------------------------------ |
-| Default | Shows every config                                |
-| NA      | The North America / Global server                 |
-| JP      | The Japanese server                               |
-| CN      | The Chinese server                                |
-| TW      | The Taiwan server                                 |
-| KR      | The Korean server                                 |
+1. Open the Library menu.
+2. Select the import action for the file format.
+3. Select one or more files.
+4. Review **Results** when the operation finishes.
+
+| Action | Files to select |
+| --- | --- |
+| **Import (PB)** | Current battle configs with the `.pb` extension |
+| **Import (Legacy JSON)** | Older config files. The file picker accepts `.json`, `.fga`, and `.bin`. |
+
+Extract `.pb` files from a [backup archive](storage.md#configure-auto-backup) before you import them.
+Use **Settings → Storage → Restore backup** for an app settings backup.
+
+## Select and export configs
+
+1. Press and hold a config to start selection mode.
+2. Select each additional config.
+3. Check the selection count.
+4. Select **Export**.
+5. Choose a destination folder.
+
+**Select All** adds the current page of results to the selection.
+**Select inverse** reverses the selection on that page. Selections can include other tabs.
+Use **Cancel** to clear the selection.
 
 > [!NOTE]
-> **BetterFGO variants**
->
-> The BetterFGO variants of NA and JP use the same tab as their base server.
+> If you use **Export** outside selection mode, FGA exports all configs. A search or server tab does not limit this export.
 
-### Select a sort method
+## Scan the folder again
 
-Tap **Sort Configs** to open a list of options. The list in the Library then uses the selected order.
+Select **Rescan Battle Configs** after you change config files outside FGA.
+Review **Results** for errors, additions, and removals.
+If FGA detects a corrupt config when you open it, FGA deletes its Library entry but keeps the file for recovery.
+Keep a copy of the file before you attempt a repair.
 
-| Sort option   | Order                                                          |
-| ------------- | -------------------------------------------------------------- |
-| Name (A-Z)    | Alphabetical order, from A to Z                                |
-| Name (Z-A)    | Alphabetical order, from Z to A                                |
-| Recently Used | The config that you used last comes first                       |
-| Oldest Used   | The config that you did not use for a long time comes first     |
-| Most Used     | The config with the highest run count comes first               |
-| Least Used    | The config with the lowest run count comes first                |
+## Delete configs
 
-The sort applies to every tab, and FGA keeps your selection between sessions.
+> [!WARNING]
+> A config can appear on several tabs. Deleting it affects every tab. Export a copy first if you need it later.
 
-## Tips for Best Results
+1. Press and hold a config.
+2. Select the other configs that you want to delete.
+3. Select **Delete**.
+4. Check the count in the dialog.
+5. Approve the deletion or cancel the operation.
 
-- Hide the servers that you do not play. The Library tab bar then stays short.
-- Put your main server in the first position after the **Default** tab. You then reach that tab with one swipe.
-- Use **Recently Used** when you switch between a small set of configs.
-- Use **Most Used** to keep your main farming configs at the top of the list.
-
-## Troubleshooting
-
-| Problem | Solution |
-| ------- | -------- |
-| A hidden tab still shows | Tap the visibility icon again. The row must show the tab as hidden. Then return to the Library. |
-| A tab does not move | Only a visible tab can move. Tap the visibility icon to show the tab. Then drag the handle. |
-| A config is in the wrong tab | Go to another tab and return. Close and open FGA if the server of the config changed. |
-| The sort order looks wrong | Open **Sort Configs** and select the order again. The list updates at once. |
-
-## Related Documentation
-
-- [Settings](settings.md)
-- [Battle Config](../battle-setup/config.md)
+See also [GitHub Backup](github-backup.md) and [History](history.md).

@@ -74,7 +74,7 @@ Each servant has its own settings. Tap the servant to open its detail screen.
 
 Tap a skill button to change the requirement for that skill.
 
-| Display | Meaning |
+| Symbol | Meaning |
 |---------|---------|
 | **10** | The skill must be maxed at level 10. |
 | **X** | The skill level does not matter. |
@@ -93,7 +93,7 @@ Turn on this switch to check append skill levels. The editor has five append ski
 How FGA reads append skills:
 
 - The support list shows either the skill levels or the append skill levels.
-- FGA switches the list to the append display, reads every candidate under one screen snapshot, and then switches back to the skill display.
+- FGA opens the append skill view. It reads all candidates in one screenshot and restores the skill view.
 - FGA reads the five append skill level icons at the Japanese server positions on every server.
 - FGA skips the check for an entry that shows the **Follow** indicator. A follow entry uses your own append skills, which do not apply.
 
@@ -111,12 +111,13 @@ Set the minimum NP level. FGA accepts a servant when its NP level is equal to or
 
 - FGA reads the NP level from the support card with optical character recognition (OCR).
 - FGA reads the NP level from a different region in the Grand layout.
-- A failed read returns level 1. So a failed read fails the check only when you require level 2 or higher.
+- If FGA cannot read a level from 1 to 5, it uses level 1. The entry then fails a higher minimum.
 
 > [!WARNING]
-> **Server support limitation**
+> **Check the level text**
 >
-> NP level detection works on **English** and **Japanese** servers only.
+> FGA looks for a level marker such as `Lv.` followed by a number.
+> Other text formats can prevent a match. Test the filter on your server.
 
 > [!NOTE]
 > **Read accuracy**
@@ -213,7 +214,7 @@ FGA collects matches in screen order from top to bottom. The first match wins.
 
 ### FGA does not find the servant
 
-- Check that the servant is enabled.
+- Check the switch for the servant.
 - Check the matching mode and threshold. Lower the threshold when the servant is visible but not found.
 - Relax the filters. Turn off **Max-ascended**, **Max Skills**, or the NP level check.
 - For a stored image, make the image again with the Support Image Maker.
@@ -233,13 +234,13 @@ FGA collects matches in screen order from top to bottom. The first match wins.
 
 - Make sure that **Max Appends** is on and that you set the correct rows.
 - FGA skips an entry that shows the **Follow** indicator.
-- Make sure that the support list can switch to the append display.
+- Check that the support list can switch to the append skill view.
 
 ### NP level always reads as 1
 
-- NP level detection works on English and Japanese servers only.
-- A failed read returns level 1. Make the image clear and raise the screen brightness.
-- Make sure that the NP level text is fully visible.
+- Check that the full NP level text is visible.
+- Check the search region for the current layout in [Coordinate Overrides](../../../app/coordinate-overrides.md).
+- Set the minimum to 1 to skip the level check.
 
 ---
 

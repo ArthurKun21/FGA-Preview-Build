@@ -1,248 +1,60 @@
 ---
 title: Automatic Screen Detection
-description: How FGA automatically recognizes and handles different game screens during battle automation.
+description: Understand how FGA selects a launcher and recognizes screens during a battle.
 tags:
     - battle
     - screens
     - detection
-    - automation
 ---
 
 # Automatic Screen Detection
 
-FGA continuously monitors the game to recognize screens and take appropriate actions.
+## When you tap the floating button
 
-## Overview
+On Android, FGA checks the [button position](../../play-button-detection.md) first unless you disabled the warning.
+It then uses one screenshot to select a setup screen. The first match determines the result.
 
-The Battle Script uses pattern recognition to identify which screen FGO is currently showing. Every 0.5 seconds, FGA checks the screen against known patterns and handles each situation automatically, allowing seamless automation through complex quest sequences.
+| Visible feature, in search order | Setup screen |
+| --- | --- |
+| Friend Point summon banner or continue button | [Friend Point Gacha](../../friend-point-gacha.md) |
+| Lottery cost on NA or JP, or the finished box indicator on other servers | [Lottery](../../lottery.md) |
+| Silver or gold embers in the left third of the game area | [Gift Box](../../gift-box.md) |
+| Support setup button | [Battle Launcher](../../../battle-setup/launcher.md) with a [Support Image Maker](../../support-image-maker.md) action |
+| Craft Essence enhancement banner | [Level CE](../../auto-level-ce.md) with a target, or [CE EXP Bomb](../../auto-ce-exp-bomb.md) with an empty slot |
+| Skill enhancement banner | [Level Skills](../../auto-level-skills.md) |
+| Servant auto-select control, ascension banner, or grail banner | [Level Servant](../../auto-level-servant.md) |
+| Append enhancement banner | [Level Append](../../auto-level-append.md) |
+| No match | Battle Launcher |
 
-## How Screen Detection Works
+If the wrong launcher opens, cancel it. Close game dialogs and wait for the correct screen to appear.
+Check that the floating button does not cover the indicator. Try again.
 
-```text
-┌─────────────────────────────────────────┐
-│         Continuous Loop                 │
-│         (every 0.5 seconds)             │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Capture Current Screen               │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Check Against Known Patterns         │
-│    • Menu icons                         │
-│    • Button locations                   │
-│    • Screen-specific indicators         │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Execute Appropriate Action           │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-                 Repeat Loop
-```
+## During a battle
 
-## Detected Screens
+FGA checks one screenshot per pass. It selects at most one action for that screenshot.
+Before the first action completes, each enabled check can run on every pass.
+After that, FGA changes the order and frequency of checks according to the last action.
 
-### Quest Flow Screens
+For example, after support selection, FGA gives quest setup screens higher priority.
+During combat, it checks battle screens more often. After the battle, it checks result screens more often.
+The loop includes a half-second wait after each pass. Actions and [timing settings](../../../app/fine-tune.md) affect the time between screenshots.
 
-These screens appear during normal quest progression.
+| Screen | What FGA does |
+| --- | --- |
+| Quest menu or repeat prompt | Selects the quest or repeats it. Checks AP and run limits. |
+| Support and party | Applies the support mode and [party selection](party-selection.md). |
+| Battle or attack screen | Runs the turn commands and selects cards. |
+| Connection error | Selects **Retry** when it recognizes the prompt. |
+| Withdrawal prompt | Follows the [withdrawal setting](withdraw.md). |
+| Bond, drops, and rewards | Updates statistics, checks stop conditions, and saves the requested screenshots. |
+| Friend request | Sends or declines the request according to the server and config settings. |
 
-| Screen                       | How FGA Recognizes It      | Action Taken                    |
-| ---------------------------- | -------------------------- | ------------------------------- |
-| **Menu/Quest Selection**     | Menu icon visible          | Click quest, handle AP refill   |
-| **Support Selection**        | Support screen indicator   | Select configured support       |
-| **Party Selection**          | Party dots visible         | Select configured party         |
-| **Boost Item Selection**     | Boost item buttons visible | Select configured boost or skip |
-| **Quest Start Confirmation** | Cancel button visible      | Click start                     |
+## If FGA waits on one screen
 
-### Battle Screens
+1. Pause the script before you change the game screen.
+2. Check for a manual support request, a game prompt, or a connection error.
+3. Check the game server and the [game area](../../../app/advanced.md#select-the-game-area-mode).
+4. If the image changed, compare [Template Overrides](../../../app/template-overrides.md).
+5. If the location changed, check [Coordinate Overrides](../../../app/coordinate-overrides.md).
 
-These screens appear during combat.
-
-| Screen              | How FGA Recognizes It      | Action Taken                      |
-| ------------------- | -------------------------- | --------------------------------- |
-| **Battle Idle**     | Attack button ready        | Execute skills, then select cards |
-| **Skill Animation** | Skill effects playing      | Wait for completion               |
-| **Card Selection**  | Command cards visible      | Pick cards based on priority      |
-| **NP Animation**    | NP starting (BetterFGO)    | Tap to skip                       |
-| **Between Waves**   | Black screen during battle | Wait for next wave                |
-
-### Result Screens
-
-These screens appear after completing a quest.
-
-| Screen                      | How FGA Recognizes It  | Action Taken                           |
-| --------------------------- | ---------------------- | -------------------------------------- |
-| **Bond Point Distribution** | Bond icon visible      | Screenshot (if enabled), click through |
-| **Bond Level Up**           | Bond level indicator   | Screenshot, check target level         |
-| **Master EXP**              | Master exp visible     | Click through                          |
-| **Material Drops**          | Material rewards icon  | Track materials, screenshot            |
-| **Quest Rewards**           | Quest reward indicator | Handle first clear rewards             |
-| **Master Level Up**         | Level up animation     | Click through                          |
-| **CE Reward Details**       | CE details screen      | Screenshot CE, close                   |
-
-### Special Screens
-
-These screens require specific handling.
-
-| Screen                  | How FGA Recognizes It    | Action Taken                       |
-| ----------------------- | ------------------------ | ---------------------------------- |
-| **Friend Request**      | Friend request indicator | Accept or reject based on settings |
-| **Story Dialog**        | Skip button visible      | Skip (if story skip enabled)       |
-| **Popup/Info Windows**  | Close button visible     | Close automatically                |
-| **Quest Repeat**        | Repeat button visible    | Continue to next run               |
-| **Connection Issues**   | Retry button visible     | Retry automatically                |
-| **Withdrawal Dialog**   | Withdraw button visible  | Handle based on settings           |
-| **Rank Up Animation**   | Rank up indicator        | Click through                      |
-| **Command Code Reward** | Command code screen      | Click through                      |
-| **Daily Login**         | Login screen             | Handle login                       |
-
-## Detection Priority
-
-FGA checks screens in a specific order to ensure correct handling.
-
-```text
-Priority Order (highest to lowest):
-
-1. Connection retry needed
-2. Battle idle (execute turn)
-3. Menu screen
-4. NP animation starting (BetterFGO)
-5. Bond level screen
-6. Result screens
-7. Material drops screen
-8. Quest reward screen
-9. Support selection
-10. Quest repeat screen
-11. Withdrawal needed
-12. Story skip needed
-13. Popup screens
-14. Friend request screen
-15. Command code rewards
-16. Bond 10 CE rewards
-17. CE reward details
-18. Death animation
-19. Rank up animation
-20. Interlude end screen
-21. Tips screen
-```
-
-## Handling Unexpected Situations
-
-### Connection Issues
-
-When network problems occur, FGA detects retry prompts and handles them automatically:
-
-```text
-┌─────────────────────────────────────────┐
-│    Connection Error Detected            │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Click Retry Button                   │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Wait for Reconnection                │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-              Resume Normal Operation
-```
-
-### Story Dialogs
-
-When story skip is enabled, FGA handles story elements:
-
-1. Detects skip button on screen
-2. Clicks skip button
-3. Confirms skip in dialog
-4. Continues to battle
-
-### Popup Windows
-
-Various popups (tips, warnings, info) are closed automatically by detecting and clicking the close button.
-
-## Tips for Best Results
-
-### Ensure Clean Detection
-
-- **Avoid overlay apps** that might interfere with screen recognition
-- **Keep game at standard resolution** for consistent pattern matching
-- **Don't manually interact** while automation is running
-- **Allow animations to complete** before expecting detection
-
-### When Detection Fails
-
-If FGA seems stuck on a screen:
-
-1. Check if the screen is unusual or new (game updates can add screens)
-2. Verify no other apps are overlaying FGO
-3. Try restarting both FGA and FGO
-4. Check that FGA has screen capture permissions
-
-### Screen Timing
-
-Some screens require specific timing:
-
-- **Bond screens**: May need extra time to fully render before screenshot
-- **Drop screens**: Material detection happens before clicking through
-- **Support selection**: Scrolling and refreshing has built-in delays
-
-## Troubleshooting
-
-### Script Seems Stuck
-
-**Problem**: The script isn't progressing despite the game showing an actionable screen.
-
-**Possible Causes**:
-
-- Screen isn't matching known patterns (check for game updates)
-- Overlay app interfering with detection
-- Permission issues with screen capture
-
-**Solutions**:
-
-1. Restart FGA and FGO
-2. Check for app updates
-3. Verify screen capture permissions
-4. Check if any floating apps are active
-
-### Clicking Wrong Location
-
-**Problem**: FGA clicks somewhere but not where expected.
-
-**Possible Causes**:
-
-- Screen resolution mismatch
-- Game window offset
-- Navigation bar overlapping
-
-**Solutions**:
-
-1. Verify FGO is running in compatible resolution
-2. Check navigation bar settings
-3. Ensure no system elements overlap the game area
-
-### Missing Screenshots
-
-**Problem**: Bond or drop screenshots aren't being captured.
-
-**Possible Causes**:
-
-- Screen detected but screenshot timing off
-- Storage permissions missing
-- Screenshot setting disabled
-
-**Solutions**:
-
-1. Enable screenshot options in settings
-2. Verify storage permissions
-3. Check screenshot folder for existing captures
+Start a new script after you change an override.

@@ -1,261 +1,58 @@
 ---
-title: Servant Tracking During Battle
-description: How FGA tracks servants on the battlefield. Understand servant detection, face card matching, and order change handling.
+title: Servant Tracking
+description: Learn how FGA identifies servants, follows changes in the front line, and assigns cards to servants.
 tags:
     - battle
     - servants
     - tracking
-    - cards
 ---
 
-# Servant Tracking During Battle
+# Servant Tracking
 
-Understand how FGA identifies and tracks servants throughout battle.
+A **team slot** identifies one of the six starting positions in the party.
+A **field slot** identifies one of the three positions currently on the battlefield.
+The servant in a field slot can change during a battle.
 
-## Overview
+## How FGA identifies servants
 
-FGA maintains a mapping of which servants are on the field and in which positions. This enables accurate face card attribution, support servant identification, and proper handling of servant swaps and deaths.
+At the start of a run, FGA resets the field positions and the order of substitutes.
+At the start of a turn, FGA checks which positions contain servants.
+It compares the current portraits and support indicators with earlier images.
 
-## Key Features
+FGA can open the servant details in the game. It captures a face card and checks the Noble Phantasm (NP) card type.
+These images help FGA identify the owner of a card. FGA can reuse images in later turns and runs.
+If it cannot identify an NP type, it treats that type as unknown.
 
-- **Position Tracking**: Know which servant is in each field slot
-- **Face Card Matching**: Attribute command cards to correct servants
-- **Support Detection**: Identify the friend's support servant
-- **Order Change Handling**: Track servant swaps accurately
-- **Death/Replacement**: Update tracking when servants die
+## Changes during battle
 
-## How Servant Tracking Works
+| Event | Effect |
+| --- | --- |
+| Order Change | FGA updates the positions of the starting member and substitute. |
+| A servant leaves the field | FGA checks the replacement against the expected order of substitutes. |
+| No expected substitute remains | FGA can mark the position as unknown. |
+| A different support occupies a support position | FGA captures new images for the support. |
+| A transformation changes the portrait | FGA can refresh the face image and NP type. |
 
-```mermaid
-flowchart TD
-    A[Battle Start] --> B[Initialize Field Positions<br/>Slots 1-3 = Team positions 1-3]
-    B --> C[Capture Servant Identification<br/>• Skill icons<br/>• Face card images]
-    C --> D[Each Turn: Verify Positions<br/>Check if servants match expectations]
-```
+For example, after servant 4 replaces servant 1 on the left, a skill for field position 1 acts on servant 4.
+Use [Script Maker](../../../battle-setup/script-team-and-field-display.md) to review the expected order.
+The editor uses recorded actions. During automation, FGA also uses the game screen.
 
-## Field Slots and Team Slots
+## Settings that affect card identification
 
-### Field Slots
+**Treat Support like own Servants** in [Battle settings](../../../app/global-battle.md#treat-support-servants-like-your-own)
+disables the support badge check. This can help when effects cover the badge.
+If two servants have the same portrait, the script can confuse their cards.
 
-Active positions during battle:
-
-| Slot | Position | Description           |
-| ---- | -------- | --------------------- |
-| A    | Left     | First field position  |
-| B    | Center   | Second field position |
-| C    | Right    | Third field position  |
-
-### Team Slots
-
-All servants in your party:
-
-| Slot | Position | Field Status        |
-| ---- | -------- | ------------------- |
-| 1    | First    | Starts on field (A) |
-| 2    | Second   | Starts on field (B) |
-| 3    | Third    | Starts on field (C) |
-| 4    | Fourth   | Backup              |
-| 5    | Fifth    | Backup              |
-| 6    | Sixth    | Backup              |
-
-## Servant Identification
-
-### Skill Icon Detection
-
-FGA captures skill icons to identify servants:
-
-```text
-┌─────────────────────────────────────────┐
-│  Field Slot A                           │
-│  ┌───┬───┬───┐                          │
-│  │S1 │S2 │S3 │  ← Skill icons captured  │
-│  └───┴───┴───┘                          │
-└─────────────────────────────────────────┘
-```
-
-### Face Card Detection
-
-Matches command cards to servants:
-
-```text
-Command Cards:
-[Card 1] [Card 2] [Card 3] [Card 4] [Card 5]
-
-FGA compares card faces to captured images
-to determine which servant owns each card.
-```
-
-## Support Servant Handling
-
-### Support Detection
-
-FGA identifies the support servant by the support icon:
-
-- Checks each field slot for support indicator
-- Marks that slot as the support position
-- Can treat support like own servant if configured
-
-### Support Face Cards
-
-By default, support cards may be handled differently:
-
-| Setting      | Behavior                    |
-| ------------ | --------------------------- |
-| Treat as own | Include in servant priority |
-| Separate     | May be deprioritized        |
-
-## Order Change Tracking
-
-When servants are swapped using Order Change skill:
-
-```text
-Before Swap:
-Field: [A: Servant 1] [B: Servant 2] [C: Servant 3]
-Backup: [Servant 4] [Servant 5] [Servant 6]
-
-Order Change: Swap B with position 1 backup
-
-After Swap:
-Field: [A: Servant 1] [B: Servant 4] [C: Servant 3]
-Backup: [Servant 2] [Servant 5] [Servant 6]
-```
-
-FGA updates its internal mapping to reflect the swap.
-
-## Servant Death and Replacement
-
-When a servant dies:
-
-```text
-┌─────────────────────────────────────────┐
-│    Servant Death Detected               │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Wait for Replacement                 │
-│    (from backup)                        │
-└─────────────────────┬───────────────────┘
-                      │
-                      ▼
-┌─────────────────────────────────────────┐
-│    Re-identify Servant in Slot          │
-│    Update tracking map                  │
-└─────────────────────────────────────────┘
-```
-
-## Special Cases
-
-### Mélusine Ascension Change
-
-Mélusine can change her appearance mid-battle:
-
-- Her skill icons and face cards change
-- FGA detects this and recaptures images
-- Tracking continues accurately
-
-### Transform Skills
-
-Servants with transformation skills:
-
-- Jekyll/Hyde transformations
-- Ascension-changing skills
-- FGA may need to recapture face cards
-
-## Face Card Grouping
-
-FGA groups cards by servant for features like:
-
-- **Servant Priority**: Pick cards from preferred servants first
-- **Brave Chains**: Form chains with same-servant cards
-- **Avoid Chains**: Spread cards across servants
-
-### Grouping Process
-
-```text
-Available Cards:
-[Buster-A] [Arts-B] [Quick-A] [Buster-C] [Arts-A]
-
-Grouped by Servant:
-Servant A: [Buster] [Quick] [Arts]
-Servant B: [Arts]
-Servant C: [Buster]
-```
-
-## Skip Face Card Checking
-
-When enabled, FGA skips detailed face card attribution:
-
-| Setting  | Behavior                      |
-| -------- | ----------------------------- |
-| Enabled  | Cards not matched to servants |
-| Disabled | Full servant attribution      |
-
-Use when:
-
-- Servant priority is not needed
-- Performance is more important
-- Simple card priority is sufficient
-
-## Tips for Best Results
-
-1. **Wait for battle to load**: Ensure servants are visible before turn starts
-2. **Stable team composition**: Frequent deaths affect tracking accuracy
-3. **Clear skill icons**: Ensure skills are visible for capture
-4. **Test with your team**: Verify tracking works for your setup
-5. **Check servant priority results**: Confirm correct cards are selected
+**Skip servant face-card checks** in the [card rule](../../../battle-setup/card-priority.md) skips the servant details for face matching.
+FGA cannot reliably apply servant priority, Brave Chains, or custom card selections without that information.
+It can still use card type and affinity.
 
 ## Troubleshooting
 
-### Cards attributed to wrong servant
+1. Compare the party order in the game with the [party slot](../script-control/party-selection.md).
+2. Check the starting members and substitutes in the script.
+3. Check each Order Change command.
+4. Check both face-card settings before you change the card rule.
+5. Test the rule in [Card Simulation](../card-selection/card-simulation.md).
 
-- Face card images may be similar
-- Try enabling more detailed checking
-- Verify servant tracking initialized correctly
-
-### Order Change not tracked
-
-- Ensure the swap completed fully
-- FGA updates after skill animation
-- Check if skill command syntax is correct
-
-### Support not detected
-
-- Support icon must be visible
-- Check if using correct server settings
-- Verify support is in expected position
-
-### Tracking fails after death
-
-- Backup servant may look different than expected
-- FGA recaptures images automatically
-- Allow time for replacement animation
-
-### Mélusine tracking issues
-
-- Ascension change detection may vary
-- Ensure FGA version supports this feature
-- Check timing of transformation
-
-## Performance Considerations
-
-Servant tracking involves:
-
-- Image capture operations
-- Pattern matching for faces
-- Memory for stored images
-
-### Optimization Settings
-
-| Setting                 | Impact                       |
-| ----------------------- | ---------------------------- |
-| Skip face card checking | Faster, less accurate        |
-| Parallel card checking  | Trade-off speed vs resources |
-| Treat support as own    | Simplifies tracking          |
-
-## Related Documentation
-
-- [Face Card Priority](../card-selection/face-card-priority.md) - Card selection by servant
-- [Chain Priority](../card-selection/chain-priority.md) - Chain formation
-- [Brave Chains](../card-selection/brave-chains.md) - Same-servant chains
-- [Script Maker](../../../battle-setup/script-maker.md) - Order change commands
+The simulation tests your rule with the hand you supply. It cannot test image recognition in the game.

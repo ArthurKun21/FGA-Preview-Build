@@ -33,7 +33,7 @@ A Grand servant is a JP server feature. A player can show one servant with highe
 
 ## Grand Servant Detection
 
-FGA finds the Grand CE logo on the support card. The logo shows when a servant is set up as a Grand servant.
+FGA searches the support card for the Grand CE logo.
 
 FGA treats an entry as a Grand servant when any of these is true:
 
@@ -43,7 +43,7 @@ FGA treats an entry as a Grand servant when any of these is true:
 | **Grand servant setting** | You set the Grand servant option for that servant. |
 | **Grand CE configuration** | The CE configuration uses a Grand slot, such as slot 2 or slot 3. |
 
-When FGA treats the entry as a Grand servant, it uses the Grand layout regions. The regions fit the Grand servant display.
+When FGA identifies a Grand servant, it uses the search regions for the Grand layout.
 
 > [!NOTE]
 > On a server without Grand support, the Grand servant setting has no effect.
@@ -147,7 +147,7 @@ When FGA uses the Grand layout, it runs these checks:
 
 - Slot 1 checks for a blank CE in the normal layout only.
 - Slot 2 uses a specific blank bond CE image for the Grand layout.
-- The blank bond CE image is set for the JP server.
+- FGA uses the JP image to identify an empty bond CE slot.
 
 ---
 

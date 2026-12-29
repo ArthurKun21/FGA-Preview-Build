@@ -17,7 +17,7 @@ tags:
 
 Appearance Settings control how FGA looks, when the script runner buttons dim, and how FGA shows dates and times. The options are cosmetic, and they do not change the behavior of a script.
 
-The Appearance section holds three settings and a Datetime group. The group holds three settings.
+Use **Appearance** to change language, theme, dates, times, and server clocks.
 
 ## Key Features
 
@@ -81,6 +81,16 @@ Tap **Date-Time Format** to open a list dialog. The row under the title shows a 
 | MMM dd, yyyy  | Dec 06, 2025       |
 
 The **Last sync** row in the GitHub Backup section also uses this format. See [GitHub Backup](github-backup.md).
+
+### Select the server clocks
+
+1. Open **Settings → Appearance → Server Clock**.
+2. Use the visibility button to hide or restore each clock.
+3. Drag a visible server to change its position.
+4. Use **Back** to return to Settings.
+
+Each clock gives the server time and the time until the daily reset.
+The clock order is independent of the [Library tabs](library.md#change-the-server-tabs).
 
 ## Tips for Best Results
 

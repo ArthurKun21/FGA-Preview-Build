@@ -116,7 +116,7 @@ For a Grand servant, FGA reads the friend name from a different region. The regi
 - The friend name image must match. Make the image again if the name changed.
 - The servant and CE criteria must also match.
 
-### A guest is selected
+### FGA selects a guest
 
 - Make sure that **Friends Only** is on.
 - When **Friends Only** is off, FGA accepts any player.

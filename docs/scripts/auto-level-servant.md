@@ -23,7 +23,9 @@ The script feeds embers to the selected servant until the servant reaches the ma
 
 1. Open **Enhancement → Servant** in the game.
 2. Select the servant that you want to level.
-3. Start the script.
+3. Tap the floating play button.
+4. Review the ascension and grail options.
+5. Select **Start**.
 
 FGA detects the enhancement mode by the **Auto Select** button or by the ascension or grail banner.
 
@@ -74,7 +76,7 @@ Servers without the reworked enhancement screen show no toggle and no refund pro
 
 When the servant reaches max level, the script can do one of these actions:
 
-1. **Redirect to Ascension** — the script opens the ascension menu. With the **Should Performed Ascension?** setting ON, the script also ascends the servant.
+1. **Redirect to Ascension** opens the ascension menu. With **Perform Ascension automatically?** on, FGA also ascends the servant.
 2. **Redirect to Palingenesis** — the script opens the palingenesis (grail) menu and stops.
 3. **Exit** — the script stops at max level.
 
@@ -86,7 +88,7 @@ When the servant reaches max level, the script can do one of these actions:
 
 ### Grail Automation
 
-- The script does not grail the servant. There is no plan to add it.
+- FGA stops at the grail menu. You must perform Palingenesis yourself.
 - After you grail the servant, start the script again to continue leveling.
 
 ### Temporary Servant Support
@@ -101,9 +103,12 @@ The setup screen shows these settings:
 | Setting                                               | Description                                                                                                                             |
 | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Redirect to Ascension upon reaching the level cap?     | The script opens the ascension menu at max level.                                                                                        |
-| Should Performed Ascension?                            | The script ascends the servant after the redirect. This setting needs the ascension redirect. Ascension of duplicate servants is not supported. |
+| Perform Ascension automatically? | Enable the ascension redirect first. FGA cannot ascend a duplicate servant. |
 | Redirect to Palingenesis upon reaching the level cap?  | The script opens the palingenesis (grail) menu at max level.                                                                             |
 | Mute Notifications?                                    | The script mutes the enhancement notification popups while leveling.                                                                     |
+
+> [!WARNING]
+> Automatic ascension spends materials and QP. Disable it to inspect the cost in the game before you proceed.
 
 ![Level Servant Dialog](<../assets/scripts/Level-Servant-Dialog.png>)
 
