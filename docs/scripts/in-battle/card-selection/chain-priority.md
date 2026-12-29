@@ -71,7 +71,7 @@ This is the order of the steps. FGA runs the same steps in battle.
 2. Test if a chain is possible. The test needs two things:
    - no clicked NP has an unknown type
    - the count of known cards is at least 3 minus the count of clicked NPs
-   The test fails, so FGA keeps the priority order.
+   If the test fails, FGA keeps the priority order with unknown cards last.
 
 3. Try the brave chain. The result is the brave fallback, and it can be empty.
    The Avoid type uses the avoid handler instead.
@@ -88,7 +88,8 @@ This is the order of the steps. FGA runs the same steps in battle.
 
 ### Force a Brave Chain
 
-When the brave fallback has a result, and **Brave Chains** is **With NP** or **Always**, FGA forces a brave chain in step 4. The chain handlers then accept only an order that also forms a brave chain.
+If **With NP** or **Always** finds a Brave Chain, FGA keeps that requirement in step 4.
+It accepts only a card order that also forms a Brave Chain.
 
 The result of a forced chain is a Brave Mighty chain or a Brave Color chain.
 
@@ -140,9 +141,11 @@ The handler then takes one card at a time. It never takes a third card of the sa
 
 ## Read the NP Types
 
-FGA reads the type of each NP card from the battle screen. A support servant NP has an unknown type. An NP also has an unknown type when the rule turns on **Skip Servant Face Card Checks**.
+FGA reads the NP type from the [servant details](../tracking/servant-tracking.md), including the details of support servants.
+It checks the support badge or the card image to identify the NP on the attack screen.
+The type can remain unknown if the image check fails or you enable **Skip servant face-card checks**.
 
-An unknown NP type makes every chain impossible, so FGA keeps the priority order for that turn.
+If the attack includes an NP of unknown type, FGA skips the chain calculation and keeps the ranked order.
 
 
 ## Test with the Simulation
@@ -165,12 +168,13 @@ The ranked list marks each pick with the chain that it forms. See [Card Simulati
 
 - Check that **Use Chain Priority** is on for that wave and turn.
 - Check that the type is not in the **Hidden** list.
-- A stunned card or an unknown NP makes every chain impossible.
+- Check that the hand has enough usable face cards. A selected NP with an unknown type also prevents the chain calculation.
 - Some hands cannot form your chain. FGA then uses the next type in your list.
 
 ### FGA makes a chain that I put last
 
-The chain rules come before the card rules. FGA moves the cards that make the chain to the front. Put the chain that you want first in the list, or hide the chains that you do not want.
+FGA ranks the face cards first. The chain rules can then move cards to the front.
+Move the chain you want to the top of the list. Hide any chains that you do not want.
 
 ### FGA forms a brave chain when I ask it to avoid one
 

@@ -3,22 +3,26 @@ nav:
   - Blog: blog/
   - App:
     - app/requirements.md
+    - app/library.md
+    - app/history.md
     - app/atlas.md
+    - app/support-gallery.md
     - Settings:
       - app/settings.md
       - app/appearance.md
       - app/global-battle.md
       - app/storage.md
       - app/advanced.md
-      - app/library.md
       - app/github-backup.md
     - app/fine-tune.md
     - app/template-overrides.md
+    - app/coordinate-overrides.md
   - Auto Battle:
     - Configuration:
       - battle-setup/config.md
       - battle-setup/card-priority.md
       - battle-setup/materials.md
+      - battle-setup/script-management.md
       - battle-setup/script-maker.md
       - battle-setup/script-team-and-field-display.md
       - battle-setup/teams.md

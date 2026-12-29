@@ -35,7 +35,9 @@ A match has the highest priority of all the card rules. FGA does not run the car
 5. Tap **Done**.
 6. Add more picks, then drag a pick to set the match order.
 
-The **Custom Cards Priority** row stays dim until you turn on the switch.
+The **Custom Cards Priority** row stays dim until you enable the switch.
+If you leave with an unfinished selection, FGA asks whether to discard the draft.
+To delete a saved selection, check the pattern and its number in the deletion dialog before you proceed.
 
 ## Choose the Cards
 
@@ -64,7 +66,8 @@ The test follows these rules:
 6. A stunned card never matches.
 7. When two cards on the screen match one card in the pick, FGA takes the critical card first.
 
-The class affinity and the critical percentage are not part of the pick. FGA uses them only to choose between two cards that both match.
+If several cards match, FGA prefers a critical card. It then prefers the higher critical percentage.
+If both values match, FGA keeps the original order. Class affinity does not affect this choice.
 
 ### Examples
 
@@ -103,7 +106,7 @@ When no pick matches, FGA uses the normal card rules. See [Face Card Priority](f
 FGA does not test the picks in two cases:
 
 - **Use Custom Cards Priority** is off for that wave and turn.
-- The rule turns on **Skip Servant Face Card Checks**. FGA then has no face-card data to compare.
+- The rule enables **Skip servant face-card checks**. FGA then lacks the owner information for a custom match.
 
 The face-card setting belongs to the whole rule, so it applies to every wave and turn of that rule. See [Command Card Priority](../../../battle-setup/card-priority.md).
 
@@ -130,7 +133,7 @@ The ranked list marks the matched pick with a `Custom selection` badge. See [Car
 - Check the field slot of each card. The slot is the position on the battle screen.
 - Check that the hand holds enough cards of that type in that slot.
 - Check that no servant of the pick has the stunned state.
-- Check the **Skip Servant Face Card Checks** setting of the rule.
+- Check **Skip servant face-card checks** in the rule.
 
 ### FGA clicks a different set of cards
 

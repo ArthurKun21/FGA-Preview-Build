@@ -56,7 +56,7 @@ A servant uses its custom CE only when you turn on the custom CE option for that
 | **Slot 2** | Grand servants only | A bond CE requirement. |
 | **Slot 3** | Grand servants only | One or more preferred CEs. |
 
-The slot 2 and slot 3 settings show only on servers that support Grand servants.
+Slots 2 and 3 require a config that supports Grand servants.
 
 ### Slot 1
 
@@ -91,7 +91,10 @@ FGA first checks that slot 2 is not blank. Then it checks for the bond CE type.
 2. Pick a CE from the atlas list, or tap the support images icon to pick a stored image.
 3. Tap the CE.
 
-Slot 3 has its own CE entries and its own MLB switches. Use [Mana Prism shop CEs](https://fategrandorder.fandom.com/wiki/Category:Shop_Craft_Essences) in slot 3.
+Slot 3 has its own CE entries and MLB switches.
+The [Atlas selector](../../../app/atlas.md#filter-the-list) starts with **Mana Prism/Advanced Quest**.
+You can change the type filter in **Display options**. The selector excludes Bond and Valentine's CEs from this slot.
+For a stored image, see [Support Gallery](../../../app/support-gallery.md).
 
 ---
 
@@ -167,7 +170,8 @@ flowchart TD
     J -->|No| L[Reject entry]
 ```
 
-FGA checks all three slots for every entry. It combines the slot 1 and slot 3 results with the Grand match strategy. Slot 2 must also pass.
+For a Grand support, FGA combines the slot 1 and slot 3 results with the Grand match strategy.
+Slot 2 must also pass. A normal support uses slot 1.
 
 ---
 

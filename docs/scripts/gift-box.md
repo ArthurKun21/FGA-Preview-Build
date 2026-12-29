@@ -21,12 +21,14 @@ The Gift Box script collects only the item types that you select in the script s
 
 ## How to Start
 
-1. Open the **Present Box** screen in the game
-2. The script detects the gift box screen when one of your selected item types is visible:
-   - Gold XP cards (embers) are visible in the list
-   - Silver XP cards are visible
-   - 5-star gold XP cards are visible
-3. Make sure the gift box has items to collect
+1. Open the **Present Box** in the game.
+2. Scroll until you see an ember type that you want to collect.
+3. Tap the floating play button.
+4. Under **Items to collect**, select at least one ember type.
+5. Set the stack size and total count.
+6. Select **Start**.
+
+Any of the three ember icons can open the launcher. The script then needs a visible icon of a selected type.
 
 ## Workflow
 
@@ -52,7 +54,7 @@ flowchart TD
 - Each card shows the item icon and the localized item name
 - The default selection is all item types
 - The screen keeps at least one item type selected
-- **Reset to default** selects all item types again
+- **Select All** selects all three item types again.
 - The selection is a per-server preference
 - The Lottery settings screen shows the same item selection
 
@@ -79,7 +81,8 @@ The table shows the English names. The app shows the names in your app language.
 ### Gold Ember Counting
 
 - Tracks the total gold embers selected
-- Stops when it reaches your configured limit
+- Skips a stack if adding it would exceed your remaining gold limit, then looks for smaller stacks
+- Tracks the gold limit across screens and batches of up to 99 stacks. Silver stacks use a batch slot but do not spend the gold limit.
 
 ### Server-Specific Adjustments
 
@@ -90,10 +93,14 @@ The table shows the English names. The app shows the names in your app language.
 
 | Setting                             | Description                                                   |
 | ----------------------------------- | ------------------------------------------------------------- |
-| Items to Collect                    | The item types to collect (default: all item types)           |
-| Max Gold Ember Stack Size           | Maximum stack size to select (larger stacks skipped)          |
-| Max Gold Ember Total Count          | Maximum total gold embers to collect                          |
-| Loop Into Lottery After Present Box | Return to lottery after collection (when called from lottery) |
+| Items to collect | Select one or more types. FGA selects all three by default. |
+| Max Gold ember set size | 0 to 100, default 1. This limit applies to silver and gold stacks. Zero excludes every stack. |
+| Max Gold ember total count | 1 to 900, default 100. Both gold types count toward the total. |
+
+When the gold total reaches its limit, selection stops for all types.
+For example, with 3 gold embers left in the limit, FGA skips a stack of 4 gold embers.
+It can still select a smaller stack. A silver stack uses one of the 99 batch slots.
+It does not reduce the gold balance.
 
 ![Gift Box Dialog](<../assets/scripts/Gift-Box.png>)
 
@@ -144,7 +151,7 @@ For each item in the gift box:
 
 ## Usage with Lottery
 
-When the lottery script detects a full present box, it can automatically start the Gift Box script:
+Configure the return option in the [Lottery launcher](lottery.md). It applies only when Lottery starts the collection.
 
 1. **Lottery detects a full present box**
 2. **Opens the gift box**

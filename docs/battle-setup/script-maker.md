@@ -16,7 +16,7 @@ A battle config can hold several scripts. One script is active for each battle. 
 
 A party holds up to six servants and one Mystic Code. The party belongs to the script. When you select a global team for a script, the script copies the team. You manage global teams in the **Teams** tab. See [Teams](teams.md).
 
-The editor reads servant names, faces, skills, and Mystic Codes from the Atlas data. See [Script Team and Field Display](script-team-and-field-display.md).
+The editor reads servant names, faces, skills, and Mystic Codes from Atlas. See [Script Management](script-management.md) for team and script actions.
 
 ## Open Script Maker
 
@@ -28,22 +28,22 @@ The editor opens for the selected script. Tap **Back** in the editor to open the
 The editor title is a menu. Tap the title to open the menu:
 
 - **Create new script** creates a script and opens its party editor.
-- The second group lists every script. Tap a script to open it in the editor. A check marks the script that is open.
+- The second group lists every script. Tap a script to open it in the editor. A tick marks the open script.
 
 On a wide screen, the script list and the script summary share the screen. On a small screen, tapping a script card opens its summary.
 
 ## Manage the Script List
 
-The script list shows the exit settings and every script. When the config has more than one script, the list also shows an **Active** selector at the top. Use this selector to set the script that automation runs.
+The list includes every script in the config. For multiple scripts, use **Active for automation** to choose the script that FGA runs.
 
 Each script card shows the script name, its notes, and the party preview. The preview shows one icon per party slot and the equipped Mystic Code. A script without a party shows empty slots.
 
-Each card also shows:
+If the script has commands, the card also includes:
 
 - A summary of the commands, grouped by wave and turn.
 - The start selector. See [Set the Start Point](#set-the-start-point).
 
-On a wide screen, the selected card hides the command summary and the start selector.
+The start selector stays on the card when the summary opens beside the list.
 
 Each card also has these actions:
 
@@ -52,11 +52,11 @@ Each card also has these actions:
 | **Notes** | Add or edit the notes for the script. |
 | **Delete** | Delete the script. A confirmation dialog opens first. This action appears only when the config has more than one script. |
 
-Opening a script summary does not change the active script. The **Active** selector and the up and down arrows change the active script. Creating or copying a script also makes the new script active.
+Opening a script summary keeps the current active script. When you create or copy a script, FGA activates the new script.
 
 Use the toolbar at the bottom of the list:
 
-- **Add** creates a script and opens its party editor.
+- **Create new script** creates a script and opens its party editor.
 - The up and down arrows set the previous or next script as the active script. The toolbar shows the position, such as 2 of 3.
 
 ## Review the Script Summary
@@ -64,13 +64,13 @@ Use the toolbar at the bottom of the list:
 Tap a script card to open its summary. The summary shows:
 
 - The party: one large icon per party slot and the equipped Mystic Code.
-- The **Edit party** button.
+- The **Edit team for this script** button.
 - The notes of the script, when the script has notes.
-- The action history of the script. The rows are read-only.
+- The command history. To change a command, open the editor.
 
-Tap **Edit party** to open the party editor. See [Manage the Party](#manage-the-party).
+Tap **Edit team for this script** to open the party editor. See [Manage the Party](#manage-the-party).
 
-Tap **Go to** at the bottom of the summary to open the command editor for that script. The button shows the script name, such as **Go to Script 1**.
+Tap **Go to Script** to edit the script named in the title.
 
 ## Rename, Copy, and Delete a Script
 
@@ -78,7 +78,7 @@ Tap the overflow menu in the editor top bar:
 
 | Action | Use |
 | ------ | --- |
-| **Rename** | Open the name dialog. Enter a name, then tap **Confirm**. The name cannot be blank. A script without a name uses its position, such as **Script 2**. |
+| **Rename** | Enter a name. Tap **Confirm**. A script without a name uses its position, such as **Script 2**. |
 | **Copy** | Duplicate the script and open the copy in the editor. When the script has a name, the copy gets the suffix **(Copy)**. |
 | **Delete** | Delete the script. A confirmation dialog opens first. You cannot delete the last script. |
 
@@ -86,9 +86,9 @@ The copy keeps the commands, the party, the notes, and the start point of the so
 
 ## Manage the Party
 
-The party drives the Atlas labels in the command editor and the Mystic Code in Master Skills. See [Script Team and Field Display](script-team-and-field-display.md).
+The party determines the Atlas labels in the command editor and the Mystic Code in Master Skills.
 
-Tap **Edit party** on the script summary to open the party editor.
+Tap **Edit team for this script** on the script summary. Changes apply only to this script unless you save them separately in Battle Defaults.
 
 The party editor has these rows and actions:
 
@@ -99,45 +99,38 @@ The party editor has these rows and actions:
 | **Mystic Code** row | Open the equipped code. Without a code, the picker opens. See [Equip the Mystic Code](teams.md#equip-the-mystic-code). |
 | Tap an empty slot | Open the servant picker for that slot. |
 | Tap a filled slot | Open the servant detail screen. |
-| Drag the handle of a filled slot | Swap the two servants. The app saves the order when the drag ends. |
-| Open a filled slot, then tap **Remove servant** | Clear the servant slot. |
+| Drag the handle of a filled slot | Swap the two servants in the draft. |
+| `Remove servant` in a filled slot | Clear the servant slot. |
 | **Select team** (top bar) | Open the team selector. See [Select the Team](#select-the-team). |
 
 The servant detail screen also selects the skill versions of the servant. See [Select a Skill Version](teams.md#select-a-skill-version).
 
-The party editor holds your changes as a draft. Tap **Apply** to save the draft and return to the script list. When the draft has no changes, the button shows **Continue** and opens the command editor instead. Tap **Back** to discard the draft. The draft includes the name and the notes.
+Tap **Apply** on the servant detail screen to update the party draft. The editor returns to the party.
+
+Tap **Save to script** to save the party, its name, and its notes.
+With no pending changes, tap **Continue** to open Script Maker.
+
+If the save fails, the draft stays open so you can try again. If the script no longer exists, open **Select team** and choose **Save as new team in Battle Defaults** to keep your draft.
+
+If you tap **Back** with unsaved changes, the app asks before discarding them.
 
 ## Select the Team
 
-The selector lists the global teams. The party of the script takes the place of the team that you copied. **No team** clears the party. The script then uses the generic labels.
+1. Open **Select team** in the party editor.
+2. Select a saved team or create a team for this script.
+3. Review the starting members, substitutes, and Mystic Code.
+4. Tap **Save to script** to keep the draft.
 
-Tap a team to select it. The app copies the team into the script. Selecting the same team again keeps your local edits. Selecting a different team replaces the previous party. The selector closes after you select a team.
-
-When you open the selector from the party editor, the selection stays in the draft until you tap **Apply**.
-
-Tap **Save** in the top bar to save the current party as a new global team. Enter a name, then tap **Save**. The selector stays open. **Save** is available only when the script has a party.
-
-Tap **Add** to create a party for this script. The app names it **Team N** and opens the party editor. This party is not a global team.
-
-Each team row has a menu:
-
-| Action | Use |
-| ------ | --- |
-| **Edit party** | Open the party editor. The selected row only. |
-| **Overwrite with defaults** | Replace the party with the current content of its team. The selected row only. Offered when the party diverged from the team. A confirmation dialog opens first. |
-| **Override with current team** | Replace the team with the current party. The team keeps its name. Offered when the team differs from the party. A confirmation dialog opens first. |
-| **Remove from script** | Clear the party. The team stays. The selected row only. |
-| **Delete** | Delete the global team after confirmation. The party stays. The selected row only. |
-| **Delete team** | Clear a party that no global team backs. The selected row only. A confirmation dialog opens first. |
-
-The menu is hidden when the script has no party.
+The script keeps an independent copy. Selecting the same team again keeps local edits.
+See [Copy changes between teams](script-management.md#copy-changes-between-teams) before you reset a copy or replace a saved team.
 
 ## Set Exit Settings
 
-The battle config has two exit settings. The script list shows them at the top.
+Tap **Script Exit** in the top bar to reach the settings below the script cards.
+Both switches apply to all scripts in the config.
 
-- **Out of Commands Exit** ends the battle when the script has no commands left.
-- **Off-script Exit** ends the battle when the battle reaches a wave or turn that the script does not define.
+- **Out of Commands Exit** stops automation when the script has no turns left.
+- **Off-script Exit** also stops automation when the current wave requires a turn that the script does not define.
 
 ## Set the Start Point
 
@@ -148,9 +141,21 @@ The start point sets where automation starts a script on the first run. Use the 
 
 ## Save Changes
 
-The command editor saves each change as you make it. It has no Save button. Tap **Back** to open the script list.
+The command editor saves changes automatically. Tap **Back** to open the script list.
+In the script notes editor, **Save** and **Back** both request a save.
 
-The party editor saves your changes when you tap **Apply**. See [Manage the Party](#manage-the-party).
+The party editor saves your changes when you tap **Save to script**. See [Manage the Party](#manage-the-party).
+
+## Recover a script
+
+If FGA cannot read or save a script, the recovery screen opens.
+
+- For a temporary failure, tap **Retry**. A successful retry returns you to the editor.
+- If FGA cannot update the original script, use **Save as new script** when a draft is available.
+- If the copy fails, the draft stays open. Correct the storage problem before you try again.
+
+> [!WARNING]
+> **Discard and leave** permanently deletes unsaved commands and notes. Cancel the dialog to keep the draft open.
 
 ## Editor Layout
 
@@ -159,7 +164,7 @@ The party editor saves your changes when you tap **Apply**. See [Manage the Part
 │ [Script name menu]                            [overflow] │
 ├──────────────────────────────────────────────────────────┤
 │ Wave/turn chip | History strip                           │
-│ [Delete] [Clear All] [History]                           │
+│ [Delete selected command] [Clear All] [Action Commands]  │
 ├──────────────────────────────────────────────────────────┤
 │ [Enemy Formation]                                        │
 │ Enemy targets                                            │
@@ -167,7 +172,7 @@ The party editor saves your changes when you tap **Apply**. See [Manage the Part
 │ Servant 1 [target radio] [a] [b] [c]                     │
 │ Servant 2 [target radio] [d] [e] [f]                     │
 │ Servant 3 [target radio] [g] [h] [i]                     │
-│ [Smart Target hint]                                      │
+│ Skill gestures and Smart Target switch                   │
 │ [Swap displayed members]                                 │
 ├──────────────────────────────────────────────────────────┤
 │ [Command Spell] [Master Skills] [Order Change] [Attack]  │
@@ -175,17 +180,18 @@ The party editor saves your changes when you tap **Apply**. See [Manage the Part
 ```
 
 - **Top bar**: The script title opens the script menu. The overflow menu renames, copies, or deletes the script.
-- **Action history strip**: Lists the actions of the script in order. Tap an action to select it. New actions are added after the selected action.
-- **Delete, Clear All, History**: Delete the newest action, clear every action, or open the Action History pane. See [Action History, Delete, and Clear All](#action-history-delete-and-clear-all).
-- **Wave and turn indicator**: Shows the wave and turn of the current editor position.
+- **Action history strip**: Select a command for deletion. New actions go at the end of the script.
+- **Delete selected command**, **Clear All**, and **Action Commands**: See [Action history](#action-history-delete-and-clear-all).
+- **Wave and turn indicator**: Identifies the destination for the next command.
 - **Enemy Formation**: Opens the formation dialog. See [Set Enemy Targets](#set-enemy-targets).
 - **Enemy targets**: Contains the enemy buttons for the selected enemy formation.
 - **Servant rows**: Contain the skill buttons and target selectors for each servant.
-- **Smart Target hint**: Turns Smart Target on or off. See [Set Smart Target](#set-smart-target).
-- **Swap displayed members**: Opens the swap dialog for the field display.
+- **Smart Target**: Switches the gestures for the listed skill buttons. See [Set Smart Target](#set-smart-target).
+- `Swap displayed members`: Opens the dialog for the field positions.
 - **Bottom bar**: Opens Command Spell, Master Skills, and Attack. It shows Order Change only when it does not show a Mystic Code icon. Otherwise, open Master Skills and tap its Order Change skill.
 
-The layout changes to fit the screen size. On a small screen, the action history strip sits above the control row. The control row has the wave and turn chip, Delete, Clear All, and History. On a wide screen, the Action History pane stays open next to the editor. The compact strip and the History button do not appear. Delete and Clear All stay in a small row above the embedded pane.
+On a small screen, use the strip to select a command. On a wide screen, use the list beside the editor.
+The selection hint identifies the command for deletion. **Add at end** identifies the destination for new commands.
 
 ## Add Skills and Targets
 
@@ -202,7 +208,7 @@ The selected target stays active until you change it.
 
 ### Set Smart Target
 
-Smart Target sets which gesture adds a skill directly. Tap the gesture hint below the servant rows to turn Smart Target on or off.
+Use the **Smart Target** switch below the skills to change which gesture adds a skill directly. The switch shows **On** or **Off** and lists the affected skill letters. It appears only when it changes what a gesture does.
 
 | Smart Target | Tap a skill | Long press a skill |
 | ------------ | ----------- | ------------------ |
@@ -211,19 +217,17 @@ Smart Target sets which gesture adds a skill directly. Tap the gesture hint belo
 
 If you select no servant target, the direct gesture adds the skill without a target.
 
-The hint below the servant rows states the current gestures. The hint uses the word **Hold** for a long press.
-
-The Smart Target table applies to skill buttons without Atlas data. See the next section.
+For servant skills, the table applies only to buttons without Atlas data.
 
 ### Servant Skills with Atlas Data
 
 When the team has a servant in a field slot, that servant's row uses the Atlas data:
 
-- The row and the target selector show the servant's face and name.
+- The row and the target selector include the servant's face and name.
 - Each skill button shows the icon of its Atlas skill.
 - A button without an Atlas skill keeps its letter code.
 
-A skill button with an Atlas skill ignores the Smart Target setting. The button behaves as if Smart Target is On.
+An Atlas servant skill ignores Smart Target. Tap to use the skill or long-press to see its details.
 
 | Atlas target type | Tap the skill button |
 | ----------------- | -------------------- |
@@ -236,7 +240,7 @@ Long press a skill button with an Atlas skill to open the skill description. The
 - Tap **Use** to add the skill. **Use** does the same as a tap on the skill button.
 - Tap **Dismiss** to close the description without a change.
 
-See [Script Team and Field Display](script-team-and-field-display.md) to learn how the editor assigns servants to the field slots.
+See [Script team positions](script-team-and-field-display.md) for the mapping between servants and field slots.
 
 ### Choose a Target
 
@@ -261,7 +265,7 @@ The screen lists these target groups:
 | Choice (3 Options) | Option 1, 2, or 3 of a three-choice popup. |
 | Transform | The transform action. |
 
-The **Selected Targets** section shows the sequence in order. Tap the close icon on a target chip to remove it. Tap the clear icon to remove every target.
+The **Selected Targets** section lists the sequence in order. Tap the close icon to delete one target. Tap the clear icon to clear all targets.
 
 For Master Skills and Command Spells, only the first target of the sequence applies.
 
@@ -276,7 +280,10 @@ The **Servants with special skills** section appears on the Choose Target screen
 - Tap the card to open the special option screen.
 - Tap the info button on the card to see the skill description and an image of the in-game popup.
 
-The special option screen shows the skill icon, name, and skill description. It shows the cooldown when the Atlas data has one. The screen also shows:
+The special option screen includes the skill icon, name, and description. It includes the cooldown when Atlas supplies one.
+If Atlas lacks an effect amount, the description omits the value or uses `?`.
+
+The screen also shows:
 
 | Item | Meaning |
 | ---- | ------- |
@@ -310,7 +317,8 @@ Master Skill codes are `j`, `k`, and `l`. Each Master Skill uses the target type
 | Target type | Result |
 | ----------- | ------ |
 | No target | Adds the skill at once. |
-| One servant | The direct gesture adds the skill with the selected servant. The other gesture opens **Choose Target** with Servant 1, 2, and 3 only. |
+| One servant | With a servant selected, the direct gesture uses that servant and the other gesture opens **Choose Target**. Without a selection, both gestures open **Choose Target**. |
+| Unknown or missing skill data | Follows the [Smart Target table](#set-smart-target). |
 | Order Change | Opens **Order Change**. |
 
 ## Set Order Change
@@ -325,7 +333,7 @@ The command text is `l[x13]`. Master Skill 3 switches front position 1 with back
 
 If the last action is a bare `l` (Master Skill 3 with no target), Script Maker deletes it before it adds the Order Change action.
 
-Recording an Order Change also moves the matching servants in the editor's field display, so later skill codes keep resolving against the right servants. See [Script Team and Field Display](script-team-and-field-display.md).
+Order Change also moves the servants in the editor. Later skill codes refer to the new positions.
 
 ## Add Command Spells
 
@@ -352,7 +360,9 @@ Tap **Attack** to open the attack screen.
 
 **Next Turn in same wave** adds the attack and moves to the next turn. **Next Wave** adds the attack and moves to the next wave.
 
-When the team has servants, each NP button shows that servant's face and NP name. The attack sequence shows the same face and NP name for each NP card.
+When the team has servants, each NP button shows that servant's face, NP name and known
+card type. The attack order uses the same labels. After an NP type choice, **Base NP**
+identifies the original NP for that appearance. See [Field positions](script-team-and-field-display.md#how-the-editor-tracks-positions).
 
 The top bar has the **View command card setup** action. It opens a pane with the command-card setup for the current wave and turn. When the setup comes from an earlier wave or turn, the pane shows that source. Tap **Edit command card setup** to open the rule editor.
 
@@ -398,22 +408,23 @@ Script Maker writes the codes in the table when you tap an enemy button. It also
 
 ## Action History, Delete, and Clear All
 
-The editor records every change you make. Deletions are permanent: you cannot bring back a removed action.
+> [!WARNING]
+> Command deletion is permanent. Copy the script first if you need the original sequence.
 
-- Tap **Delete** to remove the newest action. The script returns to its state before that action.
-- Tap **Clear All**, then tap **Clear**, to delete every action from the script.
-- Tap **History** to open the Action History pane.
-- On a wide screen, the Action History pane is always open next to the editor. The compact strip and the History button do not appear. Delete and Clear All remain in a small row above the pane.
+The history groups actions by wave and turn. It describes this script. For previous runs, see [History](../app/history.md).
 
-The Action History pane lists every recorded action in order. The rows group by wave and turn. The pane highlights the action at the editor position. In the compact pane, it highlights the newest action.
+| Task | Procedure |
+| --- | --- |
+| Delete one command | Select the command in the strip or editor list. Tap **Delete selected command**. Ordinary skills disappear immediately. |
+| Delete an attack | Read the confirmation dialog. The later commands stay in the script. |
+| Delete a turn or wave boundary | Review the attached attack. Deletion also deletes that attack and merges the next turn or wave into this one. |
+| Keep only the first part of a script | Open **Action Commands**. Choose the last command to keep. Review the count. Tap **Delete later commands**. |
+| Delete every command | Tap **Clear All**. Approve the deletion in the dialog. |
 
-Each row shows the Atlas data of the recorded action. A skill row shows the servant name, the face, the skill name, and the command text. An attack row shows the NP name, the card type, and the command text. A Master Skill row shows the Mystic Code and the skill name. A row without matching Atlas data shows the command text only. See [Script Team and Field Display](script-team-and-field-display.md).
+History groups consecutive Command Cards within an attack, including cards that fill empty slots. For example, `{4NN},` shows the NP followed by **2 Command Cards**. An attack with three NPs has no Command Card row.
 
-- In the compact pane, tap an earlier entry to restore the script to the state right after that action. A dialog states how many later actions the restore deletes. Tap **Confirm** to continue.
-- In the wide pane, tap an entry to move the editor position to that action. The app deletes no actions.
-- Tapping the newest entry does nothing in the compact pane.
-- The deleted actions disappear from the pane. You cannot restore them again.
-- **Clear All** resets the script and empties the action history. The cleared actions cannot be restored.
+Skill rows identify the servant and skill. Attack rows include the NP name and card type when available.
+Master Skill rows identify the Mystic Code and skill. If Atlas cannot match the action, the row contains only the command.
 
 ## Remaining Commands During a Run
 
@@ -491,7 +502,7 @@ a1b1l[x13]k2456,#,456,#,456
 
 | Problem | Review |
 | ------- | ------ |
-| Automation uses a different script | Use the **Active** selector at the top of the script list, or the up and down arrows. |
+| Automation uses a different script | Use **Active for automation** at the top of the script list or the up and down arrows. |
 | A skill uses the wrong target | Review the target selector for the servant row. Review the Smart Target setting and the gesture you used. |
 | A skill adds without a target | You did not select a servant target. Tap a target selector before you tap the skill. |
 | A skill option screen does not appear | Only skills with special options open the special option screen. |
@@ -502,13 +513,13 @@ a1b1l[x13]k2456,#,456,#,456
 | The Order Change button is missing from the bottom bar | The bottom bar shows a Mystic Code icon. Open **Master Skills** and tap its Order Change skill. |
 | A long press opens a skill description | Skills with Atlas data use the long press for the description. Tap **Use** in the description to add the skill. |
 | History rows show the command only | The recorded servant, skill, or Mystic Code no longer matches the party. Restore the party or record the action again. |
-| Names show in Japanese | The Atlas data has no translation for your language. The app shows the Atlas original. |
+| Names appear in Japanese | Atlas has no translation for your language. FGA uses the original name. |
 | Automation starts at the wrong command | Review the start selector on the script card. The start point applies to the first run only. |
 | An enemy button does not appear | Tap the **Enemy Formation** button. Select the formation that the battle uses. |
 | The enemy target disappeared | You changed the enemy formation. The change deletes the recorded target. Tap the enemy again to set the target. |
 | Order Change does not select the expected servants | Review the starting and sub members. The command text uses `l[x..]`. |
 | Command Spell cannot be added | Each script allows three command spells. Delete one from the script to add another. |
-| An edit went wrong | Tap **Delete** to remove the newest action. Or open the Action History pane and restore an earlier state. |
+| An edit went wrong | Review the affected commands. Delete the incorrect command or the commands after the last correct step. Enter the required sequence again. |
 | Automation exits at a turn | Review the **Off-script Exit** and **Out of Commands Exit** settings. |
 
 ## Related Documentation
@@ -516,4 +527,4 @@ a1b1l[x13]k2456,#,456,#,456
 - [Auto Battle](../scripts/in-battle/auto-battle.md) explains how automation executes battle commands.
 - [Card Priority](card-priority.md) explains how automation selects face cards.
 - [Teams](teams.md) explains the global teams, the team editor, and the skill versions.
-- [Script Team and Field Display](script-team-and-field-display.md) explains how the editor maps the team to the field display, order changes, and transformations.
+- [Script team positions](script-team-and-field-display.md) explains position changes and transformations.

@@ -167,11 +167,11 @@ flowchart TD
     F --> H[Check CE<br/>Slot 1]
 ```
 
-FGA enters "Grand Servant Mode" automatically when:
+FGA enters "Grand Servant Mode" automatically if any of these conditions apply:
 
-- You have CEs selected in **Slot 3**, OR
-- You have a **Grand Servant Tag** option selected (not "Any"), OR
-- You have a **Bond CE** option selected (not "Skip")
+- You select a CE in **Slot 3**.
+- You select a **Grand Servant Tag** other than **Any**.
+- You select a **Bond CE** option other than **Skip**.
 
 ---
 

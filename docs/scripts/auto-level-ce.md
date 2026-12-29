@@ -25,8 +25,9 @@ This script has two modes. An empty enhancement slot starts CE Bomb mode. See [A
 
 1. Open **Enhancement → Craft Essence** in the game.
 2. Select the CE that you want to level. The CE appears in the enhancement slot.
-3. Open the CE setup screen in FGA Preview. Set the fodder settings.
-4. Start the script.
+3. Tap the floating play button.
+4. Check the fodder settings in **CE Level**.
+5. Select **Start**.
 
 The script starts in Level CE mode when the slot contains a CE.
 
@@ -76,7 +77,15 @@ The lock and the filter configuration run once, on the first pass. Later passes 
 
 ## Settings
 
-The CE setup screen has these settings. **Target Rarity** and **Target Filter CE Type** appear only in CE Bomb mode.
+The **CE Level** launcher uses the target that you selected in the game.
+**Target Rarity** and **Target Filter CE Type** appear only in [CE Bomb](auto-ce-exp-bomb.md) mode.
+
+> [!WARNING]
+> Enhancement consumes the CEs that the game selects as fodder. Lock the CEs you want to keep before you start.
+
+Select one or more fodder rarities from 1★ to 3★. Keep at least one CE type.
+Use **Reset to default** to select **Normal** for the type filter.
+If you skip filter setup, FGA disables the filter controls and uses the game settings.
 
 | Setting                         | Description                                                                      |
 | ------------------------------- | -------------------------------------------------------------------------------- |

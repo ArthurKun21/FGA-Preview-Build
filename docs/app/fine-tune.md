@@ -23,7 +23,12 @@ The default values work for most devices. Change a value when a specific problem
 3. Tap the **Fine-tune** tab.
 4. Tap the **Fine-tune** button.
 
-The fine-tune screen opens beside the settings list. A tab row shows one tab for each group, and a tap on a tab scrolls the list to that group. Tap the back button in the fine-tune screen to return to the settings list.
+Select a tab to move to a group. Use **Back** to return to Settings.
+
+Two other tools in the **Fine-tune** section change how FGA locates a control:
+
+- [Template Overrides](template-overrides.md) changes the reference image.
+- [Coordinate Overrides](coordinate-overrides.md) changes a point, region, or size.
 
 ## Key Features
 
@@ -49,7 +54,7 @@ The Similarity settings control how strictly FGA matches an image. A high value 
 | **Grayscale Similarity** | 80% | 50-100% | The minimum match for grayscale image matching. Change this value only when a detection fails |
 | **Colored Difference** | 95% | 80-100% | The minimum match for colored image matching. A higher value makes the match more strict |
 | **MLB Similarity** | 70% | 50-100% | The match for the MLB star of a Craft Essence. Reduce the value a little when FGA does not detect the MLB stars |
-| **Stage Counter Similarity** | 85% | 50-100% | The match for the wave counter. Change this value when your skill commands run in the wrong wave |
+| **Stage Counter Similarity** | 85% | 50-100% | FGA saves this value. The current [stage tracker](../scripts/in-battle/tracking/stage-tracking.md) uses **Grayscale Similarity** for both detection modes. |
 
 ## Optimizations
 

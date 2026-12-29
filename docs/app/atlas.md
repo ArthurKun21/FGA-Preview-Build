@@ -221,7 +221,8 @@ The app checks for a new atlas release in the background. It downloads the relea
 
 ## Stored support images
 
-Stored support images are images that you capture on your device. This is the older way to select a support servant or CE. The app still supports this way, and you can use it together with the atlas data.
+Use the [Support Gallery](support-gallery.md) to manage images on your device.
+You can combine these images with Atlas entries in one config.
 
 The app has two parts for stored support images:
 
@@ -240,7 +241,7 @@ You can open the stored support images from these screens:
 | Atlas servant list | Tap **Open support images** in the top bar. |
 | Atlas CE list | Tap **Open support images** in the top bar. |
 | Preferred Support picker | Tap **Open support images** in the atlas top bar. |
-| Desktop navigation rail | Select **Friend**. |
+| Desktop navigation rail | Select the servant, CE, or friend category under Support. |
 
 Mystic Codes have no stored support images. The app does not display the **Open support images** action for Mystic Codes.
 
@@ -288,7 +289,8 @@ Open an entry in the support image gallery to manage it.
 1. Open the **Support Selection** screen or the friend list in the game.
 2. Start the **Support Image Maker** script.
 3. Tap each support servant, CE, or friend that you want to save.
-4. Name the images and save them.
+4. Enter a name for each image.
+5. Select **Save**.
 
 The app stores the images in the support images folder:
 
@@ -323,7 +325,7 @@ You can use atlas entries and stored support images in one preferred support con
 | Can you select a friend? | No. | Yes. |
 | Which filters are available? | Rarity, class, and type. | Search by name only. |
 | What data does the detail display? | Skills, NP, append skills, and stats. | The stored images. |
-| Does it work without a network? | No. The atlas data is local, but face images load from the atlas server. | Yes. The images are on your device. |
+| Does it work without a network? | FGA stores Atlas data locally. It needs a connection for images that it has yet to download. | Yes. The images are on your device. |
 
 ## Troubleshooting
 

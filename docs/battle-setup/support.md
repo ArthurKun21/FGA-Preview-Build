@@ -36,10 +36,12 @@ The main screen has these controls:
 - One summary card for each preferred servant.
 - A **Default Preferred Craft Essences** summary card.
 - A **Default Preferred Friends** summary card.
-- The add button. It opens **Add Servant**, **Load Servant**, **Load CE**, and **Load Friend**.
+- The add button. It opens **Add Servant**, **Load Saved Servant**, **Load Saved Craft Essence**, and **Load Saved Friend**.
 - The **Battle Defaults** icon in the top bar.
 
-When the config has no servant, the servant section displays **Preferred Servants** with **Any**.
+If you specify only a default Craft Essence, **Preferred Servants** displays **Any**.
+If both lists are empty, tap **Add Servant** to open Atlas.
+You can also select a default Craft Essence. Friend names alone cannot start a preferred search.
 
 ## How to Open
 
@@ -79,9 +81,9 @@ Select the class tab that FGA searches. Tap a class icon. Tap the selected icon 
 
 The picker does not display a **None** icon. To clear the class requirement, tap the selected class again.
 
-### Also check All
+### Also check the All class
 
-When you enable **Also check All** and you select a class, FGA also searches the "All" tab. It opens the "All" tab after it finds no match in the class tab.
+When you enable **Also check the All class** and you select a class, FGA also searches the "All" tab. It opens the "All" tab after it finds no match in the class tab.
 
 > [!NOTE]
 > This option does not apply when you clear the class, **All**, or **Mix**.
@@ -94,8 +96,8 @@ When you tap **Add Servant**, the atlas list starts with the class filter for th
 
 After a battle, FGO can display the friend request screen. FGA then sends or rejects the request:
 
-- FGA sends the request when the selected servant has **Auto Send Friend Request** enabled.
-- FGA also sends the request when the selected CE matches the default CE configuration and you enable **Send Friend Request on Default CE Match**.
+- FGA sends the request when the selected servant has **Send Friend Request** enabled.
+- FGA also sends the request when the selected CE matches the default CE configuration and you enable **Send Friend Request on Default Craft Essence Match**.
 - Otherwise, FGA rejects the request.
 
 FGA always rejects the request when your friend list is full.
@@ -151,7 +153,8 @@ The **Display options** screen has three sections.
 > [!TIP]
 > **Image source**
 >
-> Create servant images with the **Support Image Maker** first. Without images, FGA cannot identify servants.
+> For a stored image, capture the servant with **Support Image Maker** first.
+> For an Atlas entry, FGA obtains the images from Atlas.
 
 ### Servant Detail Screen
 
@@ -171,9 +174,9 @@ Each servant has its own settings. Open the servant card to change them. Some se
 
 | Setting | Behavior |
 |---------|----------|
-| **Use this Servant?** | Enables or disables this servant. A disabled servant stays in the config. FGA does not search for it. |
-| **Auto Send Friend Request** | Sends a friend request after a battle when FGA selects this servant. |
-| **Max-ascended** | Accepts only servants with the golden ascension star. |
+| **Use this servant** | Enables or disables this servant. A disabled servant stays in the config. FGA does not search for it. |
+| **Send Friend Request** | Sends a friend request after a battle when FGA selects this servant. |
+| **Max Ascension** | Accepts only servants with the golden ascension star. |
 | **Skills** | Sets which of the three skills must be at level 10. An atlas servant displays each skill by name. A stored-image servant displays the row as **Max Skills**. |
 | **Check Append Skills** | Enables the append skill level check. |
 | **Minimum NP Level** | Sets the minimum NP level from 1 to 5. |
@@ -249,11 +252,12 @@ FGA checks the NP level with these rules:
 > The move from Tesseract to PaddleOCR improved the read accuracy.
 
 > [!WARNING]
-> **Server support limitation**
+> **NP text format**
 >
-> NP level detection currently works on **English** and **Japanese** servers only.
+> FGA looks for a level marker such as `Lv.` followed by a number.
+> The text format can vary by server. Test the filter before you start a long session.
 >
-> Please [create an issue on GitHub](https://github.com/ArthurKun21/FGA-Preview-Build/issues/new?template=feature_request.yml) so we can coordinate adding support for other languages.
+> If the game uses a different format, [report the problem](https://github.com/ArthurKun21/FGA-Preview-Build/issues/new?template=feature_request.yml).
 
 #### Grand Servant
 
@@ -337,7 +341,7 @@ When you open the atlas list from slot 3, the app applies the **Mana Prism/Advan
 
 ### Max Limit Break (MLB)
 
-Each CE entry has its own **Max-limit broken** switch. Enable the switch to require the MLB star for that CE.
+Each CE entry has its own **Max Limit Break** switch. Enable the switch to require the MLB star for that CE.
 
 - The switch applies to that CE only.
 - The switch applies to that CE in slot 1 and in slot 3.
@@ -366,7 +370,7 @@ This setting decides how FGA combines the slot 1 result and the slot 3 result. T
 > [!NOTE]
 > The control stays disabled until you configure CEs in slot 1 and slot 3. An empty slot always matches. So **Match Either** with an empty slot would pass without a real match.
 
-### Send Friend Request on Default CE Match
+### Send Friend Request on Default Craft Essence Match
 
 This switch is in the default CE screen. It controls the friend request that follows a default CE match.
 
@@ -410,7 +414,7 @@ FGA requires a match on one of these names. When you set no name, FGA applies th
 
 Battle Defaults is a shared store of preferred support configurations. The app stores the entries outside the battle config. Every battle config can use them.
 
-The store has three groups: servants, Craft Essences, and friends. The browser titles them **Config Servants**, **Support Craft Essences**, and **Support Friends**. The settings are the same as on the preferred support pages.
+The store has three groups: servants, Craft Essences, and friends. The browser titles them **Saved Servants**, **Saved Craft Essences**, and **Saved Friends**. The settings are the same as on the preferred support pages.
 
 ### Open the Defaults Screens
 
@@ -420,7 +424,7 @@ The store has three groups: servants, Craft Essences, and friends. The browser t
 | Top bar icon on the default CE screen | Opens the defaults screen for the default CEs. |
 | Top bar icon on the default friend screen | Opens the defaults screen for the default friends. |
 | Top bar icon on the Preferred Support screen | Opens the browser with every group. |
-| **Load Servant**, **Load CE**, or **Load Friend** in the add menu | Opens the browser with one group only. |
+| **Load Saved Servant**, **Load Saved Craft Essence**, or **Load Saved Friend** in the add menu | Opens the browser with one group only. |
 
 ### Save a Configuration
 
@@ -458,7 +462,7 @@ The defaults screens offer three actions on each entry of your current configura
 The browser lists every saved entry. Tap an entry to load it into this battle config.
 
 - When you set a current CE or friend configuration, the app first asks for confirmation.
-- A servant that is already in the config has the note **Already added**. The app does not add it a second time.
+- A servant that is already in the config has the note **Already in this battle configuration**. The app does not add it a second time.
 - Each entry also has a **Delete** action.
 
 > [!NOTE]
@@ -504,6 +508,12 @@ Enable **Override matching threshold** to set a custom threshold. Then drag the 
 
 ---
 
+## Manage stored images
+
+Use the [Support Gallery](../app/support-gallery.md) to inspect images, mark favorites, rename friends, or delete files.
+In a selector, use the arrow to inspect the entry before you select it.
+If the entry no longer exists, return to the list. For a temporary load error, tap **Retry** when available.
+
 ## Support Image Maker
 
 Entries from the atlas data need no image on your device. Entries from your stored images do.
@@ -547,7 +557,7 @@ flowchart TD
     M --> N{At the bottom of the list?}
     N -->|No| O[Scroll down]
     O --> D
-    N -->|Yes| P{Also check All applies?}
+    N -->|Yes| P{Also check the All class applies?}
     P -->|Yes| Q[Open the All tab]
     Q --> D
     P -->|No| R{Refresh limit reached?}
@@ -580,7 +590,7 @@ A support must meet all of these conditions before FGA selects it:
 1. **Friend gate** (when **Friends Only** is on)
 2. **Grand servant check** (on a JP server, when you set a Grand option)
 3. **Servant image match** (when you configure servants)
-4. **Max-ascended** (when enabled for that servant)
+4. **Max Ascension** (when enabled for that servant)
 5. **Skills** (when you set a skill requirement for that servant)
 6. **NP level** (when you set a minimum NP level above 1 for that servant)
 7. **Craft Essence match** (slot 1, and slots 2 and 3 in the Grand layout)
@@ -594,7 +604,7 @@ A support must meet all of these conditions before FGA selects it:
 ### For Faster Matching
 
 1. **Use specific class tabs** - A class reduces the search space.
-2. **Enable Also check All** - This option gives a fallback when the class tab has no match.
+2. **Enable Also check the All class** - This option gives a fallback when the class tab has no match.
 3. **Do not over-specify** - Each extra requirement reduces the number of matches.
 
 ### For Reliable Matching
@@ -618,8 +628,8 @@ A support must meet all of these conditions before FGA selects it:
 
 - Check the images. Make sure that the servant and CE images are correct.
 - Check the class tab. Make sure that you search the correct class.
-- Relax the requirements. Disable **Max-ascended**, **Skills**, or the NP level check.
-- Check the **Max-limit broken** switch. Disable the MLB requirement when a support may not have it.
+- Relax the requirements. Disable **Max Ascension**, **Skills**, or the NP level check.
+- Check the **Max Limit Break** switch. Disable the MLB requirement when a support may not have it.
 - Check the per-servant filters. Each servant has its own filters.
 - Check **Friends Only**. Disable it when you do not need friends only.
 

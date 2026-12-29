@@ -1,244 +1,41 @@
 ---
-title: Stage and Wave Tracking
-description: How FGA detects wave changes during battle. Understand stage counting and wave-specific command execution.
+title: Stage Tracking
+description: Check how FGA detects a new wave and selects commands for the current turn.
 tags:
     - battle
     - waves
-    - stages
-    - detection
+    - tracking
 ---
 
-# Stage and Wave Tracking
+# Stage Tracking
 
-Detect wave changes to execute the correct skills for each battle stage.
+FGA uses the wave counter image to detect a change of stage.
+It compares the images of the counter. It does not read the wave number from the text.
 
-## Overview
+## How FGA detects a new wave
 
-FGA tracks which wave (stage) you're on during battle to execute the appropriate skill commands. Different waves often require different strategies, and accurate wave detection ensures your configured skills activate at the right time.
+1. At the first stage check, FGA starts a wave and saves an image of the counter.
+2. On later checks, FGA compares the counter with that image.
+3. If the images match, FGA keeps the current wave.
+4. If the images differ enough, FGA advances one wave and saves a new image.
 
-## Key Features
+The new wave starts with its first turn. If the previous wave ended early, FGA accounts for the unused command turns.
+For example, if wave 1 ends in one turn, FGA skips the second turn of wave 1 and uses wave 2.
 
-- **Wave Detection**: Identifies current battle wave
-- **Change Detection**: Knows when you've moved to next wave
-- **Command Triggering**: Activates wave-specific skills
-- **Snapshot Comparison**: Uses image matching for accuracy
-- **Threshold Processing**: Filters background for reliable detection
+If you start in the middle of a quest, check the [script start point](../../../battle-setup/script-maker.md#set-the-start-point).
+A screenshot alone cannot tell FGA how many waves you already completed.
 
-## How Stage Tracking Works
+## If the wave changes too early or too late
 
-```mermaid
-flowchart TD
-    A[Battle Begins Wave 1] --> B[Capture Stage Counter Snapshot<br/>Save current wave indicator]
-    B --> C[Execute Wave 1 Skills]
-    C --> D[Each Turn: Compare Against Snapshot<br/>Did the stage counter change?]
-    D -->|Changed| E[Update Wave<br/>Take New Snap<br/>Run New Skills]
-    D -->|No| F[Continue on<br/>Current Wave]
-```
+1. Check the wave and turn under **Remaining Commands** on the [pause screen](../script-control/auto-battle-exit-reasons.md#pauses-and-the-pause-screen).
+2. Check that the game counter stays visible.
+3. Check the [game area](../../../app/advanced.md#select-the-game-area-mode).
+4. If the background changes behind the counter, try **Settings → Advanced → Thresholded stage counter detection**.
+5. Test one quest before you change another setting.
 
-## Stage Counter Location
+Thresholded detection filters the background in both images.
+Both modes use **Grayscale Similarity** from [Fine-tune](../../../app/fine-tune.md) for the comparison.
+A higher value requires a closer match. A lower value can hide a real change.
 
-The stage indicator appears in the game UI:
-
-```text
-┌─────────────────────────────────────────┐
-│  Battle                                 │
-│                      Stage 2/3  ← Here  │
-│                                         │
-│  [Enemy] [Enemy] [Enemy]                │
-│                                         │
-└─────────────────────────────────────────┘
-```
-
-FGA monitors this region for changes.
-
-## Detection Method
-
-### Snapshot Approach
-
-1. **Capture**: Take screenshot of stage counter area
-2. **Store**: Save as reference for current wave
-3. **Compare**: Each turn, compare current screen to snapshot
-4. **Detect**: If different, wave has changed
-
-### Image Thresholding
-
-FGA applies thresholding to improve detection:
-
-```text
-Original Image:
-┌─────────────────┐
-│ Stage 1/3      │  (with background)
-└─────────────────┘
-
-After Threshold:
-┌─────────────────┐
-│ Stage 1/3      │  (white text, black background)
-└─────────────────┘
-```
-
-This removes background variations that could cause false detections.
-
-## Wave Numbers
-
-### Standard Quests
-
-Most quests have 3 waves:
-
-| Wave | Typical Content     |
-| ---- | ------------------- |
-| 1    | Weak enemies        |
-| 2    | Medium enemies      |
-| 3    | Boss/strong enemies |
-
-### Variable Wave Counts
-
-Some quests may have:
-
-- 1 wave (boss rush)
-- 2 waves (shorter quests)
-- 4+ waves (challenge/special)
-
-FGA handles any wave count automatically.
-
-## Skill Command Timing
-
-### Wave-Specific Commands
-
-Configure different skills for each wave:
-
-```text
-Wave 1: a1, b2, c3, np
-Wave 2: a1, np
-Wave 3: master1, a1, a2, a3, np
-```
-
-FGA executes the appropriate commands when each wave begins.
-
-### Turn Tracking Within Waves
-
-FGA also tracks turns within each wave:
-
-```text
-Wave 2, Turn 1: Use buffs
-Wave 2, Turn 2: Use NP
-Wave 2, Turn 3: (if needed) additional skills
-```
-
-## Detection Accuracy
-
-### Similarity Threshold
-
-FGA uses a similarity score to detect changes:
-
-| Scenario        | Action               |
-| --------------- | -------------------- |
-| High similarity | Same wave, continue  |
-| Low similarity  | Wave changed, update |
-
-### Threshold Value
-
-A threshold of ~0.67 is used to:
-
-- Filter background noise
-- Isolate the stage counter text
-- Improve matching accuracy
-
-## New vs Legacy Detection
-
-### New Stage Counter Detection
-
-- Uses image thresholding
-- More accurate across servers
-- Handles background variations
-
-### Legacy Detection
-
-- Direct image comparison
-- May be affected by backgrounds
-- Fallback for compatibility
-
-Configure in advanced settings.
-
-## Tips for Best Results
-
-1. **Configure all waves**: Set skills for each expected wave
-2. **Test detection first**: Run one battle to verify wave changes detected
-3. **Check server differences**: Stage counter fonts may vary
-4. **Use appropriate timing**: Skills should account for wave transitions
-5. **Monitor turn counts**: Ensure turns are tracked correctly
-
-## Wave Change Events
-
-When a wave change is detected:
-
-1. State updated to new wave number
-2. Turn counter resets to 0
-3. New stage snapshot captured
-4. Wave-specific skills queued
-5. Servant tracking refreshed
-
-## Troubleshooting
-
-### Wave changes not detected
-
-- Check if stage counter is visible
-- Verify screen region is correct
-- Try enabling new stage counter detection
-- Check similarity threshold settings
-
-### Skills executing on wrong wave
-
-- Verify skill command wave configuration
-- Check if detection timing is correct
-- Ensure wave numbers match expectations
-
-### False wave change detection
-
-- Background may be interfering
-- Enable thresholding for cleaner detection
-- Check if animations are affecting screen
-
-### Stage counter not visible
-
-- Some quests hide the counter
-- Check if using a modified UI
-- Verify game version compatibility
-
-### Turn count seems wrong
-
-- Turns reset on wave change
-- Multi-turn waves count correctly
-- Check command configuration
-
-## Server Differences
-
-Stage counter fonts may differ by server:
-
-| Server | Font Style        | Notes                  |
-| ------ | ----------------- | ---------------------- |
-| JP     | Japanese numerals | May use different font |
-| NA/EN  | English numerals  | Standard detection     |
-| Others | Variable          | Check compatibility    |
-
-## Advanced Settings
-
-### New Stage Counter
-
-When enabled:
-
-- Uses threshold filtering
-- Better background removal
-- Recommended for most users
-
-### Legacy Mode
-
-When disabled:
-
-- Direct comparison method
-- May work better on some devices
-- Fallback option
-
-## Related Documentation
-
-- [Auto Battle](../auto-battle.md) - Overall battle automation
-- [Script Maker](../../../battle-setup/script-maker.md) - Configure wave skills
+If only this region misses its target, inspect the counter in [Coordinate Overrides](../../../app/coordinate-overrides.md).
+Check the [exit switches](../../../battle-setup/config.md#script-exit) if a longer wave stops the script.

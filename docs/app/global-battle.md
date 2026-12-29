@@ -66,7 +66,11 @@ Some events use items that boost the performance of a servant. Select how FGA ha
 
 ### Hide Saint Quartz in the refill list
 
-Enable **Hide SQ in AP Resources** to remove Saint Quartz from the list when FGA offers to refill AP. The option prevents the use of premium currency during an automated run.
+**Hide SQ in AP Resources** disables the SQ button in the launcher.
+
+> [!WARNING]
+> This setting does not clear a saved Saint Quartz (SQ) selection. FGA can still spend SQ.
+> Before you hide SQ, clear its selection in [Run Options](../scripts/in-battle/resources/energy-refill.md).
 
 ### Treat support servants like your own
 
@@ -79,7 +83,7 @@ A support servant can get so many buffs that the "Support" tag is partly hidden.
 
 ## Battle Exit Exceptions
 
-The Battle Exit Exceptions group holds six settings. Each setting stops the script when a condition becomes true.
+These settings control when FGA pauses, stops, or withdraws from a battle.
 
 ### Stop on bond level up
 
@@ -89,15 +93,20 @@ Select the **Bond Level Target** to set the level that stops the script. The ran
 
 ### Exit on manual support selection
 
-Enable **Exit manual support selection** to stop the script when the support list opens. You then pick your friend support before the run continues.
+In **Manual** mode, you select the support in the game.
+With **Exit on Manual Support Selection** off, FGA waits and continues automatically after your selection.
+With the switch on, FGA pauses. Select a support. Then select **Resume**.
+This setting also applies to a [manual fallback](../scripts/in-battle/support/selection-modes.md).
 
 ### Enable withdraw
 
-Enable **Enable Withdraw** to let FGA retreat from a battle when a failure condition becomes true. Without the option, FGA continues or retries the battle.
+When FGA detects the withdrawal prompt, **Enable Withdraw** lets FGA leave the battle automatically.
+With the switch off, FGA stops the script and leaves the decision to you.
 
 ### Stop on CE get
 
-Enable **Stop on CE GET** to stop the script when a Craft Essence drops after a quest. The option helps when you farm a limited event CE, because you can review or lock the CE at once.
+**Stop on CE GET** stops the script when FGA recognizes the Craft Essence (CE) reward details.
+For drops on the results screen, set the [CE drop limit](../scripts/in-battle/tracking/ce-drops.md) in the launcher.
 
 ### Stop on first-clear rewards
 
@@ -127,7 +136,7 @@ Enable **Screenshot Bond** to capture the bond screen that shows after a battle.
 ## Tips for Best Results
 
 - Keep **Auto-detect** for the game server. Select a server only when the detection fails.
-- Enable **Hide SQ in AP Resources** to prevent the use of premium currency.
+- Clear any SQ selection in **Run Options** before you enable **Hide SQ in AP Resources**.
 - Set a **Bond Level Target** and enable **Stop on Bond Level Up** when you farm bond points.
 - Use the screenshot options with the bond options to keep a record of your runs. See [Storage Settings](storage.md).
 

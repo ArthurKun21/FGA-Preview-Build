@@ -1,8 +1,7 @@
 ---
 title: Template Overrides
-description: Change the image that FGA uses for a template on one game server. Use the JP templates before FGA adds the images of your server. Fix detection when the artwork of your game server changed.
+description: Select a different server image for one game control. Compare the images and restore the default when necessary.
 tags:
-    - app
     - settings
     - template-override
     - images
@@ -10,111 +9,64 @@ tags:
 
 # Template Overrides
 
-## Overview
+FGA compares a screenshot with a reference image called a *template*.
+If a game update changes a button, another server may already have the correct template.
+You can use that image for one server without changing the other servers.
 
-FGA finds buttons, screens, and other game elements by matching the screen against images. FGA stores the images of every game server with the app. The servers are NA, JP, CN, TW, and KR.
+If the button moved, see [Coordinate Overrides](coordinate-overrides.md).
 
-A template override changes the image that FGA uses for one template on one server. FGA then uses the image of another server for that template.
+## Find a template
 
-The JP server receives the game updates first. The app receives the updated JP templates first, and the templates of the other servers later. An override to JP gives your scripts the new templates at once. You then do not wait for the app update of your server.
+1. Open **Settings → Fine-tune → Template Overrides**. You can also use the **Fine-tune** section on **Home**.
+2. Enter part of the template name in **Search**.
+3. To limit the results, open **Filters**.
+4. Select a script or **Any**.
+5. Select a template to compare the images for NA, JP, CN, TW, and KR.
 
-A server can have no image for a template. FGA then uses the NA image for that server. An override can change this behavior.
+Search accepts the name on the screen or the internal template name.
+It ignores case and accents. A close spelling can also match.
+The script filter and search apply together. Clear the search or select **Any** if a template is missing.
 
-Use an override also when a script does not find a game element. A common cause is a change of the artwork on your server.
+FGA puts templates with overrides first. Each row includes a preview and the applicable scripts.
+The preview in the list is a sample. Use the server rows in the detail screen to check the actual images.
 
-## How to Access
+You can change a template only if FGA has images for at least two servers.
+The list also includes a separate section for templates that all servers share. You cannot edit these rows.
 
-### From the Settings
+## Change the source image
 
-1. Open FGA.
-2. Tap **Settings** in the main navigation bar.
-3. Tap the **Fine-tune** tab.
-4. Tap the **Template Overrides** button.
+1. Select the row for the server where you play. This is the target server.
+2. On **Select Source Server**, check the target and its current image.
+3. Select a source server whose image matches the game.
+4. Check the image marked **Pending**.
+5. Select **Apply** with the source server name.
+6. Check the new image in the target row.
+7. Start a new script to test the change.
 
-The Template Overrides screen opens beside the settings list.
+The source list contains only other servers that supply an image for this template.
+**Current** identifies a saved override. **Default** can identify the NA image when the target has no image of its own.
+**Apply** becomes available when the selection differs from the saved override.
 
-### From the Home Screen
+For example, select the **NA** row and use the **JP** image if it matches the new NA button.
+This change also applies to **NA (Better FGO)**. It leaves the JP setting unchanged.
 
-1. Open the Home screen.
-2. Find the **Fine-tune** section.
-3. Tap the **Template Overrides** item.
+## Restore the default
 
-The item shows the number of templates with an override.
+1. Open the template.
+2. Find the target server.
+3. Select **Reset to default** on that row.
+4. Start a new script.
 
-> [!NOTE]
-> **Tap and click**
->
-> This guide uses "tap" for a touch action. On the desktop app, use a mouse click.
-
-## Key Features
-
-### Template List
-
-The template list shows every eligible template. Each row shows the template name, the script modes of the template, and a preview image. Rows with an override also show the number of overridden servers, for example "2 servers overridden". Templates with an override sort to the top of the list.
-
-Use the search field at the top to find a template by name. Tap the filter button to show only the templates of one script mode.
-
-The list shows templates that you cannot override under "Not eligible for overriding — one template is used for all servers". A tap on these rows does nothing.
-
-### Template Detail
-
-Tap a template to open its detail screen. The detail screen shows one row for each server: NA, JP, CN, TW, and KR. Each row shows the server name and the image that FGA uses for that server.
-
-A row shows "Uses JP image" when an override is active. The row then shows a **Reset to default** button. A row shows "Uses NA image by default" when the server has no image of its own.
-
-### Source Server Picker
-
-Tap a server row to open the source server picker. The picker lists every server that has an image for the template. The server of the row that you tapped is not in the list.
-
-Each row of the picker shows a preview image. The row of the active source shows "Current". Select a server. Tap **Apply**.
-
-The **Apply** button stays disabled while your selection is the current source.
-
-## Override a Template
-
-1. Open the Template Overrides screen.
-2. Find a template with the search field or the filter.
-3. Tap the template. The detail screen opens.
-4. Tap the row of the server that you want to change. The source server picker opens.
-5. Select the server with the image that you want FGA to use.
-6. Tap **Apply**. The detail screen shows the new image.
-
-## Reset an Override
-
-1. Open the detail screen of the template.
-2. Tap **Reset to default** on the row of the server.
-3. FGA removes the override. The server then uses its default image again.
-
-## How Overrides Work
-
-- FGA stores the template images of all servers with the app. An override does not add a new image. It selects the image of another server.
-- The app stores one override for each server and template in its database. Overrides stay after a restart.
-- FGA reads the overrides when a script starts. The overrides apply for the whole script run.
-- An override applies to its target server. A script that runs against another server does not use it.
-- BetterFGO app variants follow the overrides of their base server. An override for NA also applies to NA (Better FGO).
-- The app removes an override that no longer works, for example when an update removes the template. This happens at the start of the next script. The server then uses its default image again.
-- A template is eligible when at least two servers have an image for it. Templates with one image for all servers are not eligible.
-
-## Tips for Best Results
-
-1. **Look at the preview images first.** Select a server whose image looks like the image on your screen.
-2. **Use JP after a game update.** JP receives the game update first. Override the changed templates to JP. Reset the overrides when FGA adds the updated templates of your server.
-3. **Change one server at a time.** Run the script after each change. You then know which change caused the difference.
-4. **Reset after a game update.** An update can restore the artwork of your server. Then reset the override, and run the script again.
+FGA uses the target server's own image when available. Otherwise, FGA can use the NA image.
+Saved overrides persist when you close the app. A running script keeps the images it loaded at startup.
 
 ## Troubleshooting
 
-| Problem | Solution |
-| :--- | :--- |
-| **FGA does not find a game element after a game update** | The artwork of your server changed. Override the template to JP. JP receives the game update first. Or reset the override |
-| **The override has no effect** | Overrides apply only while a script runs. Check that the script runs against the server of the override |
-| **FGA uses the NA image for your server** | Your server has no image for that template. Create an override to a server with a better image |
-| **The Apply button does not work** | Your selection is the current source. Select another server |
-| **A template is not in the list** | The template is not eligible. One image serves all servers |
-| **The script taps wrong elements after an override** | The override image does not match your screen well enough. Select another server, or reset the override |
+| Problem | Action |
+| --- | --- |
+| The list is empty | Clear **Search**. Set the script filter to **Any**. |
+| The source server is missing | Check the target. You cannot select the target as its own source. The source must supply an image. |
+| The match still fails | Compare the button with the preview. Check the [game area](advanced.md#select-the-game-area-mode) and the search region. |
+| A later update changes the button again | Restore the default. Compare the current images before you choose another source. |
 
-## Related Documentation
-
-- [Settings](settings.md)
-- [Support Image Maker](../scripts/support-image-maker.md)
-- [Screen Detection](../scripts/in-battle/script-control/screen-detection.md)
+See also [Screen detection](../scripts/in-battle/script-control/screen-detection.md) and [Support Gallery](support-gallery.md).

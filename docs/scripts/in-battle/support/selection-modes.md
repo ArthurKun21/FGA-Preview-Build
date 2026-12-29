@@ -62,7 +62,8 @@ The behavior depends on the **Exit on Manual Support Selection** setting in the 
 | **Off** (default) | FGA shows a toast and waits on the support screen. After you pick a support, FGA continues the battle automatically. |
 | **On** | FGA pauses the script in place. The runner shows a notification. Resume the script to continue. |
 
-In both cases, FGA confirms your selection after you pick a support. FGA continues the battle when the confirmation passes.
+In both cases, FGA checks for the next quest screen before it continues.
+If you return to the menu without a support, FGA skips the quest start step.
 
 ### When to Use Manual Mode
 
@@ -146,7 +147,7 @@ flowchart TD
     C -->|No| E{Can scroll down?}
     E -->|Yes| F[Scroll down]
     F --> B
-    E -->|No| G{Also Check All on?}
+    E -->|No| G{Also check the All class?}
     G -->|Yes| H[Open the All tab]
     H --> B
     G -->|No| I{Refresh tries left?}
@@ -157,7 +158,8 @@ flowchart TD
 
 ### Append Skill Check
 
-FGA reads each entry under one screen snapshot. It collects the entries that need an append skill check, and then it checks those entries in one pass. FGA switches the list to the append display once, reads every level, and switches back.
+FGA collects the candidates that need an append skill check.
+It switches to the append skill view once. It reads the levels in one screenshot and restores the skill view.
 
 ---
 
@@ -193,7 +195,7 @@ Choose the fallback in the **Fallback** setting. The options are **First** and *
 - Configure your ideal support in Preferred mode first.
 - Add more than one acceptable servant or CE for fallback.
 - Use a class tab to reduce the search time.
-- Turn on **Also Check All** for a backup when the class tab has no match.
+- Enable **Also check the All class** to search **All** if the selected class has no match.
 - Raise the refresh and swipe limits when your requirements are strict.
 
 ---

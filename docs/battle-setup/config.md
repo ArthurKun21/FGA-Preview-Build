@@ -27,7 +27,8 @@ A battle config contains these groups:
 | **Additional Settings** | Target selection and card shuffling |
 | **Records** | Read-only usage statistics |
 
-The groups appear in this order. On a narrow screen, the groups stack in one column. On a wide screen, the groups use two columns.
+Select a section name above the editor to move to that group.
+If the names do not fit, scroll the row or use the arrows. The number of columns depends on the available width.
 
 > [!NOTE]
 > **Changes since `pre-2614`**
@@ -45,9 +46,14 @@ The groups appear in this order. On a narrow screen, the groups stack in one col
 - **Name** identifies the config. The name cannot be blank.
 - **Notes** is multi-line text for extra information.
 
-Tap the **Name** row or its edit button to open the name dialog. Enter a name, then tap **OK**. An empty name shows **Name is blank**.
+1. Tap the **Name** row or its edit button.
+2. Enter a unique name of up to 64 characters.
+3. Tap **Save**.
 
-Tap the **Notes** row or its edit button to open the notes editor. Enter the notes, then tap **Save**. Tap **Back** to discard the changes.
+The length includes spaces. FGA ignores capitalization and surrounding spaces when it compares names.
+You can change the capitalization of the current name.
+
+Tap **Notes** to open the editor. Enter the notes. Tap **Save** to keep the text or **Back** to discard the changes.
 
 ## Battle Scripts
 
@@ -59,34 +65,40 @@ The script card shows:
 
 - The script name, or the script position when the name is blank.
 - The script notes.
-- A summary of the commands for every wave and turn, or **Set Command** when the script has no commands.
+- A summary of the commands for every wave and turn, or a hint to add commands when the script has none yet.
 - The **Teams** preview.
 
-Tap the script card to open the [Script Maker](script-maker.md) for the active script. In the Script Maker, you can add scripts, edit commands, edit the party, and set the start point.
+Tap the script card to open [Script Maker](script-maker.md).
+See [Script Management](script-management.md) to select a script, copy a team, or set a start point.
 
 ## Script Exit
 
 The **Script Exit** switches apply to the whole config, not to one script. The [Script Maker](script-maker.md#set-exit-settings) script list shows the same switches.
 
-- **Out of Commands Exit** ends the battle when the script has no commands left.
-- **Off-script Exit** ends the battle when the battle reaches a wave or turn that the script does not define.
+- **Out of Commands Exit** stops automation when FGA exhausts the scripted turns, including skipped turns.
+- **Off-script Exit** also stops automation if a wave needs an extra turn. Later waves can still contain commands.
+
+Disable both options to let FGA continue with card selection when commands end.
 
 ## Farming
 
 - **Materials** selects the materials to track. Tap the materials card to open the [Materials](materials.md) editor.
 - **Server** selects one or more game servers. The config appears in the Library tab of each selected server. If you select no server, the config appears only in the **Default** tab. See [Library](../app/library.md).
-- **Party** selects the party slot for battles. **Use existing** keeps the party that the game already selected.
+- **Party slot** selects the party slot for battles. **Current party** keeps the party that the game already selected.
 
-Tap **Party** to open the party dialog. The dialog shows 15 party slots. Tap **Clear** to use the existing party.
+1. Tap **Party slot**.
+2. Select **Current party** or a numbered slot.
+3. Tap **Done** to apply the selection. Tap **Cancel** to keep the previous setting.
 
 > [!NOTE]
 > **Party slots**
 >
-> Every server uses 15 party slots.
+> Every server uses [15 party slots](../scripts/in-battle/script-control/party-selection.md).
 
 ### Default Run Configuration
 
-The card in **Farming** shows the current default values for runs, CEs, teapots, and Ordeal Call pods. Tap the card to open the **Default Run Configuration** pane.
+Under **Farming**, select **Tap to edit default runs & limits**.
+The **Default Runs & Limits** screen lists runs, CEs, teapots, and Ordeal Call pods.
 
 The pane has two sections:
 
@@ -95,9 +107,15 @@ The pane has two sections:
 | **Defaults** | The value that FGA restores when a limit reaches zero | Runs, CEs, and teapots: 1-300. Ordeal Call pods: 1-9 |
 | **Limits** | The live counters that FGA uses | Runs, CEs, and teapots: 1-999. Ordeal Call pods: 1-9 |
 
-When a limit reaches zero, the limit turns off and its value returns to the default. Each tracked material has its own limit and default limit. Set them in the [Materials](materials.md) editor.
+Use the stepper to change a count. For runs, CEs, and teapots, you can also tap the number.
+Enter a whole number within the indicated range. Tap **Save** or **Cancel**.
 
-The **Default** button in the [Battle Launcher](launcher.md) restores every limit to the default value. The **Reset All** button turns off all limits and sets every count to 1.
+When a count reaches zero, FGA disables the limit and restores the default count.
+Increasing a default above the remaining count also increases the remaining count.
+Set the target and refill count for each [material](materials.md) separately.
+
+In the [Battle Launcher](launcher.md#limit-controls), **Default** restores the saved counts. **Reset all** sets the counts to 1.
+Both actions disable run, CE, teapot, and pod limits. Both enable every tracked material.
 
 ## Command Card
 
@@ -108,7 +126,7 @@ When the config contains more than one rule, the **Active** row shows one pill f
 The rule card shows:
 
 - The rule name, or **Command Card Setup N** when the name is blank.
-- The rule notes.
+- The rule notes. If the rule has no notes and all extra priorities are off, the card explains the optional priorities.
 - The **Skip servant face-card checks** switch.
 - A paged summary of the card settings for every wave and turn. Use **Previous** and **Next** to change the page.
 
@@ -124,7 +142,8 @@ Choose how FGA picks a support servant.
 
 Tap a class icon to select the class tab that FGA searches first. Tap the selected icon again to clear the class. Without a class, FGA searches the current tab. See [Support](support.md#support-class-selection).
 
-**Also check All** searches the **All** tab when FGA does not find the preferred support in the selected class. This switch does not work for an empty class, **All**, or **Mix**.
+**Also check the All class** adds a search on **All** if the selected class has no match.
+This requires a specific class. See [Support class selection](../scripts/in-battle/support/class-picker.md).
 
 ### Selection Modes
 
@@ -134,16 +153,19 @@ Tap a class icon to select the class tab that FGA searches first. Tap the select
 | **Manual** | Stops the automatic selection. You select the support. |
 | **Preferred** | Searches for your preferred servants or Craft Essences. |
 
-The app-wide **Exit on Manual Support Selection** setting controls the **Manual** mode. When the setting is on, FGA exits the script. When the setting is off, FGA waits until you leave the support screen and then continues. See [Settings](../app/settings.md).
+With **Exit on Manual Support Selection** on, FGA pauses. Select a support and then tap **Resume**.
+With the switch off, FGA waits for your selection and continues automatically.
+See [Battle settings](../app/global-battle.md#exit-on-manual-support-selection).
 
 ### Preferred Mode Options
 
 When you select **Preferred** mode:
 
 - **Fallback** is the selection mode that FGA uses when the preferred support is not found. Choose **First** or **Manual**.
-- **Preferred Support** is the summary of the preferred servants, default Craft Essences, and default friends. Tap a row or section to open its editor. See [Support](support.md).
+- **Preferred Support** lists the preferred servants, default Craft Essences, and default friends.
+  Tap a row to open its [editor](support.md). If the list is empty, start with the servant or CE that the script needs.
 
-The default CE editor has **Send Friend Request on Default CE Match**. This switch controls the friend request after a default CE match. See [Support](support.md#send-friend-request-on-default-ce-match).
+The default CE editor has **Send Friend Request on Default CE Match**. This switch controls the friend request after a default CE match. See [Support](support.md#send-friend-request-on-default-craft-essence-match).
 
 > [!NOTE]
 > **Preferred mode needs one criterion**
@@ -153,7 +175,8 @@ The default CE editor has **Send Friend Request on Default CE Match**. This swit
 > [!NOTE]
 > **Error on Back**
 >
-> When Preferred mode has no criterion, the back action opens a warning dialog. Tap **Return back to library** to leave the config, or **Dismiss** to stay.
+> If Preferred mode has no servant or default CE, **Back** opens a warning.
+> Tap **Set preferred support** to correct the config. Tap **Return to Library** to leave it.
 
 ## Raid Settings
 
@@ -161,7 +184,7 @@ Special options for raid battles, such as Tunguska or event raids:
 
 | Setting | Effect |
 | ------- | ------ |
-| **Raid Delay** | Adds a delay before the first action. |
+| **Raid Delay** | Adds a delay at the start of each turn. |
 | **Raid Delay (secs)** | Wait time in seconds. Range: 1-10. This row is available when **Raid Delay** is on. |
 | **Skip Intro** | Skips story introductions. This setting is experimental. |
 
@@ -176,7 +199,7 @@ Special options for raid battles, such as Tunguska or event raids:
 
 | Setting | Effect |
 | ------- | ------ |
-| **Auto choose target** | Targets the first Danger or Servant enemy. |
+| **Auto choose target** | Searches for [Danger or Servant markers](../scripts/in-battle/skill-system/auto-target.md) when the turn has no target command. |
 | **Shuffle cards** | The condition that re-deals the command cards. |
 | **Wave** | The wave that triggers the shuffle. Range: 1-3. |
 
@@ -192,11 +215,11 @@ The **Wave** row appears when you select a shuffle condition other than **None**
 
 ## Records
 
-You cannot edit the Records section. FGA updates it after each battle session:
+FGA updates **Records** after a session with at least one completed run. Open [History](../app/history.md) for individual sessions.
 
 | Item | Description |
 | ---- | ----------- |
-| **Usage Count** | How many times FGA used this config. |
+| **Usage Count** | Number of completed runs with this config. |
 | **Total Usage Time** | The total battle time for this config. |
 | **Last Used** | When FGA last used this config. **Never** when FGA did not use the config. |
 
@@ -204,13 +227,16 @@ You cannot edit the Records section. FGA updates it after each battle session:
 
 Use the top bar of the config editor:
 
-- The pin icon changes the favorite state of the config. Favorite configs appear first in the Library.
+- The heart icon changes the favorite state of the config. Favorite configs appear first in the Library.
 - The more options menu contains these actions:
     - **Copy** creates a duplicate. The copy name is `<name> (Copy)`. The copy starts with zero usage count and zero usage time. FGA opens the copy.
     - **Delete** deletes the config. A confirmation dialog opens first. FGA returns to the Library.
     - **Export** saves the config as a `.pb` file. Use the file as a backup.
-    - **Summary** opens the read-only summary. The summary shows every setting in expandable cards. You can change the active script, the active rule, the skip switch, and the enabled state of preferred servants there. You cannot change all other values.
-    - **View Raw Data** shows the config as JSON. Tap the copy icon to copy the JSON to the clipboard.
+    - **Summary** groups settings in expandable cards. You can select the active script and rule.
+      You can also change the face-card check switch and enable or disable preferred servants.
+      Use the editor for other changes.
+    - **View Raw Data** opens a JSON view of the config. Tap **Copy** to copy the JSON to the clipboard.
+      If FGA cannot prepare the JSON, tap **Retry**. Use **Export** for a file that the Library can import.
 
 ## Tips for Best Results
 
@@ -236,14 +262,14 @@ Open the [Script Maker](script-maker.md) and check the command sequence for each
 
 - Add at least one preferred servant or Craft Essence.
 - Check the servant and CE images in the [Support](support.md) editor.
-- Enable **Also check All** to search the **All** tab after the selected class.
+- Enable **Also check the All class** to search **All** after the selected class.
 - Set a fallback option for when preferred supports are unavailable.
 
 ### Battle exits unexpectedly
 
 Check the **Script Exit** switches:
 
-- Disable **Out of Commands Exit** if you want FGA to continue with card selection.
+- Disable both exit switches if you want FGA to continue with card selection after the last command.
 - Disable **Off-script Exit** if a battle can have a different number of turns.
 
 ### Preferred support error on Back

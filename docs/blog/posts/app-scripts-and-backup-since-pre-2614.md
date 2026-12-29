@@ -115,13 +115,18 @@ FGA checks its GitHub releases for a newer build. The check runs at most once ev
 - Tap **Skip** to hide the banner for that release.
 - Tap the close icon to hide the banner for the current session.
 
-The Home screen also has an FGO APK download section. The links refresh at most once a day. The list holds the official regional APKs and the BetterFGO links. FGA marks the BetterFGO builds as modified APKs.
+The Home screen also has an FGO APK download section. The links refresh at most once a day.
+The list includes the official regional APKs and the BetterFGO links. FGA warns you about changes to the BetterFGO APKs.
 
 ## History and Session Screens
 
 ### History
 
-**History** is a new main destination. FGA records every completed script run in the History list.
+**History** is a new main destination. FGA records completed automation runs, including
+stops and failures. Play Button Detection and Support Image Maker do not create entries.
+
+If you used an earlier preview with database-backed History, save any run details you
+need before updating. The upgrade deletes those records and starts a new history.
 
 | Field | Content |
 | ----- | ------- |
@@ -134,6 +139,9 @@ The Home screen also has an FGO APK download section. The links refresh at most 
 - Tap a row to open the details of the run.
 - Filter the list by server and by script. You can select more than one script.
 - Delete one run, the selected runs, the filtered runs, or all runs. FGA asks for confirmation.
+- If History cannot read the file, tap **Retry** after resolving the storage issue. FGA
+  keeps the unreadable file. While it remains unreadable, new results appear at the end
+  of a run but cannot be added to History.
 
 ### Pause and Exit Screens
 
@@ -178,7 +186,7 @@ The script uses the 10x and 100x summon buttons. It counts each summon press as 
 
 - It handles the first summon and the daily free summon.
 - It retries a connection error.
-- It verifies that the Friend Points are gone before it opens the sell menu.
+- It checks whether you have enough Friend Points before it opens the sell menu.
 - When the inventory is full, it can create a CE bomb, open the sell menu, or stop.
 
 See [Friend Point Gacha](../../scripts/friend-point-gacha.md).

@@ -28,8 +28,11 @@ A CE Bomb is a leveled CE that holds a large amount of CE experience. You feed m
 
 1. Open **Enhancement → Craft Essence** in the game.
 2. Leave the enhancement slot empty. Do not select a CE.
-3. Open the CE setup screen in FGA Preview. Set the target and fodder settings.
-4. Start the script.
+3. Tap the floating play button.
+4. Check that the launcher says **CE Bomb**.
+5. Select the target rarity and types.
+6. Select the fodder rarities and types.
+7. Select **Start**.
 
 The script starts in CE Bomb mode when the enhancement slot is empty.
 
@@ -64,7 +67,7 @@ The loop runs until one of these occurs:
 ### Continuous Target Selection
 
 - The script selects a new target CE after each maxed target CE.
-- On the first pass, the script configures the display size, the sort options, and the target filters.
+- On the first pass, FGA sets the grid size, sort options, and target filters unless you skip a step.
 - The target filters use your **Target Rarity** and **Target Filter CE Type** settings.
 - The script scans a grid of 4 rows and 7 columns to find a target CE.
 
@@ -95,6 +98,15 @@ The loop runs until one of these occurs:
 - The game may lose the connection. The script retries the connection and continues.
 
 ## Settings
+
+> [!WARNING]
+> The game consumes the fodder CEs. Lock the CEs you want to keep before you start.
+> If you skip the filter setup, check both filters in the game.
+
+Select a 1★ or 2★ target. For fodder, select one or more rarities from 1★ to 3★.
+Keep at least one type in each type filter.
+Use **Reset to default** for either type filter to restore its original selection.
+The default target rarity is 1★. The default fodder rarities are 1★ and 2★. Both type filters default to **Normal**.
 
 | Setting                            | Description                                                                           |
 | ---------------------------------- | ------------------------------------------------------------------------------------- |
@@ -155,7 +167,7 @@ See [Auto Level CE](auto-level-ce.md) for the other mode.
 2. Use 1★ CEs as the target rarity. This is the usual bomb setup.
 3. Keep many fodder CEs in your inventory before you start a long run.
 4. Check your QP. Each enhancement costs QP.
-5. Check the locked CEs after the run. The script locks every target CE.
+5. Check the locks after the run. FGA skips automatic locking if you select that option.
 
 ## Integration with FP Gacha
 
@@ -165,20 +177,19 @@ The Friend Point Gacha script can start CE Bomb mode after a summon:
 FP Gacha --> Inventory full --> CE Bomb mode
 ```
 
-1. Enable **Create CE Bomb after summon** in the Friend Point Gacha settings. This setting is off by default.
-2. The Friend Point Gacha script runs until the CE inventory is full.
-3. The script then opens the CE Enhancement screen and starts CE Bomb mode.
+1. On NA or JP, open [Friend Gacha](friend-point-gacha.md).
+2. Disable **Limit number of rolls**.
+3. Disable **Redirect to Sell after summon?**.
+4. Enable **CE Bomb**.
+5. Open **Show CE Bomb Settings** to review the filters.
 
-This loop keeps your inventory small:
-
-1. Summon with Friend Points to get fodder CEs.
-2. Turn the fodder CEs into CE Bombs.
-3. Continue summoning with the free space.
+FGA checks for a full CE inventory before it opens enhancement.
+If FGA cannot identify that screen, it stops. Start Friend Gacha again to continue summoning after enhancement.
 
 ## Technical Notes
 
 - The script detects the mode with the state of the enhancement slot.
-- The first target selection includes the display size, the sort options, and the target filters. Later target selections skip this setup.
+- FGA reuses the grid size, sort options, and target filters for later targets.
 - The script scans a grid of 4 rows and 7 columns to find a target CE.
 - The first fodder selection configures the Auto Select filter. Later fodder selections skip this setup.
 - The script enables the auto-fill toggle. Later enhancements need fewer script actions.

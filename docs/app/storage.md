@@ -71,13 +71,18 @@ On Android, a scheduled job runs the backup. The job waits until the battery is 
 
 FGA skips a config file that it cannot read. One damaged file does not stop the backup.
 
-To restore the configs, unzip an archive, and import the `.pb` files in the Library.
+To restore configs:
+
+1. Extract the files from the archive.
+2. Open the [Library](library.md#import-configs).
+3. Select **Import (PB)**.
+4. Select the `.pb` files that you need.
 
 ## Tips for Best Results
 
 - Select a folder that you can open in a file manager. You can then share or read the files yourself.
 - Keep one recent backup outside the device. Use a cloud service or a computer.
-- Keep the storage location in a folder that a cloud service syncs. The service then keeps a copy of each auto backup.
+- Keep a separate copy of important archives. FGA retains only the four most recent automatic backups.
 - Reset the support database when support images do not load after a game update.
 - Enable notifications so that you see the progress of a move, a reset, or a restore. See [Advanced Settings](advanced.md).
 
@@ -86,7 +91,7 @@ To restore the configs, unzip an archive, and import the `.pb` files in the Libr
 | Problem | Solution |
 | ------- | -------- |
 | The new storage folder does not save | Grant FGA access to the folder when the system picker opens. Then select the folder again. |
-| The storage rows and buttons are disabled | A move or a reset runs. Wait until the work finishes. |
+| The storage controls are unavailable | Wait for the move or reset to finish. |
 | Support images do not load | Tap **Reset Support Database**. Check the free space on the device if the reset fails. |
 | The backup file is empty or damaged | Write the backup again to a different folder. Then check that FGA can write to that folder. |
 | The restore does nothing | Check that the file is a valid FGA backup JSON. Another JSON file or a damaged export does not import. |
