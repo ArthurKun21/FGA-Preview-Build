@@ -1,10 +1,12 @@
 # Changelog
 
-## pre-3133
-
 ## Unreleased
 
 no changes so far.
+
+## pre-3133
+
+- Fix the Apple refill not finding the "Ok" button.
 
 ## pre-3130
 
