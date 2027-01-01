@@ -4,6 +4,25 @@
 
 no changes so far.
 
+## pre-3136
+
+### New features
+
+- Send webhook notifications to Discord.
+
+![Discord webhook notification](docs/images/changelog/pre-3136/image.png)
+
+1. In Discord, select the channel for your notifications.
+2. Open **Channel Settings → Integrations → Webhooks**.
+3. Create a webhook or select an existing webhook.
+4. Select **Copy Webhook URL**.
+5. In FGA, open **Settings → Notifications**.
+6. Select **Default webhook**.
+7. Paste the complete URL into **Discord webhook URL**.
+8. Select **Save**.
+9. Select **Send test notification**.
+10. Check the Discord channel for the message **This is a test notification from FGA.**
+
 ## pre-3133
 
 - Fix the Apple refill not finding the "Ok" button.

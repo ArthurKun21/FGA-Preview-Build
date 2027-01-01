@@ -42,6 +42,7 @@ The Android app requires **Android 8.0 or later**. For the stable release, see [
 | Improve a servant | [Servant level](scripts/auto-level-servant.md), [skills](scripts/auto-level-skills.md), [append skills](scripts/auto-level-append.md) |
 | Improve Craft Essences | [CE Level](scripts/auto-level-ce.md), [CE Bomb](scripts/auto-ce-exp-bomb.md) |
 | Collect items | [Friend Gacha](scripts/friend-point-gacha.md), [Lottery](scripts/lottery.md), [Gift Box](scripts/gift-box.md) |
+| Receive script alerts | [Discord Notifications](app/discord-notifications.md) |
 | Manage data | [Storage and backups](app/storage.md), [GitHub Backup](app/github-backup.md) |
 | Correct detection problems | [Fine-tune](app/fine-tune.md), [Template Overrides](app/template-overrides.md), [Coordinate Overrides](app/coordinate-overrides.md) |
 
