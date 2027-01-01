@@ -21,6 +21,7 @@ On a wide screen, you can see more than one column.
 | --- | --- |
 | [Appearance](appearance.md) | Language, theme, overlay timeout, dates, time, and **Server Clock** |
 | [Battle](global-battle.md) | Game server, story, boost items, support, stop conditions, and screenshots |
+| [Notifications](discord-notifications.md) | Discord webhooks, test notifications, and settings for each game server and script |
 | [Library](library.md#change-the-server-tabs) | Server tabs and the order of battle configs |
 | [Storage](storage.md) | Data folder, support database, settings backup, and automatic backups of configs |
 | [GitHub Backup](github-backup.md) | Account, repository, connection test, and sync |
@@ -46,7 +47,7 @@ FGA saves switches and selections in the main list immediately.
 For **App Language**, **Date-Time Format**, and **Game Server**, select an item in the dialog.
 Use **Back** to close the dialog without a change.
 
-**Server Clock**, **Library Tabs**, and **Configure GitHub** open separate editors.
+**Server Clock**, **Servers and scripts**, **Library Tabs**, and **Configure GitHub** open separate editors.
 Use the save or apply action when an editor provides one.
 The three **Fine-tune** entries open their own screens.
 
